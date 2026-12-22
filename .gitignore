@@ -7,3 +7,4 @@ __pycache__/
 *.zip
 test/mame/roms/
 test/mame/out/
+full.txt
