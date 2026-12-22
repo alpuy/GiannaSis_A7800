@@ -45,8 +45,8 @@ Al introducir un récord: arriba/abajo cambia la letra, derecha avanza, izquierd
 
 ## Estado
 
-Comprobado en un emulador propio y, de forma parcial, en MAME (título, inicio y nivel 1, en NTSC
-y PAL). **No se ha probado en una consola real.** Detalle en [docs/06-pruebas-y-errores.md](docs/06-pruebas-y-errores.md).
+Comprobado en un emulador propio y, de forma parcial, en MAME (título y tramos de 9 niveles en NTSC;
+título e inicio del nivel 1 en PAL). **No se ha probado en una consola real.** Detalle en [docs/06-pruebas-y-errores.md](docs/06-pruebas-y-errores.md).
 
 Diferencias conocidas con el original:
 

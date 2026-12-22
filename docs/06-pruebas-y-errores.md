@@ -21,7 +21,7 @@ Pero **comparte los malentendidos de quien lo escribe**: MAME sirve de segunda o
 | Prueba | Emulador propio | MAME |
 |---|---|---|
 | Título con scroll continuo | Sí | Sí |
-| Niveles 1 a 32 | Sí, recorridos con invulnerabilidad | Solo inicio del 1 |
+| Niveles 1 a 32 | Sí, recorridos con invulnerabilidad | Nivel 1 casi entero; primeros segundos de 4, 7, 12, 14, 22, 25, 28 y 33 |
 | Sala de bonus y retorno | Sí, nivel 5 | No |
 | Jefe y salida | Sí, nivel 4 | No |
 | Nivel 33 y mensaje final | Sí | No |
