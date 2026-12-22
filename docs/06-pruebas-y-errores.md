@@ -7,6 +7,10 @@
 | `test/a78.c` | Emulador de 7800 para pruebas: detecta accesos inválidos, mide DMA, pila y ciclos por dirección |
 | `test/play.py` | Ejecuta un guion de teclas y guarda capturas |
 | `test/soak.py` | Partidas aleatorias largas |
+| `test/speed.py` | Velocidad de la lógica e imágenes por segundo, nivel por nivel |
+| `test/profile.py` | Ciclos por rutina |
+| `test/listcheck.py` | Contrasta cada lista de dibujo con la pantalla: celdas ausentes, erróneas o con mala paleta |
+| `test/soundcheck.py` | Contrasta lo que emite el POKEY con lo que se pidió al SID |
 | `test/c64/` | Emulador de C64 con cobertura de ejecución |
 | `test/mame/run.sh` | Comprobación independiente en MAME, con capturas y WAV |
 
@@ -26,9 +30,10 @@ Pero **comparte los malentendidos de quien lo escribe**: MAME sirve de segunda o
 | Jefe y salida | Sí, nivel 4 | No |
 | Nivel 33 y mensaje final | Sí | No |
 | Dos jugadores, pausa, récords | Sí | No |
-| Partidas aleatorias | 32 semillas, 680 000 fotogramas, sin cuelgues | No |
+| Partidas aleatorias | 100 000 fotogramas en la versión actual, sin cuelgues | No |
+| Listas de dibujo | 39 480 imágenes en 33 niveles, 0 errores | No |
 | PAL | No | Título e inicio del nivel 1 |
-| Música | Notas comparadas con el C64 | Hay señal; no se ha evaluado de oído |
+| Música | Tono de cada canal contrastado con el SID | Hay señal; no se ha evaluado de oído |
 
 **Falta probarlo en una consola real.**
 
@@ -44,6 +49,12 @@ Pero **comparte los malentendidos de quien lo escribe**: MAME sirve de segunda o
 | Pantalla negra al arrancar | El código cambiaba el banco en el que se ejecutaba | Conmutar solo desde el banco fijo |
 | Conclusión falsa: "23 % de fotogramas perdidos" | Se medía `BUSY` en un punto arbitrario | Contar ejecuciones reales de la lógica |
 | Una optimización "sin efecto" | El ensamblado fallaba y se probaba la ROM antigua | Encadenar pruebas al éxito del build |
+| Texto y nubes temblando | La pantalla en vivo cambiaba antes que la lista | Sincronizar los datos en vivo con el cambio de búfer |
+| Traqueteo en vez de viento | Ruido convertido con la fórmula del tono | Cada forma de onda tiene su propia fórmula |
+| Pitido tras ciertos ruidos | La marca de "caché no válida" podía coincidir con una nota real | Usar una marca imposible, no una improbable |
+| Botón que a veces no respondía en el título | El juego escribía en `$DC00` y borraba la copia del joystick | Revisar también las escrituras a E/S, no solo las lecturas |
+| Columna derecha con caracteres ajenos al final del nivel | Columna de mundo de 8 bits desbordada | Probar el último tramo de cada nivel |
+| Hueco de un fotograma al morir | El borrado empezaba antes de ocultar la imagen | Esperar a la siguiente NMI |
 | Reubicación incompleta tras limpiar código | Se borró una línea con dos sentencias | Comparar la ROM byte a byte después de refactorizar |
 
 ## Receta de regresión
@@ -58,6 +69,10 @@ python3 ../tool/giana7800.py juego.zip giana.a78 --symbols giana.json
 
 ```bash
 python3 soak.py giana.a78 giana.json 1 20000
+```
+
+```bash
+python3 listcheck.py giana.a78 giana.json && python3 speed.py giana.a78 giana.json
 ```
 
 `soak.py` devuelve error si hay un cuelgue o un acceso a memoria inválido. Conviene lanzar varias semillas.

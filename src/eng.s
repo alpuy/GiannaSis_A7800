@@ -1,6 +1,7 @@
 ; Giana Sisters 7800 engine - replaces VIC-II / SID / CIA with MARIA / POKEY / RIOT
 .setcpu "6502"
 .include "game.inc"
+.import __RCODE_LOAD__,__RCODE_RUN__
 BACKGRND=$20
 P0C1=$21
 WSYNC=$24
@@ -27,6 +28,7 @@ MASTER=$6200
 DLB=$6800
 MTAB=$1a00
 FROWS=20
+REB=240            ; rebase distance: 6 rows
 ; --- arrays
 RN=$1900
 RSTART=$1920
@@ -37,8 +39,8 @@ DIRTY=$19a0
 DLEN=$19c0
 NEED=$19e0
 PRE=$1b80
-LPRE0=$1ba0
-LPRE1=$1bc0
+M41=$1b60           ; palette mask of the 41st column
+DELP=$1ba0          ; the first run of the row is off screen and must be deleted
 DLL0=$1800
 DLL1=$1880
 DLLB=$1e00
@@ -125,6 +127,18 @@ BGV:    .res 1
 FPT:    .res 2
 FPT2:   .res 2
 DEBT:   .res 1
+PREF:   .res 1      ; 1 = some row has a pre list
+DIRF:   .res 1      ; 1 = some row may be dirty
+SCF:    .res 1      ; 1 = this picture follows a coarse scroll
+DROW:   .res 1      ; last dirty row rebuilt
+DELF:   .res 1      ; 1 = some row has DELP set
+XRET:   .res 2
+ROTP:   .res 1      ; the game asked to rotate rows 2-4 by one character
+REBP:   .res 1      ; the screen buffer must be moved back when the next picture is shown
+ROTR:   .res 1      ; ... and the picture waiting to be shown needs it
+PH:     .res 1      ; sprite chunk of the previous row
+PL:     .res 1
+WORK:   .res 1      ; 1 = the NMI worker is running
 BLK:    .res 1      ; 1 = show the blank list until the next finished buffer
 .reloc
 
@@ -180,7 +194,14 @@ vbl:    lda #0
         lda BB
         eor #1
         sta BB
-        lda #0
+        lda ROTR            ; the lists point at the live screen: rotate it exactly when the
+        beq :+              ; list with the matching fine scroll becomes visible
+        jsr rotate
+:       lda REBP
+        beq :+
+        jsr rebcopy
+:       lda #0
+        sta ROTR
         sta READY
         sta BLK
         ; palettes
@@ -238,31 +259,89 @@ vbl:    lda #0
         sta $8000
         lda BUSY
         beq @go
+        lda WORK            ; the worker below is late: it owes one more tick
+        beq :+
         lda DEBT
-        cmp #2
+        cmp #4
         bcs :+
         inc DEBT
 :       jmp nmix
+        ; worker: may last longer than one frame. Later NMIs interrupt it and only play music, flip
+        ; buffers and count DEBT, so a late picture is dropped but never a step of the game.
 @go:    inc BUSY
+        inc WORK
         lda CURB
         pha
         lda #0
         sta CURB
         sta $8000
-        jsr readjoy
-        lda SHV+$1a
-        and #1
-        beq @nl
-        jsr logic
-@nl:    jsr render
-        pla
+        jsr tick
+        jsr render
+@owed:  lda REBP            ; the screen buffer is about to move: wait
+        bne @done
+        lda DEBT
+        beq @done
+        dec DEBT
+        jsr tick
+        jmp @owed
+@done:  pla
         sta CURB
         sta $8000
+        dec WORK
         dec BUSY
         jmp nmix
+rotate: ldy SB+80
+        lda SB+120
+        pha
+        lda SB+160
+        pha
+        ldx #0
+:       .repeat 3,I
+        lda SB+81+I*40,x
+        sta SB+80+I*40,x
+        .endrepeat
+        inx
+        cpx #39
+        bne :-
+        sty SB+80+39
+        pla
+        sta SB+160+39
+        pla
+        sta SB+120+39
+        rts
+rebcopy:                    ; top half first: the beam is coming
+        lda #0
+        sta REBP
+        ldx #39
+:       .repeat 10,I
+        lda FB+I*40+REB,x
+        sta FB+I*40,x
+        .endrepeat
+        dex
+        bpl :-
+        ldx #39
+:       .repeat 10,I
+        lda FB+I*40+400+REB,x
+        sta FB+I*40+400,x
+        .endrepeat
+        dex
+        bpl :-
+        rts
+rotq:   inc ROTP            ; replaces the loop of the game at $1003
+        jmp G_102e
+
+tick:   jsr readjoy
+        lda SHV+$1a
+        and #1
+        beq :+
+        jmp logic
+:       sta DEBT
+tick0:  rts
 
 ; ------------------------------------------------------------ game logic, C64 raster order
-logic:  lda G_154b
+logic:  lda G_20            ; level 0: the main program is between the title and the game
+        beq tick0
+        lda G_154b
         bne lgB
         lda G_0431
         cmp #$ff
@@ -304,8 +383,7 @@ lgB:    clc
         lda G_046d
         bne lgC
         lda G_151b          ; title: only the scroller. The invisible Giana would fall and die
-        beq :+
-        jsr joy
+        beq :+              ; (no joy here: it would eat the button press the main program waits for)
         jsr G_0e79
         jmp lgC
 :       jsr G_1cd8
@@ -327,11 +405,10 @@ lgC:    lda G_14
         inc G_21
 :       jsr scroll
 lgD:    jsr G_2162
-        ldy #$10
-:       lda G_05f4,y
-        sta SHV,y
-        dey
-        bpl :-
+        .repeat 17,I
+        lda G_05f4+I
+        sta SHV+I
+        .endrepeat
         lda G_14
         bne @sk
         jsr G_14e7
@@ -346,11 +423,7 @@ lgD:    jsr G_2162
 scroll: lda #$fe
         sta G_14
         inc G_21
-        lda SHIFT
-        cmp #250
-        bcc :+
-        jsr rebase
-:       inc SHIFT
+        inc SHIFT
         inc SCR
         bne :+
         inc SCR+1
@@ -359,46 +432,106 @@ scroll: lda #$fe
         clc
         adc #39
         sta W
-        lda #<(FB+39)
-        clc
-        adc SHIFT
-        sta SCP
-        lda #>(FB+39)
-        adc #0
-        sta SCP+1
-        lda #>MAP
-        sta MA+1
-        lda #0
-        sta MA
-        ldx #5
-@r:     stx ROW
+        ldx SHIFT           ; new column
         ldy G_21
-        lda (MA),y
-        ldy #0
-        sta (SCP),y
-        tay
-        ; trim left
-        lda RN,x
-        beq @nt
-        sta TMP2
-        lda maslo,x
-        sta MP
-        lda mashi,x
-        sta MP+1
-        sty COLS
-        ldy #4
-        lda SHIFT
+        .repeat FROWS,I
+        lda MAP+I*256,y
+        sta FB+39+I*40,x
+        .endrepeat
+        lda SHIFT           ; position of a run that starts in the lost column
         asl
         asl
         sec
         sbc #4
+        sta FPT2
+        clc
+        adc #4
+        sta FPT2+1
+        lda #>MAP
+        sta MA+1
+        lda #0
+        sta MA
+        ldx #1
+        stx SCF
+        ldx #5
+@r:     ; trim left
+        lda RN,x
+        beq @nt
+        lda maslo,x
+        sta MP
+        lda mashi,x
+        sta MP+1
+        lda DELP,x
+        beq :+
+        jsr trimdel
+        lda RN,x
+        beq @nt0
+:       ldy #4
+        lda FPT2
         cmp (MP),y
         bne @nt0
-        jsr trim
-@nt0:   ldy COLS
-@nt:    lda MTAB,y
+        dey                 ; the first run loses its left cell
+        lda (MP),y
+        and #$1f
+        cmp #$1f
+        bcc @trim
+        sta DELP,x          ; it has only one: leave it off screen, render will delete it
+        sta DELF
+        bcs @nt0
+@trim:  lda (MP),y          ; width-1 -> (field+1), carry is clear
+        adc #1
+        sta (MP),y
+        ldy #0
+        lda (MP),y
+        adc #1
+        sta (MP),y
+        bcc :+
+        ldy #2
+        lda (MP),y
+        adc #0
+        sta (MP),y
+:       ldy #4
+        lda FPT2+1
+        sta (MP),y
+        lda RN,x
+        cmp #5
+        bne :+
+        inc RSTART,x
+:       lda NEED,x
+        ora #$c0
+        sta NEED,x
+@nt0:
+@nt:    lda M41,x           ; the 41st column enters the window
         cmp #$ff
         beq @blank
+        sta K
+        ldy RN,x            ; fast path: the last run grows by one cell, same palette
+        beq @slow
+        lda W
+        clc
+        sbc REND,x
+        bne @slow           ; not contiguous
+        lda W
+        sec
+        sbc RSTART,x
+        cmp #32
+        bcs @slow
+        lda K
+        and RMASK,x
+        cmp RMASK,x
+        bne @slow
+        dey
+        dey
+        lda (MP),y
+        sbc #1
+        sta (MP),y
+        lda W
+        sta REND,x
+        lda NEED,x
+        ora #$c0
+        sta NEED,x
+        bne @blank
+@slow:  lda K
         jsr addcell
 @blank: ; 41st column
         ldy G_21
@@ -406,73 +539,36 @@ scroll: lda #$fe
         lda (MA),y
         tay
         lda MTAB,y
+        cmp M41,x
+        beq @same           ; (if it is visible, the row is already marked)
+        sta M41,x
         cmp #$ff
         beq :+
         tay
         lda mpal,y
-:       cmp P41,x
-        bne @c4
-        cmp #$ff
-        beq @same
-@c4:    sta P41,x
-        lda #3
+:       sta P41,x
+        lda NEED,x
+        ora #$c0
         sta NEED,x
-@same:  lda SCP
-        clc
-        adc #40
-        sta SCP
-        bcc :+
-        inc SCP+1
-:       inc MA+1
+@same:  inc MA+1
         inx
         cpx #25
-        bne @r
-        ; erase the cell that left the window
-        lda #<(FB-1)
-        clc
-        adc SHIFT
-        sta SCP
-        lda #>(FB-1)
-        adc #0
-        sta SCP+1
-        ldy #0
-        tya
-        sta (SCP),y
-        rts
+        beq :+
+        jmp @r
+:       ldx SHIFT           ; erase the cell that left the window
+        lda #0
+        sta FB-1,x
+        cpx #REB
+        bcc :+
+        jmp rebase
+:       rts
 
-trim:   ; first run of row X loses its left cell
+trimdel:                    ; the first run of row X had one cell: delete it
+        lda #0
+        sta DELP,x
         lda #3
         sta NEED,x
-        ldy #3
-        lda (MP),y
-        and #$1f
-        cmp #$1f
-        beq @del
-        lda (MP),y          ; width-1 -> (field+1)
-        clc
-        adc #1
-        sta (MP),y
-        ldy #0
-        lda (MP),y
-        clc
-        adc #1
-        sta (MP),y
-        bne :+
-        ldy #2
-        lda (MP),y
-        adc #0              ; carry set
-        sta (MP),y
-:       ldy #4
-        lda (MP),y
-        clc
-        adc #4
-        sta (MP),y
         lda RN,x
-        cmp #5
-        bne :+
-        inc RSTART,x
-:       rts
-@del:   lda RN,x
         sec
         sbc #5
         sta RN,x
@@ -534,7 +630,8 @@ addcell:
         sta (MP),y
         lda W
         sta REND,x
-        lda #3
+        lda NEED,x
+        ora #$c0
         sta NEED,x
         rts
 @new:   ldy RN,x
@@ -554,7 +651,13 @@ addcell:
         iny
         lda rowhi,x
         adc #0
-        sta (MP),y
+        pha
+        lda W               ; W is 8 bits: it wraps in the last screen of a level
+        cmp SHIFT
+        pla
+        bcs :+
+        adc #1
+:       sta (MP),y
         iny
         sty TMP
         ldy K
@@ -584,6 +687,7 @@ scanrow:
         lda #0
         sta RN,x
         sta DIRTY,x
+        sta DELP,x
         lda #3
         sta NEED,x
         lda rowlo,x
@@ -684,6 +788,7 @@ col41:  lda #0
         lda (MA),y
         tay
         lda MTAB,y
+        sta M41,x
         cmp #$ff
         beq :+
         tay
@@ -691,30 +796,48 @@ col41:  lda #0
 :       sta P41,x
         rts
 
-; copy window back to the start of the buffer (only the endless title scroller gets here)
-rebase: lda SCR
-        clc
-        adc #200
-        sta MA
-        lda SCR+1
-        adc #0
-        sta MA+1
-        lda #<FB
-        sta MC
-        lda #>FB
-        sta MC+1
-        ldx #4
+; the window reached the end of the buffer (only the endless title scroller gets here): move the lists
+; 6 rows back now, and the characters themselves (rebcopy) when the new lists become visible
+rebase: inc REBP
+        ldx #5
+@r:     lda maslo,x
+        sta MP
+        lda mashi,x
+        sta MP+1
         ldy #0
-@l:     lda (MA),y
-        sta (MC),y
+@l:     tya
+        cmp RN,x
+        bcs @e
+        lda (MP),y
+        sec
+        sbc #REB
+        sta (MP),y
+        iny
+        iny
+        lda (MP),y
+        sbc #0
+        sta (MP),y
+        iny
+        iny
+        lda (MP),y
+        sec
+        sbc #<(REB*4)
+        sta (MP),y
         iny
         bne @l
-        inc MA+1
-        inc MC+1
-        dex
-        bne @l
-        jsr wreset
-        jmp rescan
+@e:     lda RSTART,x
+        sec
+        sbc #REB
+        sta RSTART,x
+        lda REND,x
+        sec
+        sbc #REB
+        sta REND,x
+        lda #3
+        sta NEED,x
+        inx
+        cpx #25
+        bne @r
 wreset: lda #0
         sta SHIFT
         lda #<SB
@@ -749,6 +872,7 @@ markd:  sty S4
         sta DIRTY,y
         sta DIRTY+1,y
         sta DIRTY+2,y
+        sta DIRF
 @x:     clc
         lda G_0f
         adc #$70            ; colour writes land in ROM space = ignored
@@ -1002,7 +1126,7 @@ render: lda SPLIT
         lda #0
         sta XOF
         sta XOC
-        beq @x
+        jmp @x
 :       lda G_0404
         jsr fx
         sta FINE
@@ -1016,22 +1140,48 @@ render: lda SPLIT
         lda G_0405
         jsr fx
         sta XOC
-        ; up to 3 dirty rows
-        ldy #3
+        lda ROTP
+        sta ROTR
+        lda #0
+        sta ROTP
+        ; at most one row is rebuilt per picture, so that the work is spread out
+        lda SCF
+        beq @nsc
+        dec SCF             ; the scroll itself was expensive: nothing else now
+        jmp @x
+@nsc:   lda DELF
+        beq @ndl
         ldx #24
-@d:     lda DIRTY,x
-        beq @dn
-        stx ROW
-        sty S5
-        jsr scanrow
-        ldx ROW
-        ldy S5
-        dey
-        beq @x
-@dn:    dex
+:       lda DELP,x
+        bne @del
+        dex
         cpx #5
-        bcs @d
-        cpy #3              ; nothing dirty: slow background refresh
+        bcs :-
+        lda #0
+        sta DELF
+        beq @ndl
+@del:   lda maslo,x
+        sta MP
+        lda mashi,x
+        sta MP+1
+        jsr trimdel
+@ndl:   lda DIRF
+        beq @slow
+        ldy #20             ; take turns, or a row that is marked all the time starves the rest
+        ldx DROW
+        bne @d
+        ldx #25
+@d:     dex
+        cpx #5
+        bcs :+
+        ldx #24
+:       lda DIRTY,x
+        bne @dscan
+        dey
+        bne @d
+        lda #0
+        sta DIRF
+@slow:  lda DEBT            ; nothing dirty: slow background refresh, if there is time
         bne @x
         lda FRAME
         and #7
@@ -1044,11 +1194,15 @@ render: lda SPLIT
         bcs :++
 :       ldx #5
 :       stx RRROW
-        stx ROW
+        bne @scan
+@dscan: stx DROW
+@scan:  stx ROW
         jsr scanrow
 @x:     ldx BB
         lda dbit,x
         sta BBIT
+        jsr setbuf
+        ldx BB
         lda DLLM,x
         cmp SPLIT
         beq :+
@@ -1083,15 +1237,19 @@ render: lda SPLIT
         lda coltab,x
         sta CE1
 :       ; clear pre lists
+        lda PREF
+        beq @np
         lda #0
+        sta PREF
         ldx #24
 :       sta PRE,x
         dex
         bpl :-
-        lda SHV+$1b
+@np:    lda SHV+$1b
         and SHV+$15
         and #$f8
         beq @nb
+        inc PREF
         ldx #7
 @bs:    lda bitn,x
         and SHV+$1b
@@ -1164,164 +1322,6 @@ ct:     txa
         tax
         lda coltab,x
         rts
-setdp:  lda BB
-        bne :+
-        lda dl0lo,x
-        sta DP
-        lda dl0hi,x
-        sta DP+1
-        rts
-:       lda dl1lo,x
-        sta DP
-        lda dl1hi,x
-        sta DP+1
-        rts
-
-; process rows X..Y-1
-rows:   sty S4
-rwr:     jsr setdp
-        lda maslo,x
-        sta MP
-        lda mashi,x
-        sta MP+1
-        lda NEED,x
-        and BBIT
-        beq rlb4
-        jmp rwfull
-rlb4:
-        lda PRE,x
-        ora LPRE0,x         ; (either buffer had a pre list)
-        ora LPRE1,x
-        beq rlb3
-        jmp rwfull
-rlb3:
-        lda XCHG
-        bne rlb2
-        jmp rwlen
-rlb2:
-        lda RN,x
-        sta TMP
-        beq rc41
-        tay                 ; unrolled: 5 bytes per run, highest first
-        lda xlent-5,y
-        clc
-        adc #<xltop
-        sta FPT2
-        lda #>xltop
-        adc #0
-        sta FPT2+1
-        jmp (FPT2)
-xltop:  .repeat 11,I
-        ldy #(10-I)*5+4
-        lda (MP),y
-        clc
-        adc XV
-        sta (DP),y
-        .endrepeat
-rc41:   lda P41,x
-        cmp #$ff
-        beq rwlen
-        lda RN,x
-        clc
-        adc #4
-        tay
-        lda FINE
-        clc
-        adc #$a0
-        sta (DP),y
-rwlen:   lda RN,x
-        ldy P41,x
-        cpy #$ff
-        beq :+
-        clc
-        adc #5
-:       sta DLEN,x
-        tay
-        iny                 ; terminator (sprites appended later rewrite it)
-        lda #0
-        sta (DP),y
-rwnxt:   inx
-        cpx S4
-        beq rlb1
-        jmp rwr
-rlb1:
-        rts
-rwfull:  lda BBIT
-        eor #$ff
-        and NEED,x
-        sta NEED,x
-        lda BB
-        bne :+
-        lda PRE,x
-        sta LPRE0,x
-        jmp :++
-:       lda PRE,x
-        sta LPRE1,x
-:       lda PRE,x
-        clc
-        adc DP
-        sta DP
-        bcc :+
-        inc DP+1
-:       ldy RN,x
-        sty TMP
-        beq rwf41
-        ldy #0
-rwcp:    lda (MP),y
-        sta (DP),y
-        iny
-        lda (MP),y
-        sta (DP),y
-        iny
-        lda (MP),y
-        sta (DP),y
-        iny
-        lda (MP),y
-        sta (DP),y
-        iny
-        lda (MP),y
-        clc
-        adc XV
-        sta (DP),y
-        iny
-        cpy TMP
-        bcc rwcp
-rwf41:   lda P41,x
-        cmp #$ff
-        beq rwfe
-        pha
-        lda G_21
-        clc
-        adc #1
-        sta (DP),y
-        iny
-        lda #$60
-        sta (DP),y
-        iny
-        txa
-        clc
-        adc #>MAP-5
-        sta (DP),y
-        iny
-        pla
-        ora #$1f
-        sta (DP),y
-        iny
-        lda FINE
-        clc
-        adc #$a0
-        sta (DP),y
-        iny
-rwfe:    lda #0              ; DP is already past the pre list here
-        iny
-        sta (DP),y
-        dey
-        tya
-        clc
-        adc PRE,x
-        sta DLEN,x
-        jmp rwnxt
-
 ; sprite slot X: position, palette, image -> draw.  SPH=0 pre list, 1 front list
 slotspr:
         lda G_0605,x
@@ -1449,86 +1449,6 @@ giana:  ldy #0
         jmp sprite
 @no:    rts
 
-sprite: ldy SPI
-        ldx SPZ
-        lda chhi0,y
-        beq :+
-        sta S0
-        lda chlo0,y
-        jsr chunk
-        ldy SPI
-:       ldx SPZ
-        inx
-        lda chhi1,y
-        beq :+
-        sta S0
-        lda chlo1,y
-        jsr chunk
-        ldy SPI
-:       ldx SPZ
-        inx
-        inx
-        lda chhi2,y
-        beq :+
-        sta S0
-        lda chlo2,y
-        jmp chunk
-:       rts
-chunk:  sta S1
-        lda S0
-        clc
-        adc SPD
-        sta S0
-        jsr put
-        lda SPD
-        beq @r
-        lda S0
-        sec
-        sbc #8
-        sta S0
-        inx
-        jmp put
-@r:     rts
-put:    cpx #25
-        bcs @r
-        cpx #2
-        bcc @r
-        cpx SPLIT
-        bcc @r
-        jsr setdp
-        lda SPH
-        beq @pre
-        ldy DLEN,x
-        cpy #90
-        bcs @r
-        jsr @w
-        tya
-        sta DLEN,x
-        iny
-        lda #0
-        sta (DP),y
-@r:     rts
-@pre:   ldy PRE,x
-        cpy #24
-        bcs @r
-        jsr @w
-        tya
-        sta PRE,x
-        rts
-@w:     lda S1
-        sta (DP),y
-        iny
-        lda SPP
-        sta (DP),y
-        iny
-        lda S0
-        sta (DP),y
-        iny
-        lda SPX
-        sta (DP),y
-        iny
-        rts
-
 ; build display list list for back buffer X
 mkdll:  lda SPLIT
         sta DLLM,x
@@ -1599,8 +1519,16 @@ blankdl: .byte 0,0
 blank:  inc BUSY
         lda #0
         sta READY
+        sta ROTP
+        sta ROTR
+        sta REBP
         inc BLK
-        rts
+        lda SPLIT           ; (0 = booting, no NMI yet)
+        beq @x
+        lda FRAME           ; wait until the picture is really hidden
+:       cmp FRAME
+        beq :-
+@x:     rts
 ; clear screen -> text mode
 clear:  jsr blank
         lda #0
@@ -1663,16 +1591,40 @@ textrows:
         sta (MA),y
         lda #10
         sta RN,x
-        lda #$ff
+        cpx #2
+        bcc :+
+        cpx #5
+        bcs :+
+        iny                 ; rows 2-4 wrap around: column 0 again after column 39
+        lda rowlo,x
+        sta (MA),y
+        iny
+        lda #$60
+        sta (MA),y
+        iny
+        lda rowhi,x
+        sta (MA),y
+        iny
+        lda TXTP
+        ora #31
+        sta (MA),y
+        iny
+        lda #160
+        sta (MA),y
+        lda #15
+        sta RN,x
+:       lda #$ff
         sta P41,x
         lda #0
         sta DIRTY,x
+        sta DELP,x
         lda #3
         sta NEED,x
         inx
         cpx MT
-        bne @l
-        rts
+        beq :+
+        jmp @l
+:       rts
 
 ; draw level window (was $0d28)
 draw:   jsr blank
@@ -1968,18 +1920,14 @@ maslo:  .repeat 25,I
 mashi:  .repeat 25,I
         .byte >(MASTER+I*60)
         .endrepeat
-dl0lo:  .repeat 25,I
-        .byte <(DLB+I*96)
+xltop:  .repeat 11,I
+        ldy #(10-I)*5+4
+        lda (MP),y
+        clc
+        adc XV
+        sta (DP),y
         .endrepeat
-dl0hi:  .repeat 25,I
-        .byte >(DLB+I*96)
-        .endrepeat
-dl1lo:  .repeat 25,I
-        .byte <(DLB+2400+I*96)
-        .endrepeat
-dl1hi:  .repeat 25,I
-        .byte >(DLB+2400+I*96)
-        .endrepeat
+        jmp (XRET)
 xlent:  .repeat 51,I
         .byte (10-(I/5))*9
         .endrepeat
@@ -2014,6 +1962,346 @@ an_src_hi: .byte >AN_0,>AN_1,>AN_2,>AN_3,>AN_4,>AN_5,>AN_6
 .segment "VEC"
         .byte $FF,$F7       ; region / start page
         .word nmi,cold,irq
+
+; ============================================================ hot code, runs from cartridge RAM
+; (copied there by c_boot). setbuf patches the operands with the addresses of the back buffer.
+.segment "RCODE"
+dl0lo:  .repeat 25,I
+        .byte <(DLB+I*96)
+        .endrepeat
+dl0hi:  .repeat 25,I
+        .byte >(DLB+I*96)
+        .endrepeat
+dl1lo:  .repeat 25,I
+        .byte <(DLB+2400+I*96)
+        .endrepeat
+dl1hi:  .repeat 25,I
+        .byte >(DLB+2400+I*96)
+        .endrepeat
+SPF0:   .res 25,1           ; per buffer: the row has sprites to remove
+SPF1:   .res 25,1
+LPRE0:  .res 25,0           ; per buffer: size of the pre list
+LPRE1:  .res 25,0
+BLEN:   .res 25,0           ; size of the list without sprites
+.assert >dl0lo = >(BLEN+24), error, "buffer tables must share a page"
+setbuf: ldx #0
+        ldy BB
+        beq :+
+        ldx #50
+:       txa
+        clc
+        adc #<dl0lo
+        sta pA1+1
+        sta pA2+1
+        sta pA3+1
+        sta pA4+1
+        sta pA5+1
+        adc #25
+        sta pB1+1
+        sta pB2+1
+        sta pB3+1
+        sta pB4+1
+        sta pB5+1
+        txa
+        lsr
+        adc #<SPF0
+        sta pC1+1
+        sta pC2+1
+        sta pC3+1
+        sta pC4+1
+        sta pC5+1
+        adc #50
+        sta pD1+1
+        sta pD2+1
+        ldx #$41            ; NEED bits: 0/1 = copy the row to buffer 0/1, 6/7 = only its ends changed
+        lda BB
+        beq :+
+        ldx #$82
+:       stx pE1+1
+        txa
+        eor #$ff
+        sta pE2+1
+        sta pE3+1
+        txa
+        and #$c0
+        sta pF1+1
+        rts
+
+; process rows X..Y-1
+rows:   sty S4
+rwr:    lda NEED,x
+pE1:    and #1
+        ora PRE,x
+pD1:    ora LPRE0,x
+        beq :+
+pF1:    cmp #$40
+        beq rwpat
+        jmp rwfull
+:       lda XCHG
+        bne rwx
+pC1:    lda SPF0,x
+        beq rwq             ; the list is already right
+pA1:    lda dl0lo,x
+        sta DP
+pB1:    lda dl0hi,x
+        sta DP+1
+rwt:    ldy BLEN,x          ; cut the old sprites off
+        iny
+        lda #0
+        sta (DP),y
+pC2:    sta SPF0,x
+rwq:    lda BLEN,x
+        sta DLEN,x
+rwnxt:  inx
+        cpx S4
+        bne rwr
+        rts
+        ; only the horizontal position changed
+rwx:
+pA2:    lda dl0lo,x
+        sta DP
+pB2:    lda dl0hi,x
+        sta DP+1
+        ldy RN,x
+        beq rc41
+        lda #<rc41
+        sta XRET
+        lda #>rc41
+        sta XRET+1
+        lda maslo,x
+        sta MP
+        lda mashi,x
+        sta MP+1
+rwxu:   lda xlent-5,y       ; unrolled: 5 bytes per run, highest first
+        clc
+        adc #<xltop
+        sta FPT2
+        lda #>xltop
+        adc #0
+        sta FPT2+1
+        jmp (FPT2)
+rc41:   lda P41,x
+        cmp #$ff
+        beq pC3
+        lda RN,x
+        clc
+        adc #4
+        tay
+        lda FINE
+        clc
+        adc #$a0
+        sta (DP),y
+pC3:    lda SPF0,x
+        bne rwt
+        beq rwq
+        ; scrolled by one cell: only the first run and the width of the last one changed
+rwpat:
+pE3:    lda #1
+        and NEED,x
+        sta NEED,x
+pA5:    lda dl0lo,x
+        sta DP
+pB5:    lda dl0hi,x
+        sta DP+1
+        lda maslo,x
+        sta MP
+        lda mashi,x
+        sta MP+1
+        ldy RN,x
+        beq rwf41
+        lda #<rwp41
+        sta XRET
+        lda #>rwp41
+        sta XRET+1
+        ldy #0
+        lda (MP),y
+        sta (DP),y
+        ldy #2
+        lda (MP),y
+        sta (DP),y
+        iny
+        lda (MP),y
+        sta (DP),y
+        ldy RN,x
+        dey
+        dey
+        lda (MP),y
+        sta (DP),y
+        iny
+        iny
+        jmp rwxu
+rwp41:  ldy RN,x
+        jmp rwf41
+        ; the row changed: copy its master list
+rwfull:
+pE2:    lda #1
+        and NEED,x
+        sta NEED,x
+        lda PRE,x
+pD2:    sta LPRE0,x
+        clc
+pA3:    adc dl0lo,x
+        sta DP
+pB3:    lda dl0hi,x
+        adc #0
+        sta DP+1
+        lda maslo,x
+        sta MP
+        lda mashi,x
+        sta MP+1
+        ldy RN,x
+        sty TMP
+        beq rwf41
+        ldy #0
+rwcp:   .repeat 4
+        lda (MP),y
+        sta (DP),y
+        iny
+        .endrepeat
+        lda (MP),y
+        clc
+        adc XV
+        sta (DP),y
+        iny
+        cpy TMP
+        bcc rwcp
+rwf41:  lda P41,x
+        cmp #$ff
+        beq rwfe
+        pha
+        lda G_21
+        clc
+        adc #1
+        sta (DP),y
+        iny
+        lda #$60
+        sta (DP),y
+        iny
+        txa
+        clc
+        adc #>MAP-5
+        sta (DP),y
+        iny
+        pla
+        ora #$1f
+        sta (DP),y
+        iny
+        lda FINE
+        clc
+        adc #$a0
+        sta (DP),y
+        iny
+rwfe:   tya                 ; DP is already past the pre list here
+        sta BLEN,x
+        clc
+        adc PRE,x
+        sta DLEN,x
+        iny
+        lda #0
+        sta (DP),y
+pC4:    sta SPF0,x
+        jmp rwnxt
+
+; draw image SPI at SPX, row SPZ, line SPD, palette+width SPP: 3 chunks over up to 4 rows
+sprite: lda SPD
+        sec
+        sbc #8
+        sta S2              ; page offset of the part that falls in the next row
+        lda #0
+        sta PH
+        ldy SPI
+        ldx SPZ
+        lda chhi0,y
+        sta S0
+        lda chlo0,y
+        sta S1
+        jsr srow
+        ldy SPI
+        lda chhi1,y
+        sta S0
+        lda chlo1,y
+        sta S1
+        jsr srow
+        ldy SPI
+        lda chhi2,y
+        sta S0
+        lda chlo2,y
+        sta S1
+        jsr srow
+        lda #0
+        sta S0
+srow:   lda S0
+        ora PH
+        beq @r
+        cpx #25
+        bcs @r
+        cpx SPLIT
+        bcc @r
+        lda SPH
+        beq @pre
+        ldy DLEN,x
+        cpy #87
+        bcc pA4
+@r:     jmp snext
+@pre:   ldy PRE,x
+        cpy #17
+        bcs @r
+pA4:    lda dl0lo,x
+        sta DP
+pB4:    lda dl0hi,x
+        sta DP+1
+        lda PH
+        beq @cur
+        lda PL
+        sta (DP),y
+        iny
+        lda SPP
+        sta (DP),y
+        iny
+        lda PH
+        clc
+        adc S2
+        sta (DP),y
+        iny
+        lda SPX
+        sta (DP),y
+        iny
+@cur:   lda S0
+        beq @end
+        lda S1
+        sta (DP),y
+        iny
+        lda SPP
+        sta (DP),y
+        iny
+        lda S0
+        clc
+        adc SPD
+        sta (DP),y
+        iny
+        lda SPX
+        sta (DP),y
+        iny
+@end:   tya
+        ldy SPH
+        beq srpre
+        sta DLEN,x
+        tay
+        iny
+        lda #0
+        sta (DP),y
+        lda #1
+pC5:    sta SPF0,x
+        bne snext
+srpre:  sta PRE,x
+snext:  inx
+        lda S1
+        sta PL
+        lda SPD
+        beq :+
+        lda S0
+:       sta PH
+        rts
 
 ; ============================================================ bank 3: boot and character sets
 .segment "CBANK"
@@ -2051,6 +2339,13 @@ c_boot: lda #0
         bne :-
         inc MA+1
         dex
+        bne :-
+        ldx #0              ; code that runs from cartridge RAM
+:       .repeat 5,I
+        lda __RCODE_LOAD__+I*256,x
+        sta __RCODE_RUN__+I*256,x
+        .endrepeat
+        inx
         bne :-
         lda #3
         sta CURB

@@ -13,6 +13,7 @@
 | `$5C00-$61FF` | Pantalla, con holgura para el scroll |
 | `$6200-$67FF` | Listas maestras de tramos (25 filas × 60 bytes) |
 | `$6800-$7AFF` | Dos juegos de listas de visualización (25 × 96 bytes cada uno) |
+| `$7B00-$7FFF` | Código crítico del motor, copiado desde el banco 3 al arrancar |
 | `$8000-$BFFF` | Banco conmutable |
 | `$C000-$FFFF` | Banco fijo (7) |
 
@@ -69,7 +70,16 @@ El proceso se detiene si:
 | `BIT $xxA9` para saltarse una instrucción | Detectar solapamientos y no tocar el operando |
 | `STA tabla-1,Y` | `data_map()` prueba también con la dirección siguiente |
 | Suma manual de la base de pantalla (`ADC #$C8`) | Sustituir por `ADC` de una variable: la pantalla se mueve |
+| Escrituras a puertos que en el C64 solo seleccionan (`STA $DC00`) | Anularlas: machacarían la copia del joystick en RAM |
 | Escrituras a color RAM | Desviarlas a ROM, donde no tienen efecto |
+
+## Código en RAM de cartucho
+
+Sobraban 1 280 bytes de RAM de cartucho. Ahí se ejecutan las rutinas más usadas (filas y sprites):
+
+- Libera el banco fijo, que es el recurso más escaso.
+- Permite **automodificar operandos**: `setbuf` parchea una vez por imagen las direcciones del búfer oculto y
+  elimina una comprobación "¿búfer 0 o 1?" en cada fila y en cada trozo de sprite.
 
 ## Cambio de banco
 

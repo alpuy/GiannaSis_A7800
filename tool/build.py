@@ -112,8 +112,8 @@ def bt(n,v): return n+': .byte '+','.join(str(x) for x in v)+'\n'
 sndtab_inc=(bt('recl',[r&255 for r in rec])+bt('rech',[r>>8 for r in rec])+bt('rsl',[r&255 for r in rs])+bt('rsh',[r>>8 for r in rs])
  +bt('atkl',[r&255 for r in at])+bt('atkh',[r>>8 for r in at])+bt('drl',[r&255 for r in dr])+bt('drh',[r>>8 for r in dr]))
 link_cfg=('''MEMORY { ZP: start=$70,size=$90; MB: start=$a000,size=$2000,fill=yes,fillval=$ff,file="mb.bin"; CB: start=$8000,size=$4000,fill=yes,fillval=$ff,file="cb.bin";
- G0: start=$%04x,size=$%x,file="g0.bin"; EN: start=$f000,size=$ff8,fill=yes,fillval=$ff,file="en.bin"; VE: start=$fff8,size=8,file="ve.bin"; }
-SEGMENTS { ZEROPAGE: load=ZP,type=zp,optional=yes; ENG: load=EN,type=ro; G0: load=G0,type=ro; VEC: load=VE,type=ro; CBANK: load=CB,type=ro,align=256; MBANK: load=MB,type=ro; }
+ G0: start=$%04x,size=$%x,file="g0.bin"; RM: start=$7b00,size=$500; EN: start=$f000,size=$ff8,fill=yes,fillval=$ff,file="en.bin"; VE: start=$fff8,size=8,file="ve.bin"; }
+SEGMENTS { ZEROPAGE: load=ZP,type=zp,optional=yes; ENG: load=EN,type=ro; G0: load=G0,type=ro; VEC: load=VE,type=ro; CBANK: load=CB,type=ro,align=256; RCODE: load=CB,run=RM,type=rw,define=yes; MBANK: load=MB,type=ro; }
 '''%max(((a,b-a) for a,b in L.free if a<0xc000),key=lambda t:t[1]))
 sig=hashlib.sha1((game_inc+colors_inc+sndtab_inc+src).encode()).hexdigest() if src else None
 def assemble():
@@ -190,6 +190,7 @@ def NOP(a,n):
     for i in range(n): img[a+i]=0xea
     PATCHED.update(range(a,a+n))
 J(0xd28,0x4c,'draw')
+J(0x1003,0x4c,'rotq')              # clouds and title text: the rotation waits for the buffer flip
 J(0x146d,0x20,'punk');J(0x1470,0x4c,0x149d);PATCHED.update(range(0x1470,0x1478))
 NOP(0x81b,2);NOP(0x81d,3)
 NOP(0x855,3)                      # keep RAM already cleared
@@ -199,6 +200,8 @@ J(0x1bc1+3+2,0x20,'blkcol',4) if False else None
 NOP(0x32df,3);NOP(0x32f6,3)
 img[0x33e7+3]=0x60 if img[0x33e7+3]!=0x60 else 0x60
 NOP(0x9f81,3);NOP(0x9f7f,2)
+for a,n in code.items():          # keyboard column selects would overwrite the copy of the joystick
+    if n[0]=='STA' and n[3]==0xdc00 and a not in PATCHED: NOP(a,3)
 T1=[a for a in code if 0x90e<=a<0x933 and code[a][0]=='LDA' and code[a][3]==0xdc01][0]
 for a,k in((T1,'KEY1'),(0x805,'KEYS'),(0x218e,'KEYP'),(0x2197+0,'KEYS'),(0x219a,'KEYS'),(0x21a6,'KEYS')):
     if a in code and code[a][0]=='LDA' and code[a][3]==0xdc01:

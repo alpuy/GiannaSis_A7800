@@ -2,7 +2,8 @@
 #include <string.h>
 #include <stdio.h>
 uint8_t mem[65536],rom[131072],mar[32],tia[32],swcha=0xff,swchb=0x0b,inpt[6]={0,0,0,0,0x80,0x80},bank;
-uint8_t pokey[16];uint32_t frame,tot;int line,wsync,overdma,maxdma,vbl;uint16_t ring[4096];uint8_t rsp[4096];int rp;int stopped;
+uint8_t pokey[16],snap[65536];uint16_t snpc;int snaps; /* copy of memory taken when PC==snpc */
+uint32_t frame,tot;int line,wsync,overdma,maxdma,vbl;uint16_t ring[4096];uint8_t rsp[4096];int rp;int stopped;
 uint16_t bp;int bphit;uint8_t ex[65536];uint16_t badpc,badad;uint8_t fbuf[263*160];
 int cycA,cycI;/*busy/idle*/ uint8_t lineidle;
 static uint16_t opc;uint32_t pcy[8][65536];
@@ -41,7 +42,7 @@ void frame78(void){ uint16_t dll=0;int off=0,zl=0;uint16_t dlp=0;int holey=0;int
   if(dma>maxdma)maxdma=dma; if(dma>420)overdma++;
   int budget=(454-dma)/4; static int lc;lc+=budget;if(lc<0)lc=0;if(nmi){cyc=0;intr(0xfffa,0);lc-=cyc;}
   wsync=0;
-  while(lc>0){opc=PC;ring[rp&4095]=PC;rsp[rp&4095]=S;rp++;if(bp&&PC==bp){bphit++;}ex[PC]=1;cyc=0;int bz=mem[0x2000+0x71];step();lc-=cyc;tot+=cyc;pcy[bank&7][opc]+=cyc;if(S<minS)minS=S;if(bz)cycA+=cyc;else cycI+=cyc;
+  while(lc>0){opc=PC;ring[rp&4095]=PC;rsp[rp&4095]=S;rp++;if(bp&&PC==bp){bphit++;}if(snpc&&PC==snpc){memcpy(snap,mem,65536);memcpy(snap+0x450,pokey,16);snaps++;}ex[PC]=1;cyc=0;int bz=mem[0x2000+0x71];step();lc-=cyc;tot+=cyc;pcy[bank&7][opc]+=cyc;if(S<minS)minS=S;if(bz)cycA+=cyc;else cycI+=cyc;
    if(jammed||badpc){stopped=1;return;} if(wsync){lc=0;wsync=0;}}
  }frame++;}
 int reg(int i){return i==0?PC:i==1?A:i==2?X:i==3?Y:i==4?P:S;}

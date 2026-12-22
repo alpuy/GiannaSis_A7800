@@ -20,7 +20,7 @@ Acepta `.zip`, `.d64` o `.prg`. Con `--pal` genera la versión para consolas PAL
 
 Está hecho para una edición concreta del disco: la que trae el programa principal de 37 590 bytes,
 con intro y menú de trucos. Con otra edición el conversor se detiene o falla. El SHA-1 del
-resultado NTSC esperado es `125e4345f510e590631c7302de784773fcc07a02`.
+resultado NTSC esperado es `1f5ecdbb1cecd0ac9fd976f50fb5321c35a879ca`.
 
 ## Requisitos del cartucho o emulador
 
@@ -50,7 +50,8 @@ título e inicio del nivel 1 en PAL). **No se ha probado en una consola real.** 
 
 Diferencias conocidas con el original:
 
-- En NTSC el juego va al 90–100 % de la velocidad original, según la carga de la escena.
+- La lógica va al 100 % de la velocidad original. En escenas cargadas se omite algún dibujado: 49 imágenes
+  por segundo de media sobre 50, y 46 en el peor nivel.
 - El SID se imita con POKEY: se conservan notas, ritmo y volumen, no los timbres ni los filtros.
 - El icono del diamante del marcador es amarillo, no blanco.
 - Los récords no se guardan al apagar.

@@ -6,6 +6,9 @@ VGP=$1dc9
 VOL=$1dcc
 SFL=$1dd0
 SFH=$1dd3
+KFL=$1dee            ; last pitch of each voice on an 8-bit channel, and its divisor
+KFH=$1df1
+KDV=$1df4
 snd_tick:
         lda SFXQ
         cmp #$ff
@@ -85,7 +88,15 @@ snd_tick:
         lda SHS+24
         and #15
         beq @z
-        lda voltab,y
+        sty ZS0
+        ldy voff,x
+        lda SHS+4,y
+        ldy ZS0
+        and #$90            ; noise and triangle are softer than a POKEY square wave
+        beq :+
+        lda voltab2,y
+        jmp @sv
+:       lda voltab,y
         jmp @sv
 @z:     lda #0
 @sv:    sta VOL,x
@@ -94,7 +105,13 @@ snd_tick:
         sta SFL,x
         lda SHS+1,y
         sta SFH,x
-        dex
+        cmp #2              ; a tone below 30 Hz is silence
+        bcs :+
+        lda SHS+4,y
+        bmi :+
+        lda #0
+        sta VOL,x
+:       dex
         bmi :+
         jmp @v
 :       ; lowest audible tone gets the 16-bit channel
@@ -151,17 +168,45 @@ snd_tick:
         ldx #2
 @t:     stx ZS5
         cpx ZS0
-        beq @tn
+        beq @tnj
         lda VOL,x
-        beq @quiet
+        beq @tnj
         ldy ZS4
         cpy #8
-        bcs @tn
+        bcc :+
+@tnj:   jmp @tn
+:
+        ldy voff,x
+        lda SHS+4,y
+        asl
+        bcc :+
+        lda #0              ; noise: the SID shifts its generator 16 times per wave period, POKEY once
+                            ; per divider tick (a tone needs 2 ticks per period): divide by 8 more
+                            ; KFH=0 marks the cached divisor as invalid: tones below 30 Hz are silent
+        sta KFH,x
         jsr norm
         stx ZS1
+        lda #13
+        jmp @scale
+:       lda SFL,x
+        cmp KFL,x
+        bne @new
+        lda SFH,x
+        cmp KFH,x
+        bne @new
+        lda KDV,x
+        jmp @have
+@new:   lda SFL,x
+        sta KFL,x
+        lda SFH,x
+        sta KFH,x
+        jsr norm
+        stx ZS1
+        lda #10
+@scale: pha
         lda rsl,y
         sta ZS2
-        lda #10
+        pla
         sec
         sbc ZS1
         bcs :+
@@ -169,6 +214,7 @@ snd_tick:
 :       tax
         lda rsh,y
         cpx #0
+        clc
         beq @rd
 :       lsr
         ror ZS2
@@ -181,12 +227,18 @@ snd_tick:
         tax
         bne :-
 @ok:    ldy ZS4
-        ldx ZS2
+        bcc :+              ; round to the nearest divisor
+        inc ZS2
+        bne :+
+        dec ZS2
+:       ldx ZS2
         beq :+
         dex
 :       txa
-        sta POKEY,y
         ldx ZS5
+        sta KDV,x
+@have:  ldy ZS4
+        sta POKEY,y
         lda voff,x
         tax
         lda SHS+4,x
@@ -201,7 +253,6 @@ snd_tick:
         iny
         sty ZS4
         jmp @tn
-@quiet:
 @tn:    ldx ZS5
         cpx #0
         beq @fill
@@ -267,4 +318,5 @@ fall:   and #15
         rts
 voff:   .byte 0,7,14
 voltab: .byte 0,1,2,2,3,4,4,5,6,6,7,8,8,9,10,10
+voltab2: .byte 0,1,1,2,2,3,3,4,4,4,5,5,6,6,7,7
 .include "sndtab.inc"

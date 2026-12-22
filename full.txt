@@ -1,0 +1,1374 @@
+0800= 0000000000
+0805: lda dc01; cmp #fb; beq 0810; cmp #bf; beq 0810; 
+0810: rts; 
+0811= a9044c1322a9044c3322
+081b: lda #00; sta 0821; ldx #00; stx 20; lda #7f; sta dc0d; jsr 10fa; lda #00; sta d020; sta d021; sta d01a; sta 154c; lda dd00; and #fc; sta dd00; lda d016; 
+0845  ora #10; sta d016; lda d016; and #f7; sta d016; jsr 41c3; jsr 9f64; ldy #1c; lda #00; 
+085c: sta 0002,y; dey; bne 085c; 
+0862: lda 9d33,y; sta 060d,y; dey; bpl 0862; lda c000; beq 0873; jsr 32c9'; 
+0873: lda #00; nop; nop; sta 14f5; jsr 3450; lda #21; sta 045b; lda #20; sta d018; lda #35; sta 01; jsr 9f45; lda #1b; sta d011; lda #ff; sta 0431; sta 151b; 
+089b  lda 20; pha; lda #0c; sta 20; jsr 0d07; lda #27; sta 20; jsr 0e07; jsr 0e34; jsr 9936; jsr 0d22; lda #4e; sta 04; lda #15; sta 05; ldy #00; ldx #00; 
+08c1  sec; jsr 9881; lda #75; sta 04; lda #15; sta 05; ldy #01; ldx #0a; sec; jsr 9881; lda #89; sta 04; lda #15; sta 05; ldy #03; ldx #09; sec; jsr 9881; 
+08e5  lda #a2; sta 04; lda #15; sta 05; ldy #04; ldx #02; sec; jsr 9881; ldy #c8; lda #05; 
+08f9: sta d7ff,y; dey; bne 08f9; lda #03; clc; jsr 41c9; lda #02; sta 20; lda #00; sta 0431; 
+090e: lda #00; sta d020; jsr 9f77; lda #00; sta 1543; sta 1544; lda #7f; sta dc00; lda dc01; cmp #fe; beq 0933; cmp #f7; beq 0938; lda 0401; beq 090e; 
+0933: lda #01; sta 1544; 
+0938: lda #00; sta 1536; sta 151b; pla; sta 20; clc; adc #01; sta 153f; sta 1540; lda #00; sta 153d; sta 153e; lda #00; sta 1545; sta 1546; lda #03; sta 1541; 
+0961  sta 1542; sta 043c; ldy #05; lda #00; 
+096b: sta 1537,y; dey; bpl 096b; 
+0971: lda #00; sta 0456; sta 2137; sta 0417; sta 046d; inc 20; lda #01; bit 00a9; sta 1547; jsr 207a; jsr 10fa; lda #ff; sta 0431; jsr 9f45; jsr 0ced; 
+099a  lda 1543; clc; adc 1544; cmp #02; bne 09a8; jmp 081b; 
+09a8: lda #01; sta 0449; lda #04; sta 044a; lda 1547; bne 0a1f; ldy 1536; lda 0435; sta 1537,y; lda 0436; sta 1539,y; lda 0437; sta 153b,y; lda 22; sta 153d,y; 
+09d1  lda 043c; sta 1541,y; lda 20; sta 153f,y; lda 0456; sta 1545,y; 
+09e2: lda 1536; eor #01; sta 1536; ldy 1536; lda 1543,y; bne 09e2; lda 1537,y; sta 0435; lda 1539,y; sta 0436; lda 153b,y; sta 0437; lda 153d,y; sta 22; 
+0a09  lda 1541,y; sta 043c; lda 153f,y; sta 20; lda 1545,y; sta 0456; lda #00; sta 0434; 
+0a1f: lda #00; sta 1547; ldx 20; lda 9fae,x; sta 0466; jsr 0e07; lda 1536; ldy #07; ldx #0f; clc; jsr 9881; lda #02; ldy #09; ldx #0e; clc; jsr 9881; lda #03; 
+0a46  ldy #0b; ldx #0e; clc; jsr 9881; lda #66; sta 02; lda #04; sta 03; ldy #0b; ldx #00; lda #15; jsr 98d9; lda #06; jsr 14da; jsr 9936; jsr 14aa; ldy #00; 
+0a6c  lda #04; jsr 151d; ldy 20; lda 14f7,y; jsr 14da; jsr 0d07; jsr 0e07; jsr 0e34; jsr 0d22; jsr 13be; lda #00; sta 060c; 
+0a8d: lda 154c; bne 0a95; jmp 0b39; 
+0a95: lda #00'; sta 154c'; ldy 1536'; lda #ff'; sta 1543,y'; jsr 9f45'; lda #00'; sta d015'; lda #f4'; sta 04'; lda #0a'; sta 05'; ldx #09'; ldy #09'; 
+0ab6  sec'; jsr 9881'; lda 1536'; ldx #0c'; ldy #09'; clc'; jsr 9881'; lda #0b'; sta 04'; lda #0b'; sta 05'; ldx #09'; ldy #0b'; sec'; jsr 9881'; lda #22'; 
+0ad7  sta 04'; lda #0b'; sta 05'; ldx #09'; ldy #0d'; sec'; jsr 9881'; ldy #00'; lda #0a'; jsr 151d'; lda #00'; sta 0401'; jmp 0c1c'; 
+0af4= 00000000000000000000000705140015100000000000ff1408050013150e0008011300061209070814050e0504ff0000
+0b24= 00000f060600140805000e090708140000000000ff
+0b39: lda 2137; beq 0bad; lda #06'; clc'; jsr 41c9'; ldy #00'; jsr 9a4f'; jsr 9a4f'; jsr 9a4f'; lda #00'; sta 2137'; sta 0417'; lda #ff'; sta 0431'; jsr 9f45'; 
+0b5f  jsr 0ced'; jsr 0c67'; lda 20'; clc'; adc #02'; sta 20'; lda #f9'; sta 04'; lda #15'; sta 05'; ldy #09'; ldx #0e'; sec'; jsr 9881'; lda 1536'; ldy #09'; 
+0b81  ldx #07'; clc'; jsr 9881'; ldx 20'; inx'; lda 9fae,x'; sta 043d'; lda #3d'; sta 02'; lda #04'; sta 03'; ldy #09'; lda #1c'; ldx #00'; jsr 98d9'; 
+0ba1  lda #06'; ldy #00'; jsr 151d'; lda #01'; sta 046d'; 
+0bad: lda 046d; beq 0bc4; lda #07'; jsr 14da'; jsr 0c70'; ldy #00'; lda #06'; jsr 151d'; jmp 0971'; 
+0bc4: lda 0465; bne 0bd1; lda 151b; bne 0bd1; jsr 1ca5; 
+0bd1: lda 0465; beq 0c4f; lda 0457; clc; adc 0464; bne 0c4f; lda 0465; sta 154d; jsr 200f; lda 154d; cmp #02; bne 0c14; jsr 9f45'; jsr 0ced'; lda #ff'; 
+0bf7  sta 0431'; jsr 0c67'; lda #f0'; sta 04'; lda #15'; sta 05'; ldy #09'; ldx #0f'; sec'; jsr 9881'; lda #04'; ldy #00'; jsr 151d'; 
+0c14: lda 043c; bmi 0c1c; jmp 0984; 
+0c1c: ldy 1536; lda #01; sta 1543,y; ldy #28; 
+0c26: lda 0002,y; sta 0658,y; dey; bne 0c26; jsr 325d; cli; ldy #28; 
+0c35: lda 0658,y; sta 0002,y; dey; bne 0c35; lda #00; sta d01a; lda #7f; sta dc0d; lda #35; sta 01; jmp 0984; 
+0c4f: lda 0457; beq 0c57; jsr 1de7'; 
+0c57: lda 046b; beq 0c64; jsr 14aa'; lda #00'; sta 0431'; 
+0c64: jmp 0a8d; 
+0c67: lda #00'; sta d021'; sta d015'; rts'; 
+0c70: jsr 9f45'; jsr 0ced'; lda #ff'; sta 0431'; jsr 0c67'; lda #c8'; sta 04'; lda #15'; sta 05'; ldy #07'; ldx #07'; sec'; jsr 9881'; lda #e0'; sta 04'; 
+0c92  lda #15'; sta 05'; ldy #09'; ldx #07'; sec'; jsr 9881'; jmp 0cc1'; 
+0ca1: lda 0449'; bne 0ca7'; rts'; 
+0ca7: sed'; lda 0449'; sec'; sbc #01'; sta 0449'; cld'; lda #0a'; ldx #00'; jsr 991d'; jsr 9f77'; lda 0401'; bne 0ca1'; 
+0cc1: lda #49'; sta 02'; lda #04'; sta 03'; ldy #09'; lda #08'; ldx #00'; jsr 98d9'; lda #35'; sta 02'; lda #04'; sta 03'; ldy #09'; lda #19'; ldx #02'; 
+0ce0  jsr 98d9'; ldy #0a'; ldx #00'; jsr 9a4f'; jmp 0ca1'; 
+0ced: ldy #07; lda #00; 
+0cf1: sta 9b02,y; sta 9b38,y; sta 9b50,y; sta 9b68,y; sta 9b90,y; sta 9b98,y; dey; bpl 0cf1; rts; 
+0d07: ldy 20; dey; lda 60c3,y; sta 1e; lda 604e,y; sta d021; lda 6075,y; sta d022; lda 609c,y; sta d023; rts; 
+0d22: lda 0457; beq 0d28; rts'; 
+0d28: lda #07; sta 0404; sta 0469; lda #00; sta 0d62; lda #ac; sta 0d63; lda #c8; sta 0d65; lda #c8; sta 0d66; lda #c8; sta 0d6c; lda #d8; sta 0d6d; lda #13; 
+0d50  sta 044c; 
+0d53: ldx 0456; lda 9fd0,x; sta 044d; sta 21; tay; ldx #27; 
+0d61: lda 0000,y; sta 0000,x; tay; lda ab00,y; sta 0000,x; dec 044d; ldy 044d; dex; bpl 0d61; clc; lda 0d62; adc #00; sta 0d62; lda 0d63; adc #01; sta 0d63; 
+0d88  clc; lda 0d65; adc #28; sta 0d65; lda 0d66; adc #00; sta 0d66; clc; lda 0d6c; adc #28; sta 0d6c; lda 0d6d; adc #00; sta 0d6d; dec 044c; bpl 0d53; 
+0daf  lda 151b; beq 0db5; rts; 
+0db5: lda 1536; ldy #00; ldx #01; clc; jsr 9881; lda #04; ldy #00; ldx #08; clc; jsr 9881; lda #f7; sta c833; lda #01; sta d833; ldx 20; lda 9fae,x; sta 043d; 
+0ddc  lda #3d; sta 02; lda #04; sta 03; ldy #00; lda #45; ldx #00; jsr 98d9; 
+0ded: ldx 043c; lda 9fae,x; sta 1549; lda #49; sta 02; lda #15; sta 03; ldy #00; lda #3d; ldx #00; jmp 98d9; 
+0e07: sei; lda #35; sta 01; lda #1b; sta fffa; lda #08; sta fffb; lda #17; sta fffe; lda #12; sta ffff; lda #41; sta d012; lda d011; and #7f; sta d011; 
+0e2d  lda #01; sta d01a; cli; rts; 
+0e34: lda 1e; bne 0e6b; ldy #03; 
+0e3a: lda 93c8,y; sta c851,y; sta c887,y; lda 93cc,y; sta c879,y; sta c8af,y; dey; bpl 0e3a; ldy #04; 
+0e51: lda 93d3,y; sta c86a,y; lda 93d8,y; sta c892,y; dey; bpl 0e51; ldy #78; lda #01; 
+0e64: sta d84f,y; dey; bne 0e64; rts; 
+0e6b: ldy #78; lda #00; 
+0e6f: sta c84f,y; sta d84f,y; dey; bne 0e6f; rts; 
+0e79: lda 151b; beq 0e83; ldx #24; jmp 0fe0; 
+0e83: lda 18; beq 0ec2; cmp #80'; beq 0e9f'; dec 042b'; bmi 0ebe'; ldx 042b'; lda 9af9,x'; sta 0428'; jsr 9f1f'; jmp 0f38'; 
+0e9f: lda 042b'; tax'; cmp #07'; beq 0eb6'; inc 042b'; lda 9af9,x'; sta 0428'; jsr 9f2c'; jmp 0f38'; 
+0eb6: lda #ff'; sta 17'; sta 18'; bne 0f38'; 
+0ebe: lda #00'; sta 18'; 
+0ec2: lda 17; cmp #ff; bne 0ee6; dec 042a'; ldx 042a'; bmi 0edc'; lda 9ade,x'; sta 0428'; jsr 9f1f'; jmp 0f38'; 
+0edc: lda #00'; sta 17'; jsr 1194'; jmp 0f38'; 
+0ee6: cmp #80; bne 0f12; lda 0400'; lsr'; bcc 0f07'; lda 042a'; tax'; cmp #1b'; beq 0f07'; inc 042a'; lda 9ade,x'; sta 0428'; jsr 9f2c'; jmp 0f38'; 
+0f07: lda #80'; sta 18'; lda #00'; sta 042b'; beq 0f38'; 
+0f12: lda 0400; tax; lsr; bcc 0f38; txa'; asl'; bcs 0f38'; txa'; ora #80'; sta 0400'; lda #00'; sta 042a'; lda #80'; sta 17'; lda 9f77'; cmp #60'; beq 0f38'; 
+0f33  lda #00'; sta 151a'; 
+0f38: lda 0400; tax; and #0c; bne 0f43; jmp 10cb; 
+0f43: txa; and #04; bne 0f74; lda #00; sta 042c; lda 040a; beq 0f5b; lda 15; cmp #80; bne 0f5b; jmp 10de; 
+0f5b: lda #00; sta 1b; lda #ff; sta 15; lda 05f4; cmp #a0; bcc 0f6d; lda #ff; bit 00a9; sta 16; jmp 0f93; 
+0f74: lda #ff; sta 042c; lda 040a; beq 0f87; lda 15; cmp #ff; bne 0f87; jmp 10de; 
+0f87: lda #00; sta 1b; lda #80; sta 15; lda #00; sta 16; 
+0f93: clc; lda 040a; adc #01; cmp #21; bcs 0fa5; sta 040a; 
+0fa0: lda #00; sta 0408; 
+0fa5: clc; lda 040a; adc 0408; tax; lda 9a56,x; sta 0428; asl; asl; sta 0429; lda 0457; bne 0fd4; lda 21; beq 0fc4; lda #00; bit ffa9; sta 044b; lda 044b; 
+0fcc  bmi 0fd4; lda 16; cmp #ff; beq 0fe0; 
+0fd4: lda 15; cmp #ff; beq 0fdd; jmp 9ef1; 
+0fdd: jmp 9ec3; 
+0fe0: sec; lda 0404; sbc 9a56,x; tay; and #07; sta 0404; sec; lda 0405; sbc 9a9a,x; tax; and #07; sta 0405; txa; asl; bcc 1033; pha; txa; pha; tya; pha; 
+1003  ldy #00; 
+1005: lda c851,y; sta c850,y; lda c879,y; sta c878,y; lda c8a1,y; sta c8a0,y; iny; cpy #27; bne 1005; lda c850; sta c877; lda c878; sta c89f; lda c8a0; 
+102b  sta c8c7; pla; tay; pla; tax; pla; 
+1033: tya; asl; bcc 103b; lda #ff; sta 14; 
+103b: rts; 
+103c: lda #0e; sec; sbc 0429; sta 042e; rts; 
+1046: lda 1c; bne 104e; lda 17; beq 1061; 
+104e: lda #00; sta 1a; sta 1c; lda 042c; beq 105c; lda #1b; bit 18a9; jmp 10bb; 
+1061: lda 15; beq 10ad; lda 1b; bne 109d; lda 1a; beq 1084; dec 042e; beq 1073; rts; 
+1073: dec 042d; beq 1084; jsr 103c; lda 0605; clc; adc #03; jmp 10be; 
+1084: jsr 103c; lda #ff; sta 1a; lda #04; sta 042d; lda 042c; beq 1098; lda #0c; bit 00a9; jmp 10bb; 
+109d: lda #00; sta 1a; lda 042c; beq 10a9; lda #24; bit 27a9; bne 10bb; 
+10ad: lda #00; sta 1a; lda 042c; bne 10b9; lda #1e; bit 21a9; 
+10bb: clc; adc #30; 
+10be: tax; stx 0605; inx; stx 0606; inx; stx 0607; rts; 
+10cb: sec; lda 040a; sbc #01; bmi 10d9; sta 040a; jmp 0fa0; 
+10d9: lda #00; sta 15; rts; 
+10de: lda #ff; sta 1b; sec; lda 040a; sbc #02; bmi 10f0; sta 040a; jmp 0fa0; 
+10f0: lda #00; sta 040a; sta 15; sta 1b; rts; 
+10fa: lda #ad; sta 9f77; rts; 
+1100: lda #60'; sta 9f77'; rts'; 
+1106: lda 0431; beq 110c; rts; 
+110c: jsr 11ce; lda 17; bne 1116; jmp 1194; 
+1116: lda 05f5'; and #07'; cmp #03'; bne 116b'; lda 17'; cmp #ff'; bne 1128'; jmp 116c'; 
+1128: cmp #80'; bne 112f'; jmp 1130'; 
+112f: rts'; 
+1130: lda #00'; sta 0414'; clc'; lda 041f'; adc 0422'; cmp #02'; beq 1154'; clc'; lda 0421'; adc 0424'; cmp #02'; beq 1154'; lda 041f'; ora 0421'; sta 0414'; 
+1154: lda 0420'; ora 0414'; lsr'; bcc 116b'; lda #ff'; sta 17'; lda 18'; cmp #80'; bne 116b'; lda #ff'; sta 18'; 
+116b: rts; 
+116c: lda 18'; cmp #80'; beq 116b'; lda 0426'; lsr'; bcs 118d'; lda 0422'; ora 0424'; lsr'; bcs 116b'; lda 0425'; ora 0426'; ora 0427'; lsr'; bcc 116b'; 
+118d: lda #00'; sta 17'; sta 18'; rts'; 
+1194: lda 05f5; and #07; cmp #07; beq 11b8; lda 0426; lsr; bcs 116b; lda 0422; ora 0424; lsr; bcs 11b8; lda 0425; ora 0426; ora 0427; lsr; bcs 116b; 
+11b8: lda 0400; and #fe; sta 0400; lda #04; sta 0428; lda #ff; sta 1c; sta 1f; jmp 9f1f; 
+11ce: lda 15; bne 11d3; rts; 
+11d3: cmp #ff; bne 1200; lda 0424; lsr; bcc 11e7; 
+11dd: lda #00; sta 15; sta 16; sta 040a; rts; 
+11e7: lda 0427; lsr; bcc 11ff; lda 0426; ora 0425; lsr; bcs 11ff; 
+11f6: lda 05f5; and #07; cmp #03; bne 11dd; 
+11ff: rts; 
+1200: lda 0422; lsr; bcs 11dd; lda 0425; lsr; bcc 11ff; lda 0426; ora 0427; lsr; bcs 11ff; bcc 11f6'; cld; pha; txa; pha; tya; pha; lda 01; pha; lda #35; 
+1222  sta 01; lda #05; 
+1226: sec; sbc #01; bcs 1226; lda #01; sta d019; lda #59; sta d012; lda #71; sta fffe; lda #12; sta ffff; lda d016; and #f8; ora 0405; sta d016; lda 154b; 
+124d  bne 1268; lda 0431; cmp #ff; beq 1268; jsr 181a; jsr 17ca; jsr 16a7; jsr 181a; jsr 17ca; jsr 199d; 
+1268: pla; sta 01; pla; tay; pla; tax; pla; rti; 
+1271  cld; pha; txa; pha; tya; pha; lda 01; pha; lda #35; sta 01; lda #01; sta d019; lda #76; sta d012; lda #f4; sta fffe; lda #12; sta ffff; clc; lda 0408; 
+1296  adc #01; and #03; sta 0408; lda d016; and #f8; ora 0404; sta d016; lda 0469; sec; sbc 0404; and #07; sta 0468; lda d016; and #07; sta 0469; jsr 20b5; 
+12bf  lda 154b; bne 12eb; lda 0431; bmi 12eb; lda 046d; bne 12eb; jsr 1cd8; jsr 9df4; jsr 19e5; lda 046d; bne 12eb; jsr 1d35; jsr 9f77; jsr 1106; jsr 0e79; 
+12e8  jsr 1046; 
+12eb: pla; sta 01; pla; tay; pla; tax; pla; rti; 
+12f4  cld; pha; txa; pha; tya; pha; lda 01; pha; lda #35; sta 01; lda #01; sta d019; lda #fc; sta d012; lda #61; sta fffe; lda #13; sta ffff; lda 14; cmp #ff; 
+1319  bne 1358; ldx #07; 
+131d: lda 9b0a,x; bne 1325; dec 9b12,x; 
+1325: dec 9b0a,x; lda 9b40,x; bne 1330; dec 9b48,x; 
+1330: dec 9b40,x; lda 9b58,x; bne 133b; dec 9b60,x; 
+133b: dec 9b58,x; lda 9b70,x; bne 1346; dec 9b78,x; 
+1346: dec 9b70,x; dex; bpl 131d; lda 151b; cmp #80; bne 1355; inc 21'; 
+1355: jsr 9600; 
+1358: pla; sta 01; pla; tay; pla; tax; pla; rti; 
+1361  cld; pha; txa; pha; tya; pha; lda 01; pha; lda #35; sta 01; lda #01; sta d019; lda #41; sta d012; lda #17; sta fffe; lda #12; sta ffff; lda d016; 
+1385  and #f8; sta d016; jsr 2162; ldy #10; 
+138f: lda 05f4,y; sta d000,y; dey; bpl 138f; lda 14; bne 13b2; jsr 14e7; ldy #07; 
+13a1: lda 0605,y; sta cbf8,y; dey; bpl 13a1; lda 154b; bne 13b5; jsr 160a; 
+13b2: jsr 41c0; 
+13b5: pla; sta 01; pla; tay; pla; tax; pla; rti; 
+13be: jsr 20aa; lda #00; jsr 10bb; ldy 20; dey; tya; asl; asl; clc; adc 0456; tay; lda 60ea,y; clc; adc #05; sta 05f4; sta 05f6; sta 05f8; sta 05fa; lda 60eb,y; 
+13e6  sta 05f5; clc; adc #01; sta 05f7; clc; adc #01; sta 05f9; clc; adc #01; sta 05fb; lda #00; sta 0604; jsr 1411; jsr 2071; lda #00; sta 0431; lda #07; 
+140d  sta d015; rts; 
+1411: lda d01c; ora #03; sta d01c; lda 9d20; sta d025; lda 9d21; sta d026; ldy 1536; lda 143b,y; sta d027; lda 143d,y; sta d028; lda 143f,y; sta d029; 
+143a  rts; 
+143b= 070d0604010160
+1442: lda 1d'; beq 1447'; rts'; 
+1447: lda #ff'; sta 1d'; sta 0431'; lda #2d'; jsr 10bb'; lda d01c'; and #f8'; sta d01c'; ldx #01'; stx d028'; ldx #07'; stx d027'; stx d029'; ldy #00'; 
+146a  jsr 9a4f'; lda #00'; sta 02'; lda #cc'; sta 03'; lda #80'; sta 04'; lda #a0'; sta 05'; lda #34'; sta 01'; ldx #0a'; ldy #00'; 
+1485: lda (02),y'; pha'; lda (04),y'; sta (02),y'; pla'; sta (04),y'; dey'; bne 1485'; inc 03'; inc 05'; dex'; bne 1485'; lda #35'; sta 01'; jsr 1411'; 
+14a0  lda #00'; sta 1a'; sta 046b'; sta 1d'; rts'; 
+14aa: lda #00; sta 046b; lda 22; beq 14c1; lda cc03'; cmp #03'; bne 14ce'; lda #04'; sta 151a'; bne 14c8'; 
+14c1: lda cc03; cmp #03; beq 14ce; 
+14c8: jsr 1442'; jmp 14d9'; 
+14ce: ldy #00; jsr 9a4f; jsr 9a4f; jsr 9a4f; 
+14d9: rts; 
+14da: cmp 14f5; beq 14e6; sta 14f5; clc; jsr 41c9; 
+14e6: rts; 
+14e7: lda 151a; bmi 14f4; jsr 41c6; lda #ff; sta 151a; 
+14f4: rts; 
+14f5= 00000001010102010101020101010201010102010101020101010201010102010101020202000000
+151d: sta 154a; 
+1520: dex; bne 1520; jsr 9f77; lda 0401; bne 1535; ldx #00; dey; bne 1520; dec 154a; bne 1520; 
+1535: rts; 
+1536= 00000000000000000000000000000000000000000000000000001012051313003100060f12000f0e0500010e04003200
+1566= 060f120014170f00100c01190512ff1b00313938370002190014090d050017011210ff1712091414050e000219000112
+1596= 0d090e0007051313051214ff011214170f120b000d001412050e1a00002e0000130f150e040003000815050c13020503
+15c6= 0bff14090d0500000000020f0e1513000000000013030f1205ff0030300000001800003130000000f7ff14090d05000f
+15f6= 1514ff1701121000140f000c0516050cff000000
+160a: dec 9d32; bpl 1615; lda #07; sta 9d32; rts; 
+1615: lda 9d32; tay; asl; asl; asl; tax; lda 060d,x; sec; sbc #01; sta 060d,x; bpl 160a; lda 9d33,x; sta 060d,x; lda 9d6b,y; sta 0e; lda 9d72,y; sta 0f; 
+1638  lda 9d39,x; sta 10; lda 9d3a,x; sta 11; lda 060e,x; sec; sbc #01; sta 060e,x; bpl 1653; lda 9d34,x; sta 060e,x; 
+1653: asl; tay; lda (10),y; sta 12; iny; lda (10),y; sta 13; lda 9d35,x; tay; 
+1662: lda (12),y; sta (0e),y; dey; bpl 1662; ldy #07; 
+166b: lda c238,y; sta c790,y; dey; bpl 166b; rts; 
+1675: ldx #00; 
+1677: lda 9b90,x; beq 16a1; lda 9b70,x'; sta 0e'; lda 9b78,x'; sta 0f'; jsr 1d14'; lda 9b88,x'; tay'; txa'; pha'; lda 9b80,x'; sta (0e),y'; tax'; lda ab00,x'; 
+1698  sta (10),y'; pla'; tax'; lda #00'; sta 9b90,x'; 
+16a1: inx; cpx #03; bne 1677; rts; 
+16a7: dec 044f; bmi 16ad; rts; 
+16ad: lda #02; sta 044f; jsr 1675; ldx #02; stx 044e; jsr 16cc; dec 044e; ldx 044e; jsr 16cc; dec 044e; ldx 044e; 
+16cc: lda 9b68,x; bne 1704; rts; 
+16d2: clc'; lda 0e'; adc #a0'; sta 0e'; lda 0f'; adc #00'; sta 0f'; lda 9b98,x'; bne 16ea'; jsr 1c69'; jmp 16f2'; 
+16ea: jsr 1d14'; lda #08'; jsr 1d20'; 
+16f2: sec'; lda 0e'; sbc #a0'; sta 0e'; lda 0f'; sbc #00'; sta 0f'; lda #02'; jmp 1742'; 
+1704: tay'; lda 9b70,x'; sta 0e'; lda 9b78,x'; sta 0f'; tya'; cmp #01'; bcc 1742'; cmp #06'; bcs 173e'; pha'; tay'; clc'; lda 0e'; adc #a0'; sta 0e'; lda 0f'; 
+1723  adc #00'; sta 0f'; jsr 1d14'; lda 9d22,y'; jsr 1d20'; sec'; lda 0e'; sbc #a0'; sta 0e'; lda 0f'; sbc #00'; sta 0f'; pla'; 
+173e: cmp #07'; beq 16d2'; 
+1742: cmp #09'; bne 176f'; ldx 044e'; lda 9b98,x'; beq 1766'; lda 0467'; bne 1766'; dec 0467'; clc'; lda 0e'; adc #a0'; sta 0e'; lda 0f'; adc #00'; sta 0f'; 
+1763  jsr 1c69'; 
+1766: ldx 044e'; lda #00'; sta 9b68,x'; rts'; 
+176f: tay'; lda 9d28,y'; sta 9b88,x'; tay'; pha'; txa'; pha'; tya'; pha'; ldx #c8'; stx 12'; stx 13'; clc'; adc 0e'; sta 12'; lda 0f'; adc #00'; sta 13'; 
+178d  sec'; lda #c8'; sbc 12'; tay'; lda #c8'; sbc 13'; bne 179a'; tya'; 
+179a: bcc 17a9'; pla'; tay'; pla'; tax'; pla'; lda #00'; sta 9b90,x'; jmp 17c3'; 
+17a9: pla'; tay'; pla'; tax'; pla'; lda (0e),y'; sta 9b80,x'; lda #01'; sta 9b90,x'; lda #f7'; sta (0e),y'; jsr 1d14'; lda #01'; sta (10),y'; 
+17c3: ldx 044e'; inc 9b68,x'; rts'; 
+17ca: ldx 0450; lda 9b38,x; bne 17d3; rts; 
+17d3: lda 9b40,x'; sta 0e'; lda 9b48,x'; sta 0f'; lda 9b38,x'; tay'; cmp #07'; bne 17ed'; lda #00'; sta 9b38,x'; jmp 1981'; 
+17ed: inc 9b38,x'; tya'; tax'; dex'; ldy #00'; lda 9dc5,x'; sta (0e),y'; iny'; lda 9dcb,x'; sta (0e),y'; iny'; lda 9dd1,x'; sta (0e),y'; ldy #28'; lda 9dd7,x'; 
+180b  sta (0e),y'; iny'; lda 9ddd,x'; sta (0e),y'; iny'; lda 9de3,x'; sta (0e),y'; rts'; 
+181a: dec 0450; bpl 1824; lda #07; sta 0450; 
+1824: ldx 0450; lda 9b02,x; bne 182d; rts; 
+182d: lda 9b0a,x'; sta 0e'; lda 9b12,x'; sta 0f'; lda 9b02,x'; ldx #1c'; cmp #01'; beq 1861'; ldx #22'; cmp #02'; beq 1861'; ldx #28'; cmp #03'; beq 1861'; 
+184c  cmp #04'; beq 1861'; cmp #05'; beq 1861'; cmp #06'; beq 1864'; ldx 0450'; lda #00'; sta 9b02,x'; rts'; 
+1861: jmp 18db'; 
+1864: ldy #50'; lda (0e),y'; jsr 9f40'; sta 0451'; iny'; lda (0e),y'; jsr 9f40'; clc'; adc 0451'; sta 0451'; iny'; lda (0e),y'; jsr 9f40'; clc'; adc 0451'; 
+1885  sta 0451'; beq 18b9'; cmp #01'; bne 18a4'; ldy #50'; lda (0e),y'; jsr 9f40'; lsr'; bcc 18ab'; jsr 1981'; inc 0e'; bne 18a1'; inc 0f'; 
+18a1: jmp 18bc'; 
+18a4: ldx 0450'; inc 9b02,x'; rts'; 
+18ab: jsr 1981'; lda 0e'; bne 18b4'; dec 0f'; 
+18b4: dec 0e'; jmp 18bc'; 
+18b9: jsr 1988'; 
+18bc: clc'; lda 0e'; adc #28'; sta 0e'; lda 0f'; adc #00'; sta 0f'; ldx 0450'; lda 0e'; sta 9b0a,x'; lda 0f'; sta 9b12,x'; ldx #28'; jmp 18e7'; 
+18db: ldy 0450'; clc'; lda 9b02,y'; adc #01'; sta 9b02,y'; 
+18e7: jsr 1d14'; ldy #00'; jsr 1994'; ldy #01'; jsr 1994'; ldy #02'; jsr 1994'; ldy #28'; jsr 1994'; ldy #29'; jsr 1994'; ldy #2a'; jsr 1994'; ldx 0450'; 
+190b  lda 9b02,x'; cmp #06'; bne 1980'; sec'; lda 0e'; sbc #52'; sta 0e'; lda 0f'; sbc #00'; sta 0f'; ldx #00'; ldy #02'; 
+1923: lda (0e),y'; cmp #2d'; beq 1930'; inx'; iny'; cpy #07'; bne 1923'; rts'; 
+1930: txa'; clc'; adc 0e'; sta 0e'; lda 0f'; adc #00'; sta 0f'; sec'; lda 0e'; sbc #28'; sta 0e'; lda 0f'; sbc #00'; sta 0f'; ldy #50'; lda (0e),y'; jsr 9f40'; 
+1950  sta 0451'; iny'; lda (0e),y'; jsr 9f40'; ora 0451'; sta 0451'; iny'; lda (0e),y'; jsr 9f40'; ora 0451'; lsr'; bcs 1980'; jsr 1988'; clc'; lda 0e'; 
+1971  adc #28'; sta 0e'; lda 0f'; adc #00'; sta 0f'; ldx #28'; jmp 18e7'; 
+1980: rts'; 
+1981: ldy #28'; lda #00'; jsr 198b'; 
+1988: ldy #00'; tya'; 
+198b: sta (0e),y'; iny'; 
+198e: sta (0e),y; iny; sta (0e),y; rts; 
+1994: txa'; sta (0e),y'; lda #09'; sta (10),y'; inx'; rts'; 
+199d: dec 0454; bpl 19a7; ldx #07; stx 0454; 
+19a7: ldx 0454; lda 9b50,x; bne 19b0; rts; 
+19b0: tay'; lda 9b58,x'; sta 0e'; lda 9b60,x'; sta 0f'; cpy #01'; beq 19d0'; cpy #02'; beq 19d4'; cpy #03'; beq 19d8'; ldx 0454'; lda #00'; sta 9b50,x'; 
+19cf  rts'; 
+19d0: lda #2e'; bne 19da'; 
+19d4: lda #2f'; bne 19da'; 
+19d8: lda #00'; 
+19da: ldy #00'; sta (0e),y'; ldx 0454'; inc 9b50,x'; rts'; 
+19e5: lda 041a; cmp #28; bcc 19fc; cmp #2f; bcs 19fc; lda 0448'; cmp #03'; bcc 19fc'; lda #03'; sta 0448'; 
+19fc: ldy #08; 
+19fe: lda 0416,y; cmp 043f,y; bne 1a0a; dey; bpl 19fe; rts; 
+1a0a: lda 0416,y; sta 043f,y; dey; bpl 1a0a; lda 041c; cmp #8f; beq 1a28; lda 041d; cmp #8f; beq 1a28; lda 041e; cmp #8f; bne 1a2b; 
+1a28: jmp 1d9f'; 
+1a2b: lda 041a; cmp #d9; bne 1a3d; lda 0457'; bne 1a3c'; lda #ff'; sta 046d'; 
+1a3c: rts'; 
+1a3d: lda 0417; cmp #f8; bne 1a68; lda 2137'; beq 1a4a'; rts'; 
+1a4a: lda 17'; cmp #80'; beq 1a51'; rts'; 
+1a51: lda #ff'; sta 2137'; sec'; lda 0e'; sbc #a0'; sta 0e'; lda 0f'; sbc #00'; sta 0f'; ldy #00'; jmp 1ba0'; 
+1a68: ldy #00; 
+1a6a: lda 041c,y; cmp #52; bne 1a74; jmp 1c3c'; 
+1a74: cmp #53; bne 1a7b; jmp 1c3c'; 
+1a7b: iny; cpy #03; bne 1a6a; 
+1a80: lda 0432; sta 0e; lda 0433; sta 0f; lda 0e; bne 1a90; dec 0f; 
+1a90: dec 0e; lda 041f; asl; bcs 1ac5; lda 0422; asl; bcs 1ab5; lda 0421; asl; bcs 1aad; lda 0424; asl; bcs 1abd; jmp 1aef; 
+1aad: ldy #02'; lda 0418'; jmp 1aca'; 
+1ab5: ldy #50'; lda 0419'; jmp 1aca'; 
+1abd: ldy #52; lda 041b; jmp 1aca; 
+1ac5: lda 0416'; ldy #00'; 
+1aca: cmp #a9; bne 1ad1; jmp 1c08'; 
+1ad1: iny; cmp #a7; bne 1ad9; jmp 1c08; 
+1ad9: tax'; tya'; clc'; adc #27'; tay'; txa'; cmp #a8'; bne 1ae7'; jmp 1c08'; 
+1ae7: iny'; cmp #a6'; bne 1aef'; jmp 1c08'; 
+1aef: lda 17; cmp #80; beq 1af6; rts; 
+1af6: lda 22'; bne 1afd'; jmp 1b79'; 
+1afd: ldy #02'; lda 0417'; cmp #43'; beq 1b10'; dey'; cmp #44'; beq 1b10'; dey'; cmp #45'; bne 1b79'; 
+1b10: jsr 1bef'; jsr 1bfc'; cmp #cc'; beq 1b57'; cmp #73'; beq 1b48'; cmp #74'; bne 1b78'; ldx #07'; 
+1b24: lda 9b38,x'; beq 1b2d'; dex'; bpl 1b24'; rts'; 
+1b2d: lda #01'; sta 9b38,x'; lda #06'; sta 151a'; lda 0e'; sta 9b40,x'; lda 0f'; sta 9b48,x'; lda #50'; ldx #00'; jmp 991d'; 
+1b48: lda 0467'; bpl 1b52'; lda #03'; sta 0467'; 
+1b52: ldy #ff'; jmp 1ba0'; 
+1b57: ldx #07'; 
+1b59: lda 9b02,x'; beq 1b62'; dex'; bpl 1b59'; rts'; 
+1b62: lda #01'; sta 9b02,x'; lda 0e'; sta 9b0a,x'; lda 0f'; sta 9b12,x'; lda #50'; ldx #00'; jmp 991d'; 
+1b78: rts'; 
+1b79: ldy #02'; lda 0417'; cmp #49'; beq 1b8c'; dey'; cmp #4a'; beq 1b8c'; dey'; cmp #4b'; bne 1b78'; 
+1b8c: jsr 1bef'; jsr 1bfc'; ldy #00'; cmp #d5'; beq 1ba0'; lda #ff'; sta 046c'; jmp 1c69'; 
+1ba0: ldx #02'; 
+1ba2: lda 9b68,x'; beq 1bab'; 
+1ba7: dex'; bpl 1ba2'; rts'; 
+1bab: lda 9b90,x'; bne 1ba7'; tya'; sta 9b98,x'; lda #02'; sta 151a'; lda 2137'; beq 1bc1'; jsr 1c69'; 
+1bc1: jsr 1d14'; ldy #00'; lda (10),y'; and #0f'; cmp #08'; beq 1bd3'; cmp #0f'; beq 1bd3'; rts'; 
+1bd3: lda #01'; jsr 1d20'; lda #01'; sta 9b68,x'; lda 0e'; sec'; sbc #a0'; sta 9b70,x'; lda 0f'; sbc #00'; sta 9b78,x'; jmp 1c1d'; 
+1bef: tya'; clc'; adc 0e'; sta 0e'; lda 0f'; adc #00'; sta 0f'; rts'; 
+1bfc: clc'; ldy #00'; lda (0e),y'; iny'; adc (0e),y'; iny'; adc (0e),y'; rts'; 
+1c08: lda #02; sta 151a; lda #00; jsr 198e; tya; clc; adc #28; tay; lda #00; dey; jsr 198e; 
+1c1d: sed; clc; lda 0434; adc #01; sta 0434; cld; bcc 1c35; inc 043c'; lda #08'; sta 151a'; jsr 0ded'; 
+1c35: lda #25; ldx #00; jmp 991d; 
+1c3c: lda 0457'; cmp #01'; bne 1c44'; rts'; 
+1c44: ldx #07'; 
+1c46: lda 9b50,x'; beq 1c4f'; dex'; bpl 1c46'; rts'; 
+1c4f: tya'; clc'; adc #a0'; adc 0432'; sta 9b58,x'; lda 0433'; adc #00'; sta 9b60,x'; lda #01'; sta 9b50,x'; jmp 1a80'; 
+1c69: jsr 1d14'; ldy #00'; lda #4c'; sta (0e),y'; lda #08'; sta (10),y'; iny'; lda #4d'; sta (0e),y'; lda #08'; sta (10),y'; iny'; lda #4e'; sta (0e),y'; 
+1c84  lda #08'; sta (10),y'; ldy #28'; lda #4f'; sta (0e),y'; lda #08'; sta (10),y'; iny'; lda #50'; sta (0e),y'; lda #08'; sta (10),y'; iny'; lda #51'; 
+1c9e  sta (0e),y'; lda #08'; sta (10),y'; rts'; 
+1ca5: lda #35; sta 02; lda #04; sta 03; ldy #00; lda #2a; ldx #02; jsr 98d9; lda #34; sta 02; lda #04; sta 03; ldy #00; lda #36; ldx #00; jsr 98d9; lda #49; 
+1cc9  sta 02; lda #04; sta 03; ldy #00; lda #4b; ldx #00; jmp 98d9; 
+1cd8: dec 0448; bpl 1d0d; lda #28; sta 0448; sed; sec; lda 0449; sbc #01; sta 0449; lda 044a; sbc #00; sta 044a; cld; lda 0449; clc; adc 044a; cmp #03; 
+1cfe  beq 1d0e; lda 0467; bmi 1d0d; beq 1d0d; sec'; sbc #01'; sta 0467'; 
+1d0d: rts; 
+1d0e: lda #02'; sta 0465'; rts'; 
+1d14: lda 0e'; sta 10'; clc'; lda 0f'; adc #10'; sta 11'; rts'; 
+1d20: ldy #00'; sta (10),y'; iny'; sta (10),y'; iny'; sta (10),y'; ldy #28'; sta (10),y'; iny'; sta (10),y'; iny'; sta (10),y'; rts'; 
+1d35: lda 0465; beq 1d3b; rts'; 
+1d3b: lda 0457; cmp #ff; bne 1d4f; lda 05f5'; cmp #1e'; bcs 1d84'; lda #00'; sta d015'; rts'; 
+1d4f: lda 0457; beq 1d55; rts'; 
+1d55: lda 05f5; cmp #fa; bcs 1d7e; lda 041d; cmp #a2; beq 1d7e; cmp #a3; beq 1d7e; lda 0422; ora 0423; ora 0424; asl; asl; bcc 1d84; asl; bcc 1d7e; lda 22'; 
+1d79  cmp #07'; bcc 1d7e'; rts'; 
+1d7e: lda 17; cmp #80; bne 1d85; 
+1d84: rts; 
+1d85: lda #ff; sta 0465; sta 0431; ldx #02; lda 21; beq 1d9b; ldx #00; cmp #80; bcc 1d9b; ldx #02'; 
+1d9b: stx 0456; rts; 
+1d9f: lda 0457'; beq 1da5'; rts'; 
+1da5: lda 20'; cmp #20'; bne 1db1'; lda #ff'; sta 046d'; rts'; 
+1db1: lda #08'; sta 151a'; lda #ff'; sta 0457'; lda 20'; sta 0458'; lda 0404'; sta 0459'; lda 05f4'; sta 045d'; lda 05f5'; sta 045e'; jsr 20d9'; lda 0432'; 
+1dd8  clc'; adc #98'; sta 045f'; lda 0433'; adc #00'; sta 0460'; rts'; 
+1de7: lda 0464'; beq 1def'; jmp 1ed2'; 
+1def: lda 0457'; cmp #ff'; beq 1df9'; jmp 1eae'; 
+1df9: ldy #07'; 
+1dfb: lda 9b02,y'; clc'; adc 9b38,y'; clc'; adc 9b50,y'; clc'; adc 9b68,y'; bne 1dfb'; dey'; bpl 1dfb'; jsr 0ced'; lda #80'; sta 0457'; lda 21'; sta 045c'; 
+1e1c  ldx #ff'; stx 0431'; inx'; stx 040a'; lda 20'; cmp #20'; bne 1e2f'; lda #21'; bne 1e42'; 
+1e2f: inc 045b'; lda 045b'; cmp #27'; bcc 1e3e'; 
+1e39: lda #22'; sta 045b'; 
+1e3e: cmp #22'; bcc 1e39'; 
+1e42: sta 20'; jsr 9936'; jsr 0d07'; jsr 0e34'; lda #07'; sta 0404'; sta 0469'; jsr 1fb0'; jsr 13be'; ldx #c7'; stx 060a'; inx'; stx 060b'; inx'; stx 060c'; 
+1e68  lda d01b'; and #07'; sta d01b'; lda d01c'; and #07'; sta d01c'; lda #0e'; sta d02c'; sta d02d'; sta d02e'; lda 0604'; ora #e0'; sta 0604'; lda #0e'; 
+1e8d  sta 05fe'; lda #26'; sta 0600'; lda #3e'; sta 0602'; lda #e9'; sta 05ff'; sta 0601'; sta 0603'; lda d015'; ora #e0'; sta d015'; rts'; 
+1eae: lda 05f5'; cmp #d3'; bne 1ed1'; lda 0604'; lsr'; bcc 1ed1'; lda 05f4'; cmp #0b'; bcc 1ed1'; lda #00'; sta 040a'; lda #ff'; sta 0464'; lda #80'; sta 0431'; 
+1ed1: rts'; 
+1ed2: jsr 2071'; lda #02'; sta 0428'; jsr 9f2c'; lda 05ff'; sec'; sbc #02'; sta 05ff'; sta 0601'; sta 0603'; lda 05f5'; cmp #40'; bcs 1ed1'; lda #00'; 
+1ef5  sta d015'; sta 0464'; sta 040a'; sta 14'; ldy #08'; jsr 9a4f'; lda 0458'; sta 20'; lda 0459'; sta 0404'; jsr 0d07'; jsr 0e34'; jsr 1fb0'; jsr 9936'; 
+1f1c  lda 045c'; sta 21'; cmp #ff'; bne 1f28'; lda #ff'; bit 00a9'; sta 044b'; lda #01'; sta 0457'; lda 045f'; sta 04'; sta 06'; lda 0460'; sta 05'; clc'; 
+1f3f  adc #10'; sta 07'; ldy #00'; 
+1f45: lda (04),y'; cmp #8f'; beq 1f4f'; iny'; bpl 1f45'; rts'; 
+1f4f: inc 200e'; lda 200e'; cmp #54'; bcc 1f5e'; lda #52'; sta 200e'; 
+1f5e: sta (04),y'; lda #08'; sta (06),y'; iny'; lda (04),y'; cmp #8f'; beq 1f4f'; jsr 2108'; jsr 20aa'; lda 045d'; sta 05f4'; sta 05f6'; sta 05f8'; ldx #db'; 
+1f7f  stx 05f5'; inx'; stx 05f7'; inx'; stx 05f9'; jsr 2071'; jsr 1100'; lda #00'; sta 0431'; sta 0401'; lda #08'; sta 151a'; lda #01'; sta 0400'; ldy #00'; 
+1fa4  jsr 9a4f'; jsr 10fa'; lda #00'; sta 0457'; rts'; 
+1fb0: lda #ff'; sta 0431'; lda #00'; sta 04'; lda #ac'; sta 05'; lda #c8'; sta 06'; lda #c8'; sta 07'; lda #c8'; sta 08'; lda #d8'; sta 09'; ldx #13'; 
+1fcf  stx 045a'; 
+1fd2: ldy #27'; 
+1fd4: lda (04),y'; pha'; lda (06),y'; sta (04),y'; pla'; sta (06),y'; tax'; lda ab00,x'; sta (08),y'; dey'; bpl 1fd4'; inc 05'; clc'; lda 06'; adc #28'; 
+1fee  sta 06'; lda 07'; adc #00'; sta 07'; clc'; lda 08'; adc #28'; sta 08'; lda 09'; adc #00'; sta 09'; dec 045a'; bpl 1fd2'; lda #00'; sta 0431'; rts'; 
+200e= 52
+200f: dec 043c; lda #07; jsr 14da; lda #80; sta 0431; lda #2a; jsr 10bb; ldy #00; 
+2023: lda 9aec,y; cmp #ff; beq 2036; sta 0428; jsr 9f2c; jsr 2071; iny; bne 2023; 
+2036: lda 9aec,y; sta 0428; jsr 9f1f; jsr 2071; lda 05f5; cmp #fa; bcs 205e; dey; bpl 2036; lda #03; sta 0428; 
+2051: jsr 9f1f; jsr 2071; lda 05f5; cmp #fa; bcc 2051; 
+205e: ldy #00; jsr 9a4f; lda #00; sta 0431; sta 05f5; sta 0465; jmp 3453; 
+2071: lda 05f5; cmp d001; bne 2071; rts; 
+207a: lda #ff; sta 0467; ldy #2d; lda #00; sta 044b; sta d015; sta d01a; sta d020; sta d021; sta 0465; sta 0431; sta 046b; 
+209b: sta 0400,y; sta 046a,y; dey; bpl 209b; lda #00; sta d418; rts; 
+20aa: ldy #0a; lda #00; 
+20ae: sta 0014,y; dey; bpl 20ae; rts; 
+20b5: ldy #0e; 
+20b7: lda 05f4,y; sec; sbc 0468; sta 05f4,y; txa; rol; tax; dey; dey; cpy #04; bne 20b7; txa; asl; asl; asl; eor #ff; and #f8; eor 0604; sta 0604; rts; 
+20d9: ldy #10'; 
+20db: lda 05f4,y'; sta 213a,y'; dey'; bpl 20db'; lda d01b'; sta 214b'; lda d01c'; sta 214c'; lda d015'; sta 214d'; ldy #07'; 
+20f8: lda d027,y'; sta 214e,y'; lda 0605,y'; sta 2156,y'; dey'; bpl 20f8'; rts'; 
+2108: ldy #10'; 
+210a: lda 213a,y'; sta 05f4,y'; dey'; bpl 210a'; lda 214b'; sta d01b'; lda 214c'; sta d01c'; lda 214d'; sta d015'; ldy #07'; 
+2127: lda 214e,y'; sta d027,y'; lda 2156,y'; sta 0605,y'; dey'; bpl 2127'; rts'; 
+2137= 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+2162: jmp 2166; 
+2165= 60
+2166: lda 0497; beq 2185; dec 0497'; ldy 0497'; lda 3202,y'; sta d021'; tya'; clc'; adc #04'; tax'; jsr 2980'; lda #0d'; sta 151a'; rts'; 
+2185: lda 1d; bne 2201; lda #fd; sta dc00; lda dc01; cmp #7f; beq 21bf; lda #7f; sta dc00; lda dc01; lda #df; beq 21b9; nop; nop; jsr 0805; lda dc01; cmp #ef; 
+21ab  bne 21c9; lda 22'; cmp #05'; beq 220f'; cmp #06'; beq 222f'; bne 21ce'; 
+21b9: jmp 8e20'; 
+21bc= 606060
+21bf: ldx #ff'; stx 154b'; inx'; stx d418'; rts'; 
+21c9: lda #00; sta 154b; 
+21ce: lda 14; bne 21fe; lda 0457; bne 2201; lda 9f77; cmp #60; bne 21e1; jmp 2d0f'; 
+21e1: lda 0431; bne 2201; lda 151b; bne 2201; cli; jsr 2244; jsr 2858; jsr 2528; jsr 24c8; jsr 24ed; jsr 2a37; 
+21fe: jsr 2aa3; 
+2201: lda 1d; beq 220a; ldx #00'; jsr 2f3c'; 
+220a: lda #00; sta 1f; rts; 
+220f: lda #04'; sta 22'; sta 0494'; lda #00'; sta 0495'; 
+221b: ldx #07'; 
+221d: lda 0744,x'; cmp #02'; bne 2229'; lda #00'; sta 071c,x'; 
+2229: dex'; cpx #04'; bcs 221d'; rts'; 
+222f: lda #04'; sta 22'; sta 0497'; lda #0e'; sta 151a'; lda d021'; sta 3202'; jmp 221b'; 
+2244: lda 20; cmp 0484; beq 2253; sta 0484; lda #00; sta 0474; 
+2253: lda 21; cmp 0475; beq 229a; sta 0475; lda d015; cmp #ff; beq 229a; ldy 20; dey; tya; asl; tay; lda 3d20,y; sta 10; lda 3d21,y; sta 11; 
+2274: ldy 0474; lda (10),y; cmp #ff; beq 229a; sec; sbc #01; cmp 21; beq 229b; bcs 229a; clc'; lda 0474'; adc #03'; sta 0474'; lda 0475'; adc #00'; sta 0475'; 
+2297  jmp 2274'; 
+229a: rts; 
+229b: clc; lda 0474; adc #03; sta 0474; lda 0475; adc #00; sta 0475; lda (10),y; sta 31ef; iny; lda (10),y; sta 31f0; iny; lda (10),y; cmp #0b; bne 22c3; 
+22be  ldx 22; lda 3000,x; 
+22c3: sta 31f1; asl; tax; lda 3009,x; sta 12; lda 300a,x; sta 13; ldy #07; lda d015; 
+22d7: asl; bcc 22e0; dey; cpy #04; bcs 22d7; rts'; 
+22e0: sty 0476; ldy #03; lda (12),y; cmp #03; bcc 2303; lda #00'; sta 3220'; sta 07ab'; sta 07aa'; sta 07a9'; lda #28'; sta 3227'; ldx #07'; stx 0476'; 
+2303: ldx #14; stx 0477; ldx 0476; 
+230b: lda (12),y; sta 071c,x; txa; clc; adc #08; tax; iny; dec 0477; bne 230b; ldx 0476; lda 071c,x; cmp #03; bcs 2328; jmp 2412; 
+2328: cmp #04'; bcs 239f'; lda #04'; sta 321f'; ldy #00'; lda (12),y'; tax'; stx 060c'; inx'; stx 060b'; inx'; stx 060a'; lda #e0'; ora d01c'; sta d01c'; 
+2349  lda d01b'; and #0f'; sta d01b'; iny'; iny'; lda (12),y'; sta d02c'; sta d02d'; sta d02e'; lda 0604'; ora #e0'; sta 0604'; lda #4f'; sta 0602'; lda #67'; 
+236d  sta 0600'; lda #7f'; sta 05fe'; ldx 31f0'; lda 31d3,x'; clc'; adc #1d'; sta 05ff'; sta 0601'; sta 0603'; ldx 0476'; lda d015'; ora 0744,x'; sta d015'; 
+2393  lda #00'; sta 3221'; sta 3224'; sta 3228'; rts'; 
+239f: ldy #00'; lda (12),y'; tax'; stx 060c'; inx'; stx 060b'; inx'; stx 060a'; inx'; stx 0609'; lda d01c'; and #0f'; sta d01c'; lda d01b'; and #1f'; sta d01b'; 
+23c3  lda #07'; sta d02b'; sta d02c'; lda #01'; sta d02d'; sta d02e'; lda 0604'; ora #f0'; sta 0604'; lda #4f'; sta 0602'; sta 0600'; sta 05fe'; sta 05fc'; 
+23e9  ldx 31f0'; lda 31d3,x'; sta 05ff'; sta 0603'; clc'; adc #15'; sta 0601'; sta 05fd'; lda d015'; ora #f0'; sta d015'; lda #00'; sta 3221'; sta 3224'; 
+240e  sta 3228'; rts'; 
+2412: ldy #00; lda (12),y; sta 0605,x; lda #01; sta 0794,x; lda #00; sta 07a4,x; lda 0784,x; sta 079c,x; lda 077c,x; sta 078c,x; lda 0744,x; cmp #02; bne 2467; 
+2436  lda #00; sta 046c; iny; lda (12),y; sta 0492; iny; lda (12),y; sta 0493; lda 31fa,x; and d01c; sta d01c; lda 31f2,x; ora d01b; sta d01b; lda d022; 
+245c  sta d027,x; lda #00; sta 0794,x; jmp 24a2; 
+2467: iny; lda (12),y; lsr; bcc 2476; lda 31fa,x'; and d01c'; jmp 247c'; 
+2476: lda 31f2,x; ora d01c; 
+247c: sta d01c; lda (12),y; lsr; lsr; bcs 248e; lda 31fa,x; and d01b; jmp 2494; 
+248e: lda 31f2,x; ora d01b; 
+2494: sta d01b; iny; lda (12),y; sta 07ac,x; and #7f; sta d027,x; 
+24a2: lda 31f2,x; pha; ora 0604; sta 0604; txa; asl; tay; lda #4f; sta 05f4,y; ldx 31f0; lda 31d3,x; clc; adc #1d; sta 05f5,y; pla; ora d015; sta d015; 
+24c7  rts; 
+24c8: ldy #07; lda 0604; 
+24cd: asl; bcs 24d6; dey; cpy #03; bcs 24cd; rts; 
+24d6: pha; tya; asl; tax; lda 05f4,x; cmp #5a; bcc 24e8; cmp #f0; bcs 24e8; jsr 250a; 
+24e8: dey; pla; jmp 24cd; 
+24ed: ldx #0f; 
+24ef: lda 05f4,x; cmp #fa; bcs 2501; cmp #1e; bcc 2501; 
+24fa: dex; dex; cpx #07; bcs 24ef; 
+2500: rts; 
+2501: txa; lsr; tay; jsr 2515; jmp 24fa; 
+250a: lda 0723; cmp #03; bcc 2515; cpy #03'; bne 2500'; 
+2515: lda d015; and 31fa,y; sta d015; lda 0604; and 31fa,y; sta 0604; rts; 
+2528: lda 0494; beq 2537; dec 0495'; bne 2500'; lda #00'; sta 0494'; 
+2537: ldy #07; lda d015; 
+253c: asl; bcs 2545; 
+253f: dey; cpy #04; bcs 253c; rts; 
+2545: sta 0479; sty 047a; tya; asl; sta 047b; lda 071c,y; cmp #03; bcc 255e; cmp #04'; beq 2500'; jmp 2da1'; 
+255e: jsr 27a1; bcc 2566; jmp 265f; 
+2566: jsr 277d; bcc 256e; jmp 265f'; 
+256e: ldx 047a; lda 071c,x; beq 25cc; lda 0794,x; bne 25a4; dec 079c,x; lda 079c,x; cmp 0784,x; beq 259e; tay; ldx 047b; lda 9ade,y; ldy 047a; clc; adc 05f5,x; 
+2594  clc; adc 0774,y; sta 05f5,x; jmp 265c; 
+259e: jsr 266b; jmp 265c; 
+25a4: inc 079c,x; lda 079c,x; tay; lda 9ade,y; sta 0488; cmp #ff; beq 259e; ldy 047a; ldx 047b; lda 05f5,x; sec; sbc 0488; sec; sbc 0774,y; sta 05f5,x; 
+25c9  jmp 265c; 
+25cc: jsr 26bb; ldx 047a; lda 0784,x; beq 2606; cmp #02; beq 262d; lda 047e; jsr 9f40; lsr; bcc 2621; ldx 047a; lda 0794,x; beq 25f7; lda 047d; jsr 9f40; 
+25f2  lsr; bcc 2600; bcs 262d; 
+25f7: lda 047f; jsr 9f40; lsr; bcs 262d; 
+2600: jsr 266b; jmp 262d; 
+2606: lda 047d; jsr 9f40; lsr; bcs 262d; lda 047e; jsr 9f40; lsr; bcs 262d; lda 047f; jsr 9f40; lsr; bcs 262d; 
+2621: ldx 047b; lda 05f5,x; clc; adc #04; sta 05f5,x; 
+262d: ldx 047a; lda 0794,x; beq 263b; lda 047c; jmp 263e; 
+263b: lda 0481; 
+263e: jsr 9f40; lsr; bcc 2647; jsr 266b; 
+2647: ldy 047a; ldx 047b; lda 0774,y; sta 0482; lda 0794,y; sta 0483; jsr 2685; 
+265c: jsr 27ff; 
+265f: jsr 2f2a; lda 0479; ldy 047a; jmp 253f; 
+266b: ldx 047a; lda 0794,x; eor #01; sta 0794,x; beq 267e; lda 0734,x; jmp 2681; 
+267e: lda 0724,x; 
+2681: sta 0605,x; rts; 
+2685: lda 0483; beq 26a2; lda 05f4,x; sec; sbc 0482; sta 05f4,x; bcs 26a1; 
+2696: lda 31fa,y; eor #ff; eor 0604; sta 0604; 
+26a1: rts; 
+26a2: lda 05f4,x; clc; adc 0482; sta 05f4,x; bcs 2696; rts; 
+26af: lda #00; sta 047d; sta 047e; sta 047f; rts; 
+26bb: ldy 047a; ldx 047b; lda 05f5,x; cmp #e1; bcs 26af; sta 0a; lda #00; sta 0b; sec; lda 0a; sbc #23; sta 0a; lda 0b; sbc #00; sta 0b; lda 05f4,x; sta 0c; 
+26e0  lda 31fa,y; eor #ff; and 0604; beq 26ec; lda #01; 
+26ec: sta 0d; lda 0c; sec; sbc 0404; sta 0c; lda 0d; sbc #00; sta 0d; lda 0d; beq 2707; lda 0c; cmp #4c; bcc 270e; rts; 
+2707: lda 0c; cmp #15; bcs 270e; rts; 
+270e: lda 0c; sec; sbc #15; sta 0c; lda 0d; sbc #00; sta 0d; lda 0c; lsr 0d; ror; lsr; lsr; sta 0c; lda 0a; lsr; lsr; lsr; tax; clc; lda 0c; adc 9ba0,x; 
+2730  sta 0c; lda 0d; adc 9bb9,x; sta 0d; clc; lda 0c; adc #00; sta 0c; lda 0d; adc #c8; sta 0d; ldy #00; lda (0c),y; sta 047c; ldy #02; lda (0c),y; sta 0481; 
+2754  ldy #28; lda (0c),y; sta 047d; iny; lda (0c),y; sta 047e; iny; lda (0c),y; sta 047f; rts; 
+2768= 60a9008d7c048d8104a9318d7d048d7e048d7f0460
+277d: ldx 047a; lda 07a4,x; beq 279f; jsr 26bb'; lda 047e'; jsr 9f40'; lsr'; bcs 279d'; ldx 047b'; lda 05f5,x'; clc'; adc #04'; sta 05f5,x'; 
+279d: sec'; rts'; 
+279f: clc; rts; 
+27a1: ldx 047a; lda 0744,x; cmp #11; bne 27b7; lda 31fa,x'; and d01b'; sta d01b'; jmp 27bf'; 
+27b7: cmp #12; bcs 27f8; cmp #02; bcc 27fd; 
+27bf: lda 046c; beq 27f6; lda 0492'; lsr'; bcc 27d3'; lda 31fa,x'; and d01c'; jmp 27d9'; 
+27d3: lda 31f2,x'; ora d01c'; 
+27d9: sta d01c'; lda 0493'; sta 07ac,x'; and #7f'; sta d027,x'; inc 0744,x'; ldy 047b'; lda 05f5,y'; sec'; sbc #02'; sta 05f5,y'; 
+27f6: sec; rts; 
+27f8: lda #00'; sta 046c'; 
+27fd: clc; rts; 
+27ff: ldx 047a; dec 078c,x; bmi 2808; rts; 
+2808: lda 077c,x; sta 078c,x; ldx 047a; lda 0794,x; beq 2820; lda 0734,x; tay; lda 073c,x; jmp 2827; 
+2820: lda 0724,x; tay; lda 072c,x; 
+2827: sty 0485; sta 0486; lda 0485; cmp 0486; beq 2844; bcc 2844; dec 0605,x'; lda 0605,x'; cmp 0486'; bcs 2857'; bcc 2851'; 
+2844: inc 0605,x; lda 0605,x; cmp 0486; beq 2857; bcc 2857; 
+2851: lda 0485; sta 0605,x; 
+2857: rts; 
+2858: lda d01e; bne 285e; rts'; 
+285e: sta 0489; ldx #00; 
+2863: stx d01e; lda d01e; bne 2863; lda 0489; and #f8; sta 0489; beq 28be; cmp #08; bne 287c; jmp 2926'; 
+287c: lda 0489; and #08; beq 2894; ldx 05fa'; lda 0604'; lsr'; lsr'; lsr'; and #01'; ldy 05fb'; jmp 28b0'; 
+2894: lda 060c; cmp #c7; bne 289e; jmp 2d0f'; 
+289e: cmp #df; bne 28a5; jmp 2fe8'; 
+28a5: ldx 05f4; lda 0604; and #01; ldy 05f5; 
+28b0: stx 048a; sta 048b; sty 0490; jsr 29b6; bcs 28bf; 
+28be: rts; 
+28bf: lda 0489; and #08; beq 290e; lda 0608'; cmp #f8'; bcs 28d2'; lda #f8'; sta 0608'; 
+28d2: lda 0723'; cmp #03'; bcc 2905'; lda 3227'; bmi 28e9'; dec 3227'; bmi 28e4'; rts'; 
+28e4: lda #0f'; sta 3228'; 
+28e9: ldx 076b'; beq 28f9'; stx 060c'; inx'; stx 060b'; inx'; stx 060a'; 
+28f9: lda #01'; sta 07ab'; sta 07aa'; sta 07a9'; rts'; 
+2905: lda 0744,x'; beq 2980'; inc d02a'; rts'; 
+290e: lda 0723; cmp #03; bcc 2918; jmp 1d85'; 
+2918: lda 0744,x; beq 2971; cmp #01; beq 296d; cmp #12'; bcs 2938'; rts'; 
+2926: lda 3214'; beq 2937'; cmp #01'; bne 2937'; lda #f8'; sta 0608'; inc 3214'; 
+2937: rts'; 
+2938: inc 22'; lda 22'; cmp #08'; bcc 2953'; lda #04'; sta 22'; inc 043c'; txa'; pha'; jsr 0ded'; pla'; tax'; lda #08'; jmp 2955'; 
+2953: lda #03'; 
+2955: sta 151a'; lda #01'; sta 046b'; lda d015'; and 31fa,x'; sta d015'; lda #50'; ldx #00'; jmp 991d'; 
+296d: jmp 297d; 
+2970= 60
+2971: lda 1f; cmp #ff; beq 2980; lda 17; cmp #ff; beq 2980; 
+297d: jmp 1d85; 
+2980: lda 0744,x'; beq 2986'; rts'; 
+2986: ldy #01'; lda 0794,x'; beq 2999'; lda 075c,x'; bne 29a2'; iny'; lda 076c,x'; jmp 29a2'; 
+2999: lda 0754,x'; bne 29a2'; iny'; lda 0764,x'; 
+29a2: sta 0605,x'; tya'; sta 07a4,x'; lda #05'; sta 151a'; lda 074c,x'; ldx #00'; jmp 991d'; 
+29b6: ldx #07; 
+29b8: lda d015; and 31f2,x; beq 2a31; lda 07a4,x; beq 29c8; jmp 2a31'; 
+29c8: txa; asl; tay; lda 05f4,y; sta 048c; lda 0604; and 31f2,x; beq 29db; lda #01; 
+29db: sta 048d; lda 05f5,y; sta 0491; sec; lda 048a; sbc 048c; sta 048e; lda 048b; sbc 048d; sta 048f; bcs 2a11; lda 048e; eor #ff; sta 048e; lda 048f; 
+2a04  eor #ff; sta 048f; inc 048e; bne 2a11; inc 048f'; 
+2a11: lda 048f; bne 2a31; lda 048e; cmp #18; bcs 2a31; sec; lda 0490; sbc 0491; bcs 2a2b; eor #ff; clc; adc #01; 
+2a2b: cmp #15; bcs 2a31; sec; rts; 
+2a31: dex; cpx #04; bcs 29b8; 
+2a36: rts; 
+2a37: lda 0401; beq 2a36; lda d015; and #08; bne 2a36; lda #00; sta 3216; lda 22; cmp #02; bcc 2a36; cmp #04'; bcc 2a55'; jsr 2caa'; 
+2a55: lda #00'; sta 3214'; lda #0a'; sta 151a'; lda #00'; sta 3212'; lda 042c'; sta 3211'; lda #01'; sta d02a'; lda #f7'; sta 0608'; lda 05f4'; sta 05fa'; 
+2a7a  lda 0604'; pha'; and #f7'; sta 0604'; pla'; asl'; and #08'; ora 0604'; sta 0604'; lda 05f5'; sec'; sbc #0f'; sta 05fb'; lda d015'; ora #08'; sta d015'; 
+2a9e  jmp 2aa3'; 
+2aa1: rts; 
+2aa2: rts'; 
+2aa3: lda d015; and #08; beq 2aa1; lda 0608'; cmp #f7'; beq 2ac6'; cmp #f8'; bcc 2aa2'; cmp #fb'; bcc 2ac2'; lda d015'; and #f7'; sta d015'; rts'; 
+2ac2: inc 0608'; rts'; 
+2ac6: ldx #03'; ldy #06'; stx 047a'; sty 047b'; jsr 26bb'; lda 047c'; jsr 9f40'; lsr'; bcc 2aea'; lda 0481'; jsr 9f40'; lsr'; bcc 2aea'; lda #f8'; sta 0608'; 
+2aea: lda 3216'; bne 2af8'; lda 22'; cmp #04'; bcc 2af8'; jmp 2b7c'; 
+2af8: lda 3211'; cmp #ff'; bne 2b14'; lda 047c'; jsr 9f40'; lsr'; bcc 2b1d'; 
+2b08: lda 22'; cmp #03'; bcs 2b6e'; lda #f8'; sta 0608'; rts'; 
+2b14: lda 0481'; jsr 9f40'; lsr'; bcs 2b08'; 
+2b1d: lda #08'; sta 0482'; lda 3211'; sta 0483'; ldy #03'; ldx #06'; jsr 2685'; lda 3212'; beq 2b50'; lda 047c'; jsr 9f40'; lsr'; bcs 2b5e'; dec 3213'; 
+2b40  bmi 2b5e'; lda 3213'; cmp #03'; bcc 2b4f'; dec 05fb'; dec 05fb'; 
+2b4f: rts'; 
+2b50: lda 047e'; jsr 9f40'; lsr'; bcc 2b67'; lda #0e'; sta 3213'; 
+2b5e: lda 3212'; eor #01'; sta 3212'; rts'; 
+2b67: inc 05fb'; inc 05fb'; rts'; 
+2b6e: lda #01'; sta 3214'; lda 3211'; eor #ff'; sta 3211'; rts'; 
+2b7c: ldy 3215'; lda d015'; and 31f2,y'; bne 2b8d'; lda #f8'; sta 0608'; rts'; 
+2b8d: ldx 05fa'; lda 0604'; lsr'; lsr'; lsr'; and #01'; ldy 05fb'; stx 3219'; sta 321a'; sty 321b'; ldx 3215'; txa'; asl'; tay'; lda 05f4,y'; sta 321c'; 
+2bb0  lda 0604'; and 31f2,x'; beq 2bba'; lda #01'; 
+2bba: sta 321d'; lda 05f5,y'; sec'; sbc #0a'; sta 321e'; lda 3219'; sec'; sbc 321c'; sta 3219'; lda 321a'; sbc 321d'; sta 321a'; bcs 2bf6'; lda 3219'; 
+2bde  eor #ff'; sta 3219'; lda 321a'; eor #ff'; sta 321a'; inc 3219'; bne 2bf3'; inc 321a'; 
+2bf3: lda #00'; bit ffa9'; sta 3211'; lda 321b'; sec'; sbc 321e'; sta 321b'; bcs 2c0f'; eor #ff'; sta 321b'; lda #00'; bit ffa9'; sta 3212'; lda 3219'; 
+2c17  sec'; sbc 321b'; sta 3219'; lda 321a'; sbc #00'; sta 321a'; bcs 2c2f'; ldx #01'; ldy #03'; jmp 2c33'; 
+2c2f: ldx #03'; ldy #01'; 
+2c33: stx 3217'; sty 3218'; lda 3219'; ror 321a'; lsr'; lsr'; lsr'; lsr'; lsr'; tay'; lda 3207,y'; pha'; adc 3217'; clc'; sta 3217'; pla'; clc'; adc 3218'; 
+2c55  sta 3218'; lda 3211'; beq 2c63'; lda 047d'; jmp 2c66'; 
+2c63: lda 047f'; 
+2c66: jsr 9f40'; lsr'; bcc 2c7c'; lda 3217'; ldx #00'; stx 3217'; sta 3218'; ldx #ff'; stx 3212'; 
+2c7c: lda 3217'; sta 0482'; lda 3211'; sta 0483'; ldy #03'; ldx #06'; jsr 2685'; lda 3212'; beq 2c9f'; lda 05fb'; sec'; sbc 3218'; sta 05fb'; rts'; 
+2c9f: lda 05fb'; clc'; adc 3218'; sta 05fb'; rts'; 
+2caa: lda d015'; ldy #07'; 
+2caf: asl'; bcs 2cbd'; 
+2cb2: dey'; cpy #04'; bcs 2caf'; lda #01'; sta 3216'; rts'; 
+2cbd: ldx 0744,y'; bne 2cb2'; ldx 07a4,y'; bne 2cb2'; sty 3215'; tya'; asl'; tax'; lda 05f4'; sta 048a'; lda 0604'; and #01'; sta 048b'; lda 05f4,x'; sta 048c'; 
+2ce1  lda 0604'; and 31f2,y'; beq 2ceb'; lda #01'; 
+2ceb: sta 048d'; lda 048a'; sec'; sbc 048c'; sta 048a'; lda 048b'; sbc 048d'; sta 048b'; bcs 2d09'; lda 042c'; bne 2cb2'; rts'; 
+2d09: lda 042c'; beq 2cb2'; rts'; 
+2d0f: lda 9f77'; cmp #60'; beq 2d70'; lda 1f'; cmp #ff'; beq 2d2b'; lda 17'; cmp #ff'; beq 2d2b'; 
+2d22: lda #00'; sta 15'; sta 16'; sta 17'; rts'; 
+2d2b: lda 0603'; sec'; sbc 05f5'; bcc 2d22'; cmp #08'; bcc 2d22'; lda #60'; sta 9f77'; lda 0603'; sec'; sbc #17'; tax'; stx 05f5'; inx'; stx 05f7'; inx'; 
+2d4c  stx 05f9'; lda 0602'; clc'; adc #04'; sta 05f4'; sta 05f6'; sta 05f8'; jsr 10ad'; lda #00'; sta 15'; sta 16'; sta 17'; sta 1f'; lda #80'; sta 0431'; 
+2d70: lda #02'; sta 0428'; jsr 9f1f'; inc 05ff'; inc 0601'; inc 0603'; inc 05ff'; inc 0601'; inc 0603'; lda 0603'; cmp #fc'; bcc 2da0'; lda #ad'; sta 9f77'; 
+2d96  lda #01'; sta 046d'; lda #00'; sta 0431'; 
+2da0: rts'; 
+2da1: lda 3227'; bpl 2dbd'; dec 3228'; beq 2da0'; bmi 2db5'; lda #02'; sta 3225'; jmp 2eec'; 
+2db5: lda #02'; sta 3223'; jmp 2f0b'; 
+2dbd: jsr 2e3c'; dec 321f'; bmi 2dc6'; rts'; 
+2dc6: lda #04'; sta 321f'; lda 3220'; bne 2e0f'; 
+2dd0: ldx #07'; lda 0605,x'; cmp 073c,x'; beq 2e0e'; bcc 2df6'; lda 0724,x'; sec'; sbc 072c,x'; bcc 2ded'; lda #ff'; sta 3220'; jmp 2e0f'; 
+2ded: lda 0734,x'; sta 0605,x'; jmp 2dd0'; 
+2df6: ldx #07'; lda 0605,x'; clc'; adc 0784,x'; sta 0605,x'; clc'; adc #01'; sta 0604,x'; clc'; adc #01'; sta 0603,x'; 
+2e0e: rts'; 
+2e0f: ldx #07'; lda 0605,x'; cmp 0734,x'; beq 2e1b'; bcs 2e23'; 
+2e1b: lda #00'; sta 3220'; jmp 2dd0'; 
+2e23: ldx #07'; lda 0605,x'; sec'; sbc 0784,x'; sta 0605,x'; clc'; adc #01'; sta 0604,x'; clc'; adc #01'; sta 0603,x'; rts'; 
+2e3c: lda 077b'; sta 10'; lda 0783'; sta 11'; dec 3221'; bpl 2e6f'; 
+2e4b: ldy 3224'; lda (10),y'; cmp #ff'; bne 2e5c'; ldy #00'; sty 3224'; jmp 2e4b'; 
+2e5c: sta 3221'; iny'; lda (10),y'; sta 3222'; iny'; lda (10),y'; sta 3223'; iny'; sty 3224'; 
+2e6f: lda 3222'; sta 3226'; bpl 2e7f'; eor #ff'; sta 3226'; lda #00'; bit 01a9'; sta 0483'; lda 20'; cmp #21'; bne 2ec7'; lda 05f4'; sta 3219'; lda 0604'; 
+2e93  and #01'; sta 321a'; lda 0602'; sta 321c'; lda 0604'; rol'; rol'; and #01'; sta 321d'; sec'; lda 3219'; sbc 321c'; sta 321c'; lda 321a'; sbc 321d'; 
+2eb8  bcs 2ec2'; lda #01'; sta 0483'; jmp 2ec7'; 
+2ec2: lda #00'; sta 0483'; 
+2ec7: lda 3226'; sta 0482'; ldx #0e'; ldy #07'; jsr 2685'; ldx #0c'; ldy #06'; jsr 2685'; ldx #0a'; ldy #05'; jsr 2685'; lda 3223'; bpl 2f0b'; eor #ff'; 
+2ee9  sta 3225'; 
+2eec: lda 05ff'; sec'; sbc 3225'; sta 05ff'; lda 0601'; sec'; sbc 3225'; sta 0601'; lda 0603'; sec'; sbc 3225'; sta 0603'; rts'; 
+2f0b: lda 05ff'; clc'; adc 3223'; sta 05ff'; lda 0601'; clc'; adc 3223'; sta 0601'; lda 0603'; clc'; adc 3223'; sta 0603'; rts'; 
+2f2a: ldx 047a; lda 07ac,x; asl; bcc 2f51; lda d027,x; cmp d022; bne 2f3c; rts; 
+2f3c: inc 3229'; ldy 3229'; cpy #14'; bcc 2f4b'; ldy #00'; sty 3229'; 
+2f4b: lda 2f52,y'; sta d027,x'; 
+2f51: rts; 
+2f52= 1400fe0601000101fe0601000101fe0601000101fe0601000101fe060100010101140001060100010101060100010101
+2f82= 0601000101010f03000500000ffc0006fe0001fefe06fe0001fefe06fe0001fefe06fe0001fefe06fe0001fe0106fe00
+2fb2= 01fe0106fe0001fe0106fe0001fe01ff0a01000afe0014010014fe003203001efd000a020014fe000a0000ff4b00fe64
+2fe2= 00011900feff
+2fe8: lda 0602'; sec'; sbc 05f4'; bcs 2fff'; lda 0604'; asl'; bcs 2fff'; lda #ff'; sta 154c'; sta 0431'; 
+2fff: rts'; 
+3000= 0b0d130c0f11100e0e39304a305b306c307d308e309f30b030c130d230e330f430053116312731383149315a316b317c
+3030= 318d319e31af31c03166000700696a6667005000006b680206026e0008006c6d6e6f010a000070700106007100010074
+3060= 75717200200000767301060085000700858785870030888889890106018a000700918a8a910100000000000103009200
+3090= 010092939293005094949595010600960001019996999601000000000000070a9a0005009fa19a9c0090a39ea29d0106
+30c0= 00a4000300aaada4a7001eafa9aea8020501b0000700b0b3b0b301000000b4b4010600b5020301b7b8b5b60100000000
+30f0= 000106ffc0000700b9c0c0b9020000000000010300c1000500c1c1c1c1020000000000010600c2018100c2c2c2c20200
+3120= 00000000010600c3000100c3c3c3c3020000000000010600c4018100c4c4c4c4020000000000010600c5018100c5c5c5
+3150= c5020000000000010600c6018b00c6c6c6c6020000000000010600b0000601b0b3b0b300000000b4b400060afc018100
+3180= fcfcfcfc020000000000010600ca000503dbcacadbe05000000000522f037700070377807780c05000008383c22f02c7
+31b0= 000603c7c7c7c7e00000000000de2f03df000604c7c7c7c7e00000000000000000000300081018202830384048505860
+31e0= 68707880889098a0a8b0b8c0c8d0d80000000102040810204080fefdfbf7efdfbf7f00010f0c0b030303020202010101
+3210= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+3240= 000000000000000011fcff07000000000000000000000000000000000d
+325d: sei; lda #37; sta 01; lda #00; sta d418; sta d015; lda #00; clc; jsr 41c9; jsr 345f; jsr 3499; bcs 3288; jsr 9f45; jsr 32df; 
+327e: jsr 9f77; lda 0401; beq 327e; bne 3296; 
+3288: lda #00; sta d011; jsr 9f45; jsr 32df; jmp 3348; 
+3296: sei; lda #00; sta d021; sta d011; jsr 32b2; lda #37; sta 01; jsr 9f45; jsr 32c9; lda #1b; sta d011; rts; 
+32b2: sei; jsr fda3; lda #00; sta d01a; sta dd00; lda #31; sta 0314; lda #ea; sta 0315; rts; 
+32c9: ldx #00; 
+32cb: lda c000,x; eor #ff; sta c000,x; lda c100,x; eor #ff; sta c100,x; inx; bne 32cb; rts; 
+32df: jsr 32c9; ldx #19; 
+32e4: lda 3688,x; sta c807,x; lda 36a2,x; sta c9e7,x; dex; bpl 32e4; jsr 32fa; jsr 3566; rts; 
+32fa: lda #58; sta 04; lda #c8; sta 05; lda #f7; sta 02; lda #36; sta 03; jsr 3321; lda #38; sta 04; lda #ca; sta 05; lda #6f; sta 02; lda #37; sta 03; 
+331d  jsr 3321; rts; 
+3321: ldx #05; 
+3323: ldy #00; 
+3325: lda (02),y; sta (04),y; iny; cpy #18; bne 3325; lda 02; clc; adc #18; sta 02; bcc 3339; inc 03; 
+3339: lda 04; clc; adc #50; sta 04; bcc 3344; inc 05; 
+3344: dex; bne 3323; rts; 
+3348: lda #03; sta 9a; ldx #19; 
+334e: lda 36d7,x; sta cbc7,x; dex; bpl 334e; lda #00; sta 37fa; sta c6; 
+335e: ldy 37fa; lda #fe; sta cbd7,y; jsr e124; beq 335e'; cmp #0d'; beq 33ba'; cmp #14'; beq 339d'; cmp #20'; beq 33b6'; cmp #5c'; bcs 335e'; cmp #30'; 
+337d  bcc 335e'; cmp #41'; bcc 3385'; sbc #40'; 
+3385: ldy 37fa'; sta cbd7,y'; iny'; sty 37fa'; cpy #0a'; bne 335e'; 
+3393: lda cb'; beq 339d'; cmp #01'; beq 33ba'; bne 3393'; 
+339d: ldy 37fa'; beq 335e'; cpy #0a'; beq 33ab'; lda #fd'; sta cbd7,y'; 
+33ab: dey'; sty 37fa'; lda #fe'; sta cbd7,y'; bne 335e'; 
+33b6: lda #00'; beq 3385'; 
+33ba: ldy 37fa'; cpy #0a'; beq 33c6'; lda #fd'; sta cbd7,y'; 
+33c6: lda #6f'; sta 02'; lda #37'; sta 03'; jsr 34cc'; lda #f7'; sta 02'; lda #36'; sta 03'; jsr 34cc'; jsr 32fa'; ldx #1a'; 
+33e1: lda 36bc,x'; sta cbc7,x'; dex'; bpl 33e1'; 
+33ea: jsr 9f77'; lda 0401'; bne 33fc'; lda cb'; cmp #04'; beq 33ff'; cmp #3c'; bne 33ea'; 
+33fc: jmp 3296'; 
+33ff: jsr 32b2'; jsr 9f45'; lda #00'; sta 9d'; lda #01'; sta d021'; ldx #05'; 
+3410: lda 36f1,x'; sta c9c9,x'; dex'; bpl 3410'; lda #01'; tay'; ldx #08'; jsr ffba'; lda #13'; ldx #3d'; ldy #34'; jsr ffbd'; lda #f7'; sta 02'; ldy #36'; 
+3430  sty 03'; iny'; ldx #6f'; lda #02'; jsr ffd8'; jmp 3296'; 
+343d= 40533a4749414e412053495354455253204849
+3450: sta 14f6; 
+3453: lda 094d; sta 22; rts; 
+3459= 000000000000
+345f: ldy #02; ldx #00; 
+3463: lda 0435,y; pha; lsr; lsr; lsr; lsr; and #0f; ora #30; sta 37e7,x; pla; inx; and #0f; ora #30; sta 37e7,x; inx; dey; bpl 3463; ldx 20; lda 9fae,x; 
+3484  pha; lsr; lsr; lsr; lsr; and #0f; ora #30; sta 37f5; pla; and #0f; ora #30; sta 37f6; rts; 
+3499: lda #6f; sta 02; lda #37; sta 03; jsr 34b5; bcs 34b4; lda #f7; sta 02; lda #36; sta 03; jsr 34b5; bcs 34b4; clc; 
+34b4: rts; 
+34b5: ldy #63; ldx #00; 
+34b9: lda 37e7,x; cmp (02),y; bcc 34b4; beq 34c4; bcs 34b4; 
+34c4: iny; inx; cpx #06; bne 34b9; sec'; rts'; 
+34cc: ldx #04'; stx 37fb'; dex'; stx 37fc'; 
+34d5: ldx 37fb'; lda 37ed,x'; tay'; ldx #00'; 
+34de: lda (02),y'; cmp 37e7,x'; bcc 34ef'; beq 34e9'; bcs 34f4'; 
+34e9: iny'; inx'; cpx #06'; bne 34de'; 
+34ef: dec 37fb'; bpl 34d5'; 
+34f4: ldx 37fb'; cpx #04'; clc'; beq 3565'; 
+34fc: ldx 37fc'; lda 37ed,x'; sta 37fd'; inx'; lda 37ed,x'; sta 37fe'; ldx #14'; 
+350e: ldy 37fd'; lda (02),y'; ldy 37fe'; sta (02),y'; inc 37fd'; inc 37fe'; dex'; bpl 350e'; lda 37fc'; cmp 37fb'; beq 352e'; dec 37fc'; bpl 34fc'; 
+352e: ldx 37fb'; inx'; lda 37ed,x'; tay'; ldx #00'; 
+3538: lda 37e7,x'; sta (02),y'; iny'; inx'; cpx #06'; bne 3538'; iny'; ldx #00'; 
+3546: lda cbd7,x'; cmp #fd'; bne 354f'; lda #00'; 
+354f: sta (02),y'; iny'; inx'; cpx #0a'; bne 3546'; iny'; iny'; lda 37f5'; sta (02),y'; iny'; lda 37f6'; sta (02),y'; sec'; 
+3565: rts'; 
+3566: sei; lda #7f; sta dc0d; ldx dc0d; sta dd0d; ldx dd0d; lda #01; sta d01a; lda #2d; sta d012; lda #1b; sta d011; lda #90; sta 0314; lda #35; sta 0315; 
+358e  cli; rts; 
+3590  lda #01; sta d019; ldx 37f7; inx; inx; cpx #08; bcc 35a8; lda #01; sta d021; jsr 41c0; ldx #00; 
+35a8: lda 3614,x; sta d012; stx 37f7; lda 3615,x; cmp #d3; bne 35c3; lda #1c; sta 06; lda #36; sta 07; jmp 35e1; 
+35c3: cmp #ee; bne 35d2; lda #52; sta 06; lda #36; sta 07; jmp 35e1; 
+35d2: sta d021; 
+35d5: txa; beq 35de; pla; tay; pla; tax; pla; rti; 
+35de: jmp ea31; 
+35e1: lda 37f9; bne 35fe; ldy 37f8; cpy #36; bcc 35f2; inc 37f9'; bne 3608'; 
+35f2: lda (06),y; sta d021; iny; sty 37f8; jmp 35d5; 
+35fe: ldy 37f8'; bne 3608'; dec 37f9'; beq 35f2'; 
+3608: lda (06),y'; sta d021'; dey'; sty 37f8'; jmp 35d5'; 
+3614= 3c018cd39c01ecee0b090b090b09090b090909090209090209020202020802020802080808080a08080a080a0a0a0a07
+3644= 0a0a070a070707070107070107010101010d01010d010d0d0d0d030d0d030d030303030e03030e030e0e0e0e040e0e04
+3674= 0e040404040604040604060606060b06060b060b010c0c0014090d05000712050114051314000000001314010705140f
+36a4= 040119130007120501140513140000000000001314010705101205131300063100140f0013011605000809070813030f
+36d4= 120513050e14051200190f1512000e010d05fffdfdfdfdfdfdfdfdfdfd130116090e0731fd00393930303030000d0112
+3704= 0b1513000000000000333232fd00323837313030000d09030801050c0000000000323433fd0030343731313000030812
+3734= 091300000000000000323134fd0030313230303000071205070f12000000000000313935fd0030313032333400040116
+3764= 050000000000000000303831fd003030303030350000030f101912090708140000303032fd0030303030303400000000
+3794= 000002190000000000303033fd00303030303033000000000014090d0500000000303034fd0030303030303200000000
+37c4= 001701121000000000303035fd00303030303031000000000031393837000000003030000000000000031b334b630000
+37f4= 0000000000000000000000000000000000000000ffffd5d5dfd7d5d5ffff557dffffff7dfffe5656f6d65656d5d5d7df
+3824= d5d5eaaa7dffffff7d55aaaa5656d6f65656aaaaffffd5d5d5dfd7d5ffff55557dfffffffffe565656f6d656d5d7dfd5
+3854= d5d5eaaaffffff7d5555aaaa56d6f6565656aaaaffffd5d5d5d5dfd5ffff5555557dfffffffe56565656f656d5dfd5d5
+3884= d5d5eaaaffff7d555555aaaa56f656565656aaaaffffd5d5d5d5d5dfffff5555555555fffffe5656565656f6dfd5d5d5
+38b4= d5d5eaaaff5555555555aaaaf65656565656aaaaffffd5d5d5d5dfd5ffff5555557dfffffffe56565656f656d5dfd5d5
+38e4= d5d5eaaaffff7d555555aaaa56f656565656aaaaffffd5d5d5dfd7d5ffff55557dfffffffffe565656f6d656d5d7dfd5
+3914= d5d5eaaaffffff7d5555aaaa56d6f6565656aaaa000000000000000001030343e3e3e3e3008080808080808000000000
+3944= 00001038000000000000103800000001030343e3000000008080848e0000000000000000000000103838383800000000
+3974= 00000103000000040e0e0e8e000000000000081c103838383838383800000000000040e0040e0e0e0e0e0e0e00000008
+39a4= 1c1c1c1c000000103838383800000040e0e0e1e3000000040e0e0e8e081c1c1c1c1c1c1c000000000000103840e0e0e1
+39d4= e3e3e3e3000000008080848e000000081c1c1c1c0103070f1f3f7fffff7f3f1f0f07030180c0e0f0f8fcfefffffefcf8
+3a04= f0e0c0800103070f1f3f7efcfc7e3f1f0f07030180c0e0f0f8fc7e3f3f7efcf8f0e0c0800103070f1f3e7cf9f97c3e1f
+3a34= 0f07030180c0e0f0f87c3e9f9f3e7cf8f0e0c0800103070f1e3c79f3f3793c1e0f07030180c0e0f0783c9ecfcf9e3c78
+3a64= f0e0c0800103070e1c3973e7e773391c0e07030180c0e070389ccee7e7ce9c3870e0c0800103060c193367cfcf673319
+3a94= 0c06030180c0603098cce6f3f3e6cc983060c0800102040913274f9f9f4f27130904020180402090c8e4f2f9f9f2e4c8
+3ac4= 902040800102050b172f5fbfbf5f2f170b0502018040a0d0e8f4fafdfdfaf4e8d0a040800000000000030c7000000000
+3af4= b0ec107b00000000001875b30000000000000f700000000000d8336b000000000000fdb30000000000002e1000000000
+3b24= 14b2c71b0000000000026dbb0000000000032e780000000000b0c37b0000000000107ca315575d3515575d35d65b6db6
+3b54= d65b6db6da6cbcb5da6cbcb53515575d3515575db6d65b6db6d65b6db5da6cbcb5da6cbc5d3515575d3515576db6d65b
+3b84= 6db6d65bbcb5da6cbcb5da6c575d3515575d35155b6db6d65b6db6d66cbcb5da6cbcb5da183472f18f4e2c18183466e3
+3bb4= 9d5e2c18182c46c7b97a3c18182c4e8ff1723418182c5e9de3663418183c7ab9c7462c183f1d0f0701081f3f01e3f7ff
+3be4= fff7e3010f3d7f0f03793f0f01e3f7fffff7e3010f3d7f2f557f3f0f01e3f7fffff7e3010f3d7f0f03793f0f01e3f7ff
+3c14= fff7e30181c7efffffefc781fcb8f0e08010f8fc81c7efffffefc781f0bcfef0c09efcf081c7efffffefc781f0bcfef4
+3c44= aafefcf081c7efffffefc781f0bcfef0c09efcf000010103030307070000014141e3e3f70000008090d0f8f80f0f1f1f
+3c74= 1f1f1f0fffb77feeff7fffb3f8fcfcfcfcdc78f801000101030103030000828246c3e7e7000000008090b0f003070707
+3ca4= 0f0f0f07af6ffeff7fffb7ffe0e8e8dcfc7cf8f0010301030301020b00820284c690d1c70000001010b0a0900b0f0f07
+3cd4= 0f070305effefffff73bffefe8e8d8f8f0f0f0a000010100030307070000014040e1e3f7000000109080b8f00f07171f
+3d04= 1f0f070be7f7ff7ffbffbbf7b8f0f4fc7cd8b8d00000000000000000643d7a3d993db83dce3df33d123e403e5c3e7e3e
+3d34= b83ef23e113f3c3f5e3f8c3fab3fcd3fef3f08402a404c4062406c408240a140ae40e54016413e4154415e41b341ba41
+3d64= 300a0b4b1005611005891005910a0bbe1605c31605ff280f053515024d100761110b700f02941707ab110bb90f07c00f
+3d94= 07ec0b00ff2009052d1605410c0b441203641605680e057d100b860d06b90703d70a05ff3315025317026917028c0b03
+3dc4= b31206bf1206f51515ff3c1005420c0545080b590a036e16077d16078c1607a10a0ba70e05c61605d20500f61416ff2a
+3df4= 13024909005c0d0b661502660b026f1108800c0bb31502b30800d10f05ff280d002e080b330f003b0a00500600510900
+3e24= 640a006f0700790b00960600980f05c70800c80700c90500ca0600ff2811024711024911025011025411028e0b08ae11
+3e54= 03bc1103f51515ff2d0a04351604500b0b6416046810046e1603961604a01604d21205de0a05f51416ff2816042d1604
+3e84= 3212003716043f0c0b550e005608006014037812007d0f008216058616058c0f039609039c16039e0f03b91604ca1604
+3eb4= f61416ff300c0b371005390900500800540600640c006f0d00750600790d008609039707009b0e00ae0400b40600ba07
+3ee4= 00c81605e11408e90e08f01408ff2a0c0b370f02501b0a560c03681b0aa00d07a60d08ae0d07ba0d08f51514ff281605
+3f14= 370f033c16053d110b4116055e0e067316057d0f03820903911605a41005cc1306f00600f20500ff2a0d02360f0b3f0d
+3f44= 02710b02840b028915028e1502900f07931502aa1b0acc1706ff2816042d0603320e043716044b1604510a005a160464
+3f74= 1604820f08850a0b971605a31604bc1606ca1606f61416ff340b023e0b025f1709710c09841b0a8c1b0a931b0ab20d02
+3fa4= c81103f51514ff2e0e09300c0940110b410f035a16096416097416098c0809a11609d21608d60803ff2812053c160446
+3fd4= 16046411046e0b058716048a10099116049b16049d120bf41605ff4c1502540b0b6b0f02931b0a9b1b0ab60b08d40f02
+4004= f61416ff380a06410a065b1512780d02881b0a410c0ba71508b81502c00f02d71b0af51514ff2816052d160532160534
+4034= 16053f160550160560060361080b7f16059b0903811612ff321502c31b0acc1502d40908d50b0be11b0aec1b0aff330b
+4064= 0b4a0906b60c07ff300f0b661b0a731b0aac1b0ab61509be1b0af51515ff2a07032c090b2d1b0a401b0a591b0a8c1b0a
+4094= b31b0aba0f0bc31b0af61416ff2f0f0444090b4616047a1b0aff280d00320a003f050042080b5504006a07007005007b
+40c4= 0a007c06007d08007e0400a50500aa0a00c11506e10700e30500e40200e50300ff2a1b0a360d023d1b0a4414024d1b0a
+40f4= 560e0b5c1b0a641b0a6c1b0a731b0a7f1b0a891b0aa11508ac0d07b41508f51514ff2916012e16014b120b4c10067b08
+4124= 08810b0b820903950703be1601c51601ca1601cf0f06f61416ff2815022d0d092e05093215028a1502931502ad0d0bff
+4154= 2d1308701708d00804ff2b1701341701360a00441b0a491b0a5c1b0a641b0a6c1b0a730f037b0f04850f048b0f098e0f
+4184= 07941b0a991b0a9d0901a00901a50f07aa0901b10f07b40901c01b0ac61501cd1501d71b0adc0d08e61b0af51b0aff28
+41b4= 17143c0f17ffffffffffc522
+41c0: jmp 439e; 
+41c3: jmp 4346; 
+41c6: jmp 4987; 
+41c9: jmp 49e6; 
+41cc= c04a794b324ceb4ca44d5d4e164fcf4f88507e5a675e915f8281a6020f0101010000010311020100002b3a32adbcb400
+41fc= 00001001fd100804030e02040508000000e000c005080201000010100420707010000000002000000200000501002020
+422c= 0007000000c00000ff000000002020000000200005000000000000000010f1b43cf65357530acf890acf890a03890d22
+425c= 130d22130d1f13cb92925b5b5b070404ffbbb4fefefe414150405050800000000000090606996a6a0000000101010101
+428c= 010101010101020202020202020303030303040404040505050606060707080809090a0a0b0c0d0d0e0f101112131415
+42bc= 17181a1b1d1f20222427292b2e3134373a3e4145494e52575c62686e757c838b939ca5afb9c4d0ddeaf8f81627394b5f
+42ec= 748aa1bad4f00e2d4e7196bee7144274a9e01b5a9ce22d7bcf2785e851c137b438c459f79e4e0ad0a2816d677089b2ed
+431c= 3b9d14a04503dbcfe11265db763a27418a05b59dc124c9b6ed734e82140a6a3b8248936bdae79c042814
+4346: lda #00; sta 41ee; ldx #17; lda #00; ldy #08; sty d404; sty d40b; sty d412; 
+435a: sta d400,x; dex; bpl 435a; sta b3; lda 41e5; sta 41e4; ldx #02; 
+436a: lda #01; sta 4201,x; sta 41f1; lda #00; sta 4272,x; sta 4275,x; sta 4278,x; sta 41f2,x; sta 4284,x; dex; bpl 436a; jsr 48c4; lda 41ec; beq 439a; 
+438e  lda #00'; sta b5'; sta b8'; sta 41f0'; jsr ae00'; 
+439a: inc 41ee; rts; 
+439e: lda 41ee; beq 43b9; ldx b3; beq 43ba; jsr 4882; dec 41f1; bne 43b9; ldx #00; stx b3; lda 41e7; sta 41f1; 
+43b9: rts; 
+43ba: ldx #02; 
+43bc: jsr 43e0; dex; bpl 43bc; jsr 4a36; lda 424a; sta d417; lda 41ec; bne 43db; lda 4249; and #f0; ora 41e8; sta d418; 
+43db: inc b3; jmp 43b9; 
+43e0: lda 4284,x; cmp #ff; beq 43b9; dec 4201,x; beq 43fa; dec 41fe,x; bne 43f7; jsr 45c1; jmp 45b1; 
+43f7: jmp 45c1; 
+43fa: cmp #fd; bne 440a; lda #ff'; sta 4284,x'; inc 4201,x'; inc 4201,x'; rts'; 
+440a: ldy #00; tya; sta 427b,x; lda 424b,x; sta a4; lda 424e,x; sta a5; lda (a4),y; sta 41f8,x; beq 443b; and #7f; sta 41f5,x; iny; lda (a4),y; sta 41fb,x; 
+442c  and #40; beq 443b; iny; lda (a4),y; sta 4204,x; lda #00; sta 4207,x; 
+443b: iny; lda (a4),y; sta 41fe,x; iny; lda (a4),y; sta 4201,x; iny; lda 4284,x; beq 4460; cmp #fe; beq 445f; lda (a4),y; cmp #ff; bne 4465; lda #fd; sta 4284,x; 
+445c  jmp 4477; 
+445f: rts'; 
+4460: lda (a4),y; sta 426c,x; 
+4465: tya; clc; adc a4; sta a4; sta 424b,x; lda a5; adc #00; sta 424e,x; sta a5; 
+4477: lda 41f8,x; bne 447d; rts; 
+447d: lda 41e0; sta a8; lda 41e1; sta a9; lda 41fb,x; and #20; bne 4498; lda 426f,x; clc; adc 41f5,x; sta 41f5,x; 
+4498: lda 41fb,x; and #0f; ldy 41fb,x; bmi 44a6; clc; adc 4269,x; 
+44a6: asl; tay; lda (a8),y; sta a6; iny; sta 4263,x; lda (a8),y; sta 4266,x; sta a7; ldy #00; lda (a6),y; sta 4272,x; iny; lda (a6),y; sta 4275,x; iny; 
+44c5  lda (a6),y; sta 4278,x; iny; lda (a6),y; sta 427e,x; iny; lda (a6),y; sta 4281,x; iny; lda (a6),y; sta 420a,x; iny; lda (a6),y; iny; pha; lsr; lsr; 
+44e3  lsr; lsr; sta 4210,x; pla; asl; asl; asl; asl; sta 420d,x; lda (a6),y; sta 4213,x; iny; lda (a6),y; sta 4216,x; iny; lda (a6),y; sta 4219,x; iny; 
+4502  lda (a6),y; sta 421c,x; iny; lda (a6),y; sta 4226,x; lsr; sta 4223,x; iny; lda (a6),y; sta 4229,x; iny; lda (a6),y; sta 4238,x; iny; lda (a6),y; 
+4520  sta 4235,x; iny; lda (a6),y; sta 422c,x; iny; lda (a6),y; sta 4243,x; iny; lda (a6),y; sta 4246,x; iny; lda #00; sta 41f2,x; lda (a6),y; cmp #ff; 
+453f  beq 4578; sta 424a; lda #01; sta 41f2,x; iny; lda (a6),y; sta 4241; iny; lda (a6),y; sta 423b; iny; sta 423c; lda (a6),y; sta 423d; iny; sta 423e; 
+4562  lda (a6),y; sta 423f; iny; lda (a6),y; sta 4240; iny; lda (a6),y; sta 4249; lda #00; sta 4242; 
+4578: lda #00; sta 422f,x; sta 4232,x; ldy 41f5,x; lda 42e7,y; sta 4257,x; lda 4287,y; sta 4260,x; lda 421c,x; and #04; beq 459e; lda #00'; sta 4251,x'; 
+459b  sta 425a,x'; 
+459e: lda 41f8,x; bpl 45b1; lda 4272,x; and #fe; sta 427b,x; ldy 487f,x; jmp 4876; 
+45b1: lda 4275,x; sta 4272,x; rts; 
+45b8: ldx #02; 
+45ba: jsr 45c1; dex; bpl 45ba; rts; 
+45c1: lda 41e9,x; bne 45c7; rts'; 
+45c7: lda 41fb,x; and #40; sta b2; beq 4607; lda 4204,x; asl; tay; lda 41e2; sta a8; lda 41e3; sta a9; lda (a8),y; sta aa; iny; lda (a8),y; sta ab; 
+45e8: ldy 4207,x; lda (aa),y; sta b2; cmp #ff; bne 45fb; lda #00; sta 4207,x; jmp 45e8; 
+45fb: inc 4207,x; and #7f; clc; adc 41f5,x; jmp 460a; 
+4607: lda 41f5,x; 
+460a: tay; lda 421c,x; and #03; bne 4631; lda 42e7,y; sta 4251,x; lda 4287,y; sta 425a,x; lda 41fb,x; and #10; bne 4631; lda 4251,x; sta 4257,x; lda 425a,x; 
+462e  sta 4260,x; 
+4631: lda 420d,x; sta 421f; lda 4210,x; sta 4220; lda 4213,x; beq 4662; dec 4213,x; lda #00; sta 4222; lda 4219,x; sta 4221; jsr 495f; 
+4653: lda 421f; sta 420d,x; lda 4220; sta 4210,x; 
+465f: jmp 4699; 
+4662: lda 4216,x; beq 467b; dec 4216,x; lda #00; sta 4222; lda 4219,x; sta 4221; jsr 4973; jmp 4653; 
+467b: lda 421c,x; and #10; beq 465f; lda 4263,x; sta a6; lda 4266,x; sta a7; ldy #07; lda (a6),y; sta 4213,x; iny; lda (a6),y; sta 4216,x; 
+4699: lda 422c,x; beq 46a3; dec 422c,x; bne 4710; 
+46a3: lda 422f,x; sta 421f; lda 4232,x; sta 4220; lda 4223,x; beq 46d4; dec 4223,x; lda #00; sta 4222; lda 4229,x; sta 4221; jsr 495f; 
+46c5: lda 421f; sta 422f,x; lda 4220; sta 4232,x; jmp 4710; 
+46d4: lda 4226,x; beq 46ed; dec 4226,x; lda #00; sta 4222; lda 4229,x; sta 4221; jsr 4973; jmp 46c5; 
+46ed: lda 4263,x; sta a6; lda 4266,x; sta a7; ldy #0b; lda (a6),y; sta 4223,x; sta 4226,x; lda 4229,x; cmp 4238,x; beq 4710; clc'; adc 4235,x'; sta 4229,x'; 
+4710: lda 421c,x; tay; and #04; bne 4724; tya; and #03; beq 4724; and #01; bne 4755; jmp 4785; 
+4724: lda 4260,x; cmp 425a,x; beq 4731; bcc 476b'; jmp 473b'; 
+4731: lda 4257,x; cmp 4251,x; beq 479b; bcc 476b'; 
+473b: lda 4260,x'; sec'; sbc 425a,x'; cmp 4246,x'; bcc 479b'; bne 4755'; lda 4257,x'; clc'; sbc 4251,x'; cmp 4243,x'; bcc 479b'; 
+4755: lda 4257,x; sec; sbc 4243,x; sta 4257,x; lda 4260,x; sbc 4246,x; sta 4260,x; jmp 47b4; 
+476b: lda 425a,x'; sec'; sbc 4260,x'; cmp 4246,x'; bcc 479b'; bne 4785'; lda 4251,x'; sec'; sbc 4257,x'; cmp 4243,x'; bcc 479b'; 
+4785: lda 4257,x; clc; adc 4243,x; sta 4257,x; lda 4260,x; adc 4246,x; sta 4260,x; jmp 47b4; 
+479b: lda 421c,x; tay; and #03; beq 47a8; tya'; and #04'; beq 47b4'; 
+47a8: lda 4251,x; sta 4257,x; lda 425a,x; sta 4260,x; 
+47b4: lda 4257,x; clc; adc 420a; sta 4254,x; lda 4260,x; adc #00; sta 425d,x; lda 41f2,x; beq 482c; lda 423b; beq 47f3; dec 423b; lda 423f; lsr; lsr; lsr; 
+47d9  lsr; clc; adc 4242; sta 4242; sta d415; lda 4241; adc 4240; sta 4241; sta d416; jmp 482c; 
+47f3: lda 423d; beq 4819; dec 423d; lda 423f; and #0f; sec; sbc 4242; sta 4242; sta d415; lda 4241; sbc 4240; sta 4241; sta d416; jmp 482c; 
+4819: lda 4249; and #01; beq 482c; lda 423c'; sta 423b'; lda 423e'; sta 423d'; 
+482c: ldy 487f,x; clc; lda 4254,x; adc 422f,x; sta d400,y; lda 425d,x; adc 4232,x; sta d401,y; lda 427e,x; sta d405,y; lda 4281,x; sta d406,y; lda 420d,x; 
+4851  sta d402,y; lda 4210,x; sta d403,y; lda b2; bpl 486e; lda #00; sta 427b,x; lda 4272,x; and #01; ora 4278,x; jmp 4876; 
+486e: lda 427b,x; bne 4876; lda 4272,x; 
+4876: sta d404,y; lda #00; sta 427b,x; rts; 
+487f= 00070e
+4882: lda 4286; beq 488c; lda #ff; sta 426e; 
+488c: ldx #02; 
+488e: ldy 426c,x; iny; bne 48eb; dex; bpl 488e; ldx #02; 
+4899: lda 4284,x; bne 48a4; ldy 4201,x; dey; bne 48eb; 
+48a4: dex; bpl 4899; lda 41e4; cmp 41e6; bne 48c1; lda 41ed'; beq 48b8'; jmp 4a74'; 
+48b7: rts; 
+48b8: lda 41e5'; sta 41e4'; jmp 48c4'; 
+48c1: inc 41e4; 
+48c4: lda #00; sta 41f0; ldy 41e4; lda ac00,y; sta b4; lda ad00,y; sta b5; ldx #02; 
+48d8: lda #00; sta 426c,x; jsr 4901; dex; bpl 48d8; lda 41ee; beq 48b7; jmp 45b8; 
+48eb: ldx #02; 
+48ed: lda 4284,x; bne 48fb; ldy 426c,x; iny; bne 48fb; jsr 4901; 
+48fb: dex; bpl 48ed; jmp 45b8; 
+4901: stx b2; lda 4284,x; beq 4915; cmp #ff'; beq 490d'; rts'; 
+490d: inc 4284,x'; lda #01'; sta 4201,x'; 
+4915: txa; asl; tax; lda 41cc,x; sta a8; lda 41d2,x; sta aa; lda 41d8,x; sta ac; lda 41de; sta ae; ldy 41e4; lda 41cd,x; sta a9; lda 41d3,x; sta ab; lda 41d9,x; 
+493c  sta ad; lda 41df; sta af; ldx b2; lda (aa),y; sta 426f,x; lda (ac),y; sta 4269,x; lda (a8),y; asl; tay; lda (ae),y; sta 424b,x; iny; lda (ae),y; 
+495b  sta 424e,x; rts; 
+495f: lda 421f; clc; adc 4221; sta 421f; lda 4220; adc 4222; sta 4220; rts; 
+4973: lda 421f; sec; sbc 4221; sta 421f; lda 4220; sbc 4222; sta 4220; rts; 
+4987: tay; lda #fe; sta 4286; lda 41d6; sta b0; lda 41d7; sta b1; lda (b0),y; sta 4271; lda 41dc; sta b0; lda 41dd; sta b1; lda (b0),y; sta 426b; lda 41d0; 
+49ae  sta b0; lda 41d1; sta b1; lda (b0),y; asl; tay; lda 41de; sta b0; lda 41df; sta b1; lda (b0),y; sta 424d; iny; lda (b0),y; sta 4250; ldx #01; stx 4286; 
+49d3  stx 4203; lda #08; sta d412; dex; stx 4274; stx 4277; stx 427a; rts; 
+49e6: php; pha; tay; lda 4ac2,y; sta 41e5; bcs 49f7; lda 4a7a,y; sta 41e5; 
+49f7: lda 4a83,y; sta 41e6; ldx 41ef; lda 41e4; sta 4ac2,x; lda 4a8c,y; sta 41ed; lda 4a95,y; sta 41e9; lda 4a9e,y; sta 41ea; lda 4aa7,y; sta 41eb; lda 4ab0,y; 
+4a21  sta 41ec; sty 41ef; jsr 4346; pla; tay; plp; bcc 4a35; lda 4a7a,y'; sta 41e5'; 
+4a35: rts; 
+4a36: ldy 41f0; lda 41ec; beq 4a70; lda (b4),y'; beq 4a70'; tay'; lda #00'; sta dd0e'; sta b6'; lda af40,y'; sta b7'; lda af00,y'; sta b8'; lda afc0,y'; 
+4a57  sta dd04'; lda af80,y'; and #0f'; sta dd05'; lda af80,y'; lsr'; lsr'; lsr'; lsr'; sta b9'; lda #01'; sta dd0e'; 
+4a70: inc 41f0; rts; 
+4a74: lda #00'; sta 41ee'; rts'; 
+4a7a= 10285e8189a7b3b680275d7fa6a6b2b5b780000000000000010100010101010101010100010101010101010100010101
+4aaa= 0101010101010000000000000000000101010101010101010034008d8aa8b5b780000000000001010101010101010202
+4ada= 0202020202020303030303030303040004000506070807080708090a0708090a0708090a0708090a0b0c0d0e05060708
+4b0a= 090a0b0c0d0e05060f0f0f0f0f100f100f0f0f0f11111111111111111213121412151216111711111111111111111213
+4b3a= 1214121512161819191919191919191a1a1a1a1a1a1a1a1b1b1b1b1b1b1b1b1c1c1d1e1f202122232421222324191919
+4b6a= 1902020202020202020101002500000000000000000000000000000000000026272628292a2b2c262726282d2e2f3026
+4b9a= 2726282d2e2f3004000400313233003300343536373435363738383920383839203a3b3c3d3132383839203a3b3c3d31
+4bca= 32333333333e3f3e40333333334141414141414141424242424242424242424242424242424242424242424242424218
+4bfa= 434445464344474843444546434447484344454643444748434449494a494949494949494949191919191919194b1919
+4c2a= 194b314c184d000004044e4f4d5051525353545504045300000000000000000000000000000000005656565656565656
+4c5a= 00000000313200000000333333573333335758585858585858583333335957575a5a5b5b333333593359180000003333
+4c8a= 33591800000041414141414141411111111111111111424242424242424242421111111111111111181c1c1c1c1c1c1c
+4cba= 1c1c1c1c1c1c1c1c1c5c5c5c5d5c5c5c5d18175e5e5f5e5c5c5c5d5c5c5c5d18000000191919191a1a1a1a5c18186000
+4cea= 008d0000000000000000000000000000000000fdfdf9f9fbfb0000fdfdf9f9fbfb0000fdfdf9f9fbfb10001000000000
+4d1a= 000505000000000000000000000000000000000000000000000000000000000000000000000000000000000000050500
+4d4a= 00000000000000050506050105030500000000000000000000070708070307050700fefefcfcfafaf9f9fefefcfcfafa
+4d7a= f9f90000fefefcfcfbfb0000040404040404040404040404e1dfe1e8f6f4f6fd0200020900f900fd0000000000000000
+4daa= 00000000000000000000000000000000000000000000000000000000000000000000000000000000fe00fe0000000000
+4dda= 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000505fcfcfefe
+4e0a= 05050a0a01010303000018181d1d1414161607070c0c0303050500fefefefefefefefefefefefefefefefe0000000000
+4e3a= 00000000000404040b0c0e10100c0e1010edebedf41413140014131800050c0000000000f00000000000000000000005
+4e6a= 000c0000000000000000000000000000000000040400000000020700000000000000000000fefe0000fefe0000000000
+4e9a= 0000000000000000001818000000000002050000000000000000000000000000000c0c111108080a0a00000000000000
+4eca= 000c0c0c0c111108080a0a000000000000000000fefefefefefefefefefefefefefefefe000000000000000000000404
+4efa= 040b040404040404040400000000edebedf4edebedf40000000000000000000000000000000000000000000000000000
+4f2a= 00000000000000000000000000000000000000000b000b00090907070707070707070707070707070707070707070707
+4f5a= 07070909070707070707070709090707070707070707070707071e1e1e1e1e1e1e1e22222222222222221e1e1e1e1e1e
+4f8a= 1e1e1e1e2222222222222222000707070707070707070707070707070704040404040404040e0e1f1f1f1f1f1f1f1f1f
+4fba= 1f1f1f0000000000000000000000000000000b0000000000000000000000000000000000000101010101010101010101
+4fea= 010101010101010101010101010b000b001a1a150015000a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a1a1a1a1a1a1a0a0a0a
+501a= 0a1a1a1a1a1a1a151515151c1c1c1c151515150c0c0c0c0c0c0c0c030303030303030303030c0c0c0c0c0c0c0c030303
+504a= 030303030300040404040404040404040404040404040404040404040404040420202020202020202020202003030303
+507a= 222222222222222207040012000010111212131314151617161819181800000000000000000000000000000000000202
+50aa= 020202020202000000001515151515151515151515151515151515151515151515151515151506060606151515151515
+50da= 0000000015151515150000000c0c0c0c0c0c0c0c1e1e1e1e1e1e1e1e0c0c0c0c0c0c0c0c0c0c1e1e1e1e1e1e1e1e0004
+510a= 0404040404040404040404040404041e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e0808080803030303000000
+513a= 001e1e00050000000120ff9800011098000110ff980001109840030110ff9800010c98401201049840030110ffa60003
+516a= 20ff8e00010c90000114ff9100010c9300010c93000108ff9c000108bc42040105bc42040103a161020405bc42040103
+519a= bc4204010593000103ff98000108bc42040105bc42040103a16102040593000103980001059c000103ff9a000108be62
+51ca= 050105be62050103a161020405be62050103be6205010598000103ff9a000108be42050105be42050103a16102040598
+51fa= 0001039a000102980001039a000103ff9d000108b542000105b542000103a161020405c142000103c142000105980001
+522a= 03ff9f000108b742000105b742000103a1610204059f0001039f000105a1000103ffa2000108ba62000105ba62000103
+525a= a161020405ba62000103ba62000105a1000103ffa1000108b942010105b942010103a161020405a1000103a100010298
+528a= 00010398000103ff8e0001089a0001058e000103980001059a0001038e0001059a000103ff910001089d000105910001
+52ba= 038c00010598000103930001059f000103ffad4002010181000103ad4002010181180101ad4002010181180101ad4002
+52ea= 010181000103ad4002010181180101ad4002010181180101ad4002010181000103ad4002010181000103b94002010181
+531a= 000103a14002010181000103ffc0002020ff001010be000808c0000808ffc5000f10c3001010ff000f10bb000808bc00
+534a= 0808ffc3000c0cbe000808c3000404be000808ffc040020102c040020102c040020102c040020102be40020102be4002
+537a= 0102be40020102be40020102bc40020102bc40020102bc40020102bc40020102b940020102b940020102b940020102b9
+53aa= 40020102ff81af0120ffad002020ffa1000108ad000108a1000108ad000108ff95030104b4200104a1030104b4200104
+53da= 95030104b4200104a1030104b4200104ff000104b4000108b4000108b4000108b4000104ff000104b2000204b4000204
+540a= b5000208b2000204b4000204b5000204ffb2000204b2000204b4000204b5000208b2000204b4000204b5000204ff0001
+543a= 04b5000204b9000204b5000204b7000208b2000204b4000404ff001020ffb2001818b4000404b5000304ffb4000808b2
+546a= 000304b0000808b2000808ad000404ff000808b5000404ad000404b4000404ad000404b0000404ad000404ffb2000404
+549a= ad000404b4000404ad000404b5000404ad000404b4000404ad000404ff98000104dd220102dd22010298000104d12201
+54ca= 04984003010898000104a440030104ffb4001618ab000708ffb4000b0cb0000404b4000404b5000a0cffb4000a0cb000
+54fa= 0404b4000304b5000404b7000708ffb4001818b2000404b0000404ffb2000a0cb0000204b2000304b400090cffb20018
+552a= 18b4000404b2000404ffb4000b0cb2000404b0000404b2000404b4000608ffb9001414b9000304b7000708ffb9000f10
+555a= b9000404b7000404b9000404b7000404ff001018b2000708ffb7000a0cb5000404b4000304b5000304b7000608ffbc40
+558a= 09010cbb400a0114ffb94001010cb54000010cb5400b0108ffa140020105b940020103b940020105b940020103ad4002
+55ba= 0105b940020103b940020105b940020103ffb4000808b7001218ff000110b7000405b4000203b7000405b9000303ff00
+55ea= 0305b9000103b7000708b5000708b4000405b2000303ff000910b2000405b4000103b5000308ffbc00010db7000103bc
+561a= 000105b7000103be000108ffc540080608c54008060dc540080303c340090305c540080303ff000e10b5000505b70003
+564a= 03b9000608ffb7000a0dbe000608b7000203be000408ffbc000b0db5000808bc000303b5000608ffbc000c0db7000a0b
+567a= b9000808ffb240010b0db9040103b7040105b5040103b7040105b9040103ffb040090a0db9040103b7040108bc040108
+56aa= ffbc40090a0dbc040103bc040108b7040108ff9500010495000104950001049500010495000104950001049500010495
+56da= 000104ff95000102a1000102ad000102a100010295000102a1000102a100010295000102a1000102a1000102ad000102
+570a= a100010295000102a1000102a100010295000102ffb9000108bb000108bc000108bb000108ffb9000108be000108bc00
+573a= 0108bb000108ffb9000108bb000108bc000108be000108ffc0000108be000108bc000108bb000108ffb8000108b90001
+576a= 08bb000108bc000108ffbe000108c0000108bc000108bb000108ff8e400d01028e0001029a400e01029a0001028e400d
+579a= 01028e400d01029a0001029a400e01028e0001028e400d01029a400e01029a0001028e400d01028e400d01029a000102
+57ca= 9a400e0102ff91000102910001029d0001029d00010291000102910001029d0001029d00010293000102930001029f00
+57fa= 01029f00010293000102930001029f0001029f000102ffc3001010c1000808c0000808ffa940000120ff95000202a100
+582a= 0202ad000202b9000202c5000202d1000303950001019500010195000111ffc5000101cc00011fffbc40000404b54000
+585a= 0404b740000618ff9500010195000101ad000101ad00010181af011cffdd000202a100041effa1400202029d4002011e
+588a= ff95000101ad00010195000101890001018900011cff95000101c50001018901011eff9f000103ab0001039f000103ab
+58ba= 000117ffb0000104b0000102b0000102b0000106b0000102b0000102b0000102b0000106b0000102b0000104ffa14002
+58ea= 0120ffa140020108ad000105ab000103b940020105d1000103cf000105cc000103ffa140020105b940020103b9400201
+591a= 05b940020103ad40020102ad40020103ad40020103ad40020105ad40020103ffc8400601013c000107c8400601013c00
+594a= 0107c8400601013c000107c8400601013c000107ffca400701013e000107ca400701013e000107ca400701013e000107
+597a= ca400701013e000107ffa14002010181af0103ad000102ad000102ad4002010181000103ad000102ad000102a1400201
+59aa= 0181af0103a14002010181af0101ad000102ad4002010181af0103ad000102ad000102ffa14002010181af0103ad0001
+59da= 02ad000102ad4002010181af0103ad000102a140020102a14002010181af0103a14002010181af0101ad000102ad4002
+5a0a= 0102ad40020102ad40020102ad40020102ffb2c5010110ad40020102ad40020102ad40020102ad40020102ad40020102
+5a3a= ad40020102ad40020102ad40020102ffb5c5000110ad40020102ad40020102ad40020102ad40020102ad40020102ad40
+5a6a= 020102ad40020102ad40020102ffb940010120ff415145514e51585167516c5175518251a451c451e6510a522c524c52
+5a9a= 6e529252af52cc5227532c53385341534d535e53af53b453b953ca53eb53ff531b5438545454585465547a549654b754
+5aca= da54e354f4540955165527553455495556556b55735588559355a355cc55d555e9550156115626564056505661567256
+5afa= 7f569956ab56bd56de561f57305741575257635774578557d05711581e582458495852586258775880588b58a058ad58
+5b2a= be58e758ed580c593a595f598459ce591c5a4a5a785a414081099a00301010201000000000000000f1a0020600101041
+5b5a= 4000022c008003031010071010001a0000ff515000055900000000000004202000080000ff4120000999002010102010
+5b8a= 00000000000000ff415000066a00800010700005202000070000ff414000099b000020101010042a2a00060000ff8110
+5bba= 000e9b00202010101000000000000000ff414080099900401010201000000000000000f1a00020000510818010090900
+5bea= 000000000000000000000000f1ff0000000010414000064a00802010101000000000000000f1d0002000071041400015
+5c1a= 5900101010ff10043030001a0000ff81802021ee00800000000100000000002050f32080600001104140000999002010
+5c4a= 10201000000000000000ff1514000aae00000000000100000000004032ff414000044900801010101000000000000000
+5c7a= ff000000000000000000000000000000000000ff4140ff299800800000000200000000001000ff4140ff0e9800201010
+5caa= 100200000000006000ff414000088800800000000000000000000000ff4180ff0feb0080202010020000000000700fff
+5cda= 81800051e800800000000500000000004700ff818010099500000000000000000000000000ff4140100dec0080101020
+5d0a= 11000000000001e0ff1140ff0eef0000000000020000000000010dff4140ff60e60020402080020000000000200aff41
+5d3a= 400009990080200050050000000000ff00ff414000055b000220102010051a1a00100000ff4140000999008020005001
+5d6a= 00000000001000ff414000055a00101010100004202000100000ff816000055a00101010100004202000100000ff8108
+5d9a= 1000e000000000000000000000000000ff41400009a900800404700004505000100000f1b00105002010412180095800
+5dca= 301010101000000000000000ff412100095800301010101000000000000000ff41400000690040040470000560600010
+5dfa= 0000f1d00104002010000000000000000000000000000000000000000000000000000000000000000000000000000000
+5e2a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+5e5a= 00000000000000000000000000405b595b6c5b7f5b925ba55bb85bcb5be45bfd5b165c295c425c555c685c7b5c8e5ca1
+5e8a= 5cb45cc75cda5ced5c005d135d265d395d4c5d5f5d725d855d985dab5dc45dd75dea5d035e1c5e355e4e5e00ff00ff00
+5eba= ff00ff00ff00ff00ff00ff00ff00ff00ff0c0704000c070400ff0c0703000c070300ff8020802080208020ff8c008c00
+5eea= 00000000ff0004070b0004070bff0003070a0003070aff0707040407070404ff0707030307070303ff0005080c000508
+5f1a= 0cff0005090c0005090cff0003080c0003080cff0c0604000c060400ff0003080c0003080cff30b0000000000000ff24
+5f4a= a4000000000000ff0000a400ab00a800ff0000a400ab00a700ff0000a400ac00a700ff8098989898808080ff242b2800
+5f7a= 00000000ff242b270000000000ff242c270000000000ffcb5ed45edd5ee65eef5ef85e015f0a5f135f1c5f255f2e5f37
+5faa= 5f405f495f525f5b5f645f6d5f765f7f5f885f4d535e53af53b453b953ca53eb53ff531b5438545454585465547a5496
+5fda= 54b754dada48f017b1fb297fc92bf00f38e92329024a4901186d5b038d5b03c8b1fb297fc9308261be623b6412667667
+600a= 76688069df6a076c436d1b6e8e6fb670cf7124735674a675ab768377a678ec79647bdc7c637e957f8680ea814e83c184
+603a= 2a866b871f89158a8d8cb68c0c8d538d9f8d618a0e000e000e000e000e0e0e000e000e000e0e00000e0000000e0e0e00
+606a= 0e000e000000000000000e080a080c080a080c0808080c080e080c08080c0b080c0a0c0808080c0805080c0c0a0a0a0a
+609a= 0a0809020902090909090909090b0904090909090b09090b020209090904090209090902020202020900010001000100
+60ca= 01000000010001000100000101000100010000000100010001010101010101001ccb4e9b304325c320c320c3208320c3
+60fa= 20cb20cb304320c362cb529b1c832aa31ccb1ccb1ccb1ccb1ccb1ccb1c73538b1ccb358b30431cc31ccb1ccb1cc320a3
+612a= 1ccb506b1ccb1ccb1cc32c931c431cc31ccb23731c4320a31ccb8b831c831ca31ccb3e831c435acb4fc32ccb1c734393
+615a= 347b59ab32435fb31c831c431c734ad330431ccb37133713371337133713371337133713371337130100115501026e11
+618a= 0101028b110101029211010102db11010102e111010102e7110101112b03030111280a06011152050301118c03030111
+61ba= a803060111a80a040111b70a0101282e030101042b0a010104310a0201288f03010104a803010104b103020104a80a01
+61ea= 0104b10a010105cd0b010305d009030405d307020105d605010106840f010106860d010206880b020306900b01030696
+621a= 0b010306980d0102069a0f0101078c0b020107920b020109480e010109480b0101095e0e0101095e0b01010aae030101
+624a= 1054030201109009010110df0a010110e108010110e306010110e504010110e702010112150e010112370e010113070e
+627a= 010115400e010115750e0101157c0e010115a00e01011a1f0e01011a4f0e01011aa70e01011b000f01011b670f01011b
+62aa= ba0f01011bf00f01011df80b01012eff110101ff26001080022f911006022fca101b022fea100602110000010811150a
+62da= 0201110f002b0111290501010a31080101113805010111420b06011145050104114805060111570701030a690801010a
+630a= 810001011169020103117502010411690a05011184020401119a001a0111b802010111be02040211af04040111af0601
+633a= 0211af0a070111cc0d010111d00d010111d60c010111da0c010111e00b03010af105010111f10b010111f7000308036c
+636a= 0a0101040f0a0201041b0a0201285f0a0101049102020128a90a010104b50a020104be0a0201068404050106840a0501
+639a= 058e000103058e0a0104059700010305970a0104059d000104059d0c010205a300010505a30e010105c400010605f70a
+63ca= 030109280a010209370a01021015030201100f0606011042090101104a030401104a090301106e02020410840d030110
+63fa= b202020110b308010110cc03080110ec00010110e902010110ef02010110ec0801041cca1209011cea12020130f70c01
+642a= 0427e510010227f010010224f80c0101ff010c110c01015411070101c311070102091101010212110101023011010102
+645a= 51110101026911010102c011010102d81101012f091102032f311122032f6a1157032fd9110a03110000010603030401
+648a= 010300100302031a0701010a1e0401011125040101112c0401011157030401115709040103f70003050a570301010403
+64ba= 0a010104160a0101043c050401045a0302010467090101283f050101287b09010111af02040105d00d030205d3090202
+64ea= 05d605010205e30e010105ea0e010105f7040301079a10060107af0806010dfc0001010df90001010df600010110060c
+651a= 01021021000401102204010110290401011058070101105c070101106007010110700401011094040101109c01030110
+654a= 9c09030110c209010110c20c010110e301010110eb01010110e503010110e903010110e705010110e507010110e90701
+657a= 0110e309010110eb090101120e0e010113650e0101151d0e01011a220e01011ac50e01012b380d01012b3f0d01012b46
+65aa= 0d01012c6e0601012c920601012d6e0801022d920801022da90801022dbb08010220780b0103207b110101207e0e0102
+65da= 20810b010320840801042087110101208a0b010326f80a040527f70a010524f906010125f901010125fc01010130f706
+660a= 0104342c070101ff21000040012100020101210008030623040201012308080101230c0a0105210c0c010123100c0101
+663a= 2f090804022118080101212108010122170801012220080101231c080101232508010122251001022126102902042908
+666a= 0301052c0801040537060105053d020104233c1001022f3d10030421440c010223480c0102234c1001012f4d100d0221
+669a= 5e0c010223620c010223661001012f67100502237410010222790201092f75100404217a02020923820201092f79060a
+66ca= 04107a0603022f8310040422871001022289060103218a06070323a606010320ab0d010120b10d010120b70d010120bd
+66fa= 0d010122c502010423ca02010421c602010423ca10010206c90e010106e702010523ca10010208cb100a011ccb120a01
+672a= 22e710010221e810060221fc02010910ea0406031c761201011c751201011c841201011c831201011c3d1201011c0d12
+675a= 08012ffc0801072ffd0801062ffe0801052fff08010432fd080204ff0100115501022a1101010242110101024b110101
+678a= 2f43110b0302db1101012fdc11230312010e0101180c0e01011b0f0f010118160e010103190a0201172b130301052e0f
+67ba= 070105370d0401053a0b0301053d09020105400705012843010101114601020110450a03012b460d0101115505020111
+67ea= 520b04010a5505010115610e01011b660f010110780b02011a8c0e010113c10e010111960307011196090701289f0301
+681a= 01049f09010105b30f050105b60d040105b90b030105bc09020105bf07010105ca0f060105cd0d050105d00b040105d3
+684a= 09030105d607020105d905010110c700020107de110a0110e700010631f700011420f70001012eff110101ff26001080
+687a= 020300000108041c0a0101041f0a01011118004d0106290e01011151060101114206010111330806011636040602114b
+68aa= 020304114b0e03010a51060101285a060101115d0604012f69000c14076b070401076b0c0401076b1104012775100102
+68da= 0475050501287e05010103750a05012f84000f1407870d0501279310010209940d010109a10a010233950b0101109a07
+690a= 020116ac05020104ab0a02012fb41006042fc010060427ba10010227c610010217b413060111ba0a020303ba00020105
+693a= c90e030105cc0c020105cf0a01012fd2000a1427dc10010210de03050111dc0c0c022fee0c060805f702030503fd0601
+696a= 0224f906010130f706010427f4100102348a000101ff0100110c01030009030424020d01010601070101060407010106
+699a= 0707010115110e0101051c0f010102241101012f25110a03092c0e0102072c070301282c010101042f01010120390801
+69ca= 042d44080102104d080501074d0b07010b4e110201095e0b010309670e010209700b0103106107010110640504011070
+69fa= 07010116680c020107640b060107780706010780080a012a7c0401040986080104167c01020110860405010b8d110101
+6a2a= 0b9f1101012d950e01012a960a010120a8050105109d050301079c0805012db00801022dba0801022dc802010316b609
+6a5a= 020207b60d020107c205020110de02010701de110b012eff11010102db1101012fdb11030326f802040226ee07090327
+6a8a= f702010227ee07010303ee0d060232f706090106f700010106fa00010106fd00010106ee05010106f105010106f40501
+6aba= 0106f705010106fa05010106fd05010124f00d010124f60d010124fc0d010130ee0d0104ff2100004001210002010123
+6aea= 040201012100080201230808010121000a0301230c0a010121000c0a0423280c010404200501011c2912080110300501
+6b1a= 011038050101053009010105380901012142021009224102010922430401062f4104020c10410801022f4c0c20081c4c
+6b4a= 120b01054c060107055b060107056a060107074f0c0601075e0c060123820201092f430836042f75060e042374060101
+6b7a= 22790a0101107a0603022289060107218a06070723a60601032f890c1e0421a61009021c8312020121aa0c020221b80c
+6baa= 020223ca10010222c502010421c602030423d20201041ccb120a0108cb100a0122e710010221e810060203d308070106
+6bda= d908050106e602010410da02040316ed04050421fc0201072ffc0801072ffd08010632fd08020434d3020101ff010011
+6c0a= 5501020911010102211101012f0b111803023f1101010269110101027e11010102a811010102ae1101012fa911080302
+6c3a= de1101012fe0111f031740130301060d11010106121101010617110101061c1101010621110101112505030111250a03
+6c6a= 01114b0a0501044b040501284e040101034e0a0101055104010105510a01010a660b01010485040101048c0401010485
+6c9a= 0a0101048c0a010105cd0f060105d00d050105d30b040105d609030105d907020105dc05010105e81001021a000e0101
+6cca= 10120b0401152e0e010109370b0102333809010112430e0101135d0e01011a750e010113880e010115960e0101199b0c
+6cfa= 010109a20b010209b30b010233a309010133b409010110bf0702011689050103168707030118bf0e010119c60c01010b
+6d2a= e11101010bec11010110e701020631f600011420f6000101ff010011480113030e01011b110f010113230e010115350e
+6d5a= 010118420e0101283d050101043d0b0101044505010104450b01011b550f0101055e0f0101105c08030112660e01011b
+6d8a= 6b0f01011a760e010112830e010111910405010a940401010a9a040101048b0a030111940a0301049d0a030115980e01
+6dba= 010293110101029c110101179413030119a90c010106af0f020110b40703011ac00e010106bd0b020310c303030106cc
+6dea= 07010506ce09010410cf00020105d602020907de0d0a0116ea02010516ec01010616ee02010531f705010f20f7020101
+6e1a= ff2b0011030104060a02011018010104061809010101151102010212110101021b1101012f121102032f1c1105030423
+6e4a= 050201042e050401042e0b0401282e05010110230a010110270a01012c230d01012b230f0101012d113801022a110101
+6e7a= 2f2a110303025111010102911101012f7211210309410b01023342090101294a0e0101104b0c010109550b0102335609
+6eaa= 0101295f0e020110600c010110640c010112690e0101056f0c0104056f0c010405870c0104057b0c010305780e030111
+6eda= 72040701107402060110770c0101107a0a020110800c0101108e09030112960e0101049a050301119a0b030105a90d01
+6f0a= 0205af0b010305b509010405bb09010403a90801010aaf06010103b504010103bb0401011ac00e010105d00c010405d3
+6f3a= 08010605d604010810db04090107db090d0110db0b090107db0f0d0126f800040a27f700010a0dfc0001010df9000101
+6f6a= 0df600010103f704030203f70c030224f904010124f90c010130f704010430f70c0104ff21000040011c001255012100
+6f9a= 06020123080601012100080301230c08010121000a080523200a0105282805010105280c01010b220f01010b2b0f0101
+6fca= 22330a010521340a030523400a010522470e010321480e0103234c0e010322530e010321540e010323580e0103045307
+6ffa= 0201225f0a010521600a010523640a0105226b060107216c060107237006010722740601072175060107237906010722
+702a= 7d060107217e0601072382060107058308010605860c01040589100102078f09050107920f0201229b080102219c0808
+705a= 0223bc080102229b100102219c100d0223d010010206cf0e010122cf02010421d002020423d802010407d1100b0122e7
+708a= 10010221e810060211d908020103ea08060121fc02010716eb0208032ffc0801072ffd08010632fd080204ff01001155
+70ba= 012eff1101010251110101029911010102a811010102dd11010102e311010102e71101012fcc1113032fe51105031a06
+70ea= 0e010112210e010112290e0101042f0a02010a350a0201283b0a0101043e0a01010c470d01012a4d0d01011052060105
+711a= 10610401062a560901022a5c0901022a640101040c6d0d01011a720e0101047a040201047a0a0201118004060111800a
+714a= 02011a8a0e01010c950d0101179a130301109d000202069d09030406a30b010306a50d010206a70f010103b004030103
+717a= b00a03010ab004010104b904020104b90a02011ac00e010105ca0e010305d00a010505d604020810e400010110e50201
+71aa= 0110e604010110e706010110e808010110e90a010110ea0c01011bf00f01011df80b0101ff2600108002030000010826
+71da= 08007c0127080001010a1109010111140903012f1410040427181001022f1c1004042720100102171c13040126240203
+720a= 012724020101262408030227240801012f2902050827230a010226220c05022f2b0c020227220c010127210e01012f2d
+723a= 10040427311001022f3a100304273d1001020a3108010103310a01012834080101043708030110310306010343020101
+726a= 11430803061047030601074c080501115608010427561001022f4c0e0a062f5d1026042d640e0301336b0c0101046706
+729a= 040103760605010382060107108603010111890201051192020105118c0a0201168d0202040a9906010103990c010210
+72ca= 9e050801079c0c0e0103b70c01022f9c101b041c9c12090127b71001022fbe1019041cbe12090105be06010705c40c01
+72fa= 0405ca12010105d00a010505d606010710e30803011df70b010126f610050226f802040527f7020105ff010011470102
+732a= 70110101027c1101012f72110c0302af11010102b51101012fb111070317b013090102be11010102c41101012fc01107
+735a= 0302ca1101012fcb110a03130a0e010119170c010105200f0101112c010301032f01010105310901040a3d0101010440
+738a= 010101043a090401053d090201103d0702011a400e0101094e0b0102334f09010113620e0101096a0b0102336b090101
+73ba= 0a800301012883030101118603010110820102010c7a060101117a0a030104830a01011a830e0101098e0b0102338f09
+73ea= 0101099a0e0101339b0c010111a206020119a40c01010caa0d010107b10c030107c00c030107cc0c03011bb90f010110
+741a= ad040d0105d310010205d60e010305d90c010405dc0a010505e206010720f700010131f703011116ec00020116ed0202
+744a= 0116ee04020116ef060201ff2100004001210002080923200201082f0d0414062f0d0a07022f000c140403110a010121
+747a= 20121701237c1201010b220f0101212c060504222b060104234006010421480201082247020108234c0201082f470806
+74aa= 04215507080121550c0801225407010122540c0101237507010123750c01011c7d122b01077f0d020107860d0201078d
+74da= 0d020107940d0201219c100d0221a6020107219c080802229b080102229b10010222a502010722ab08010222b7100102
+750a= 23a408010223aa02010723b210010223bc0801022fa504060a2fb31004041cb31201011cb412010122c50c010221c60c
+753a= 010121c60e020123ca0c010123ce0e010123d010010206cf0e010122cf02010421d002020423d802010411d908020103
+756a= ea08060116eb02080321e410070222e51001022fe41001041ce212010107d1100a0121fc0201072ffc08010732fd0801
+759a= 0632fe08010532ff080104ff01001155012eff11010102ae11010102b41101012faf11080313020e0101190d0c01011a
+75ca= 100e0101041c0a020106270f050106290d0401062b0b0301062d090201062f07010103310701050c3104010112350e01
+75fa= 01043b0a03011a440e01010c510d01010c6d0d01010c5f050101045c090301035f090101105e020201105b0d04011882
+762a= 0e01010c9b0d010111870406010a8a04010104870906011ba20f010109a80b010233a909010109b90b010233ba090101
+765a= 10ae0404011ac00e010105c70d010205ca09010405cd05010605d30302051ae00e01011bf00f01011df80b010110e702
+768a= 020110e804020110e906020110ea08020110eb0a0201283e0a01013451060101ff01001155012eff1101012f64111d03
+76ba= 1c6512090102e51101012fcb111d03130c0e010112160e010104180b0101031b0b01010c260d0101152d0e01012d320b
+76ea= 0101333309010103320401010a350401011a430e01012d500b0101335109010103620c01040369060301037a06020103
+771a= 800c010410680104010c7d03010103860b0201048c0b0501289b0b0101119e0b020115a70e01011ab90e010110aa080a
+774a= 0106cb0c010406cd0e010306d20c010406d406010706da06020707e011040112ea0e01011df80b010116e408020216e6
+777a= 06020216e8040202ff21000040012100103f022f8b101804238a10010222a31001022fd51006042fdf1005042fe81005
+77aa= 042ff1100e0423d410010223de10010223e710010223f010010222db10010222e410010222ed10010217df1305010411
+77da= 0a010111140a030103170a02011014080301030f0206010321020404032d02060203310a040309430d010109520d0101
+780a= 33440b010133530b0101104a0402012852040101115b0a06010a640a010109700a010209850d0101337108010133860b
+783a= 01011090050501078e0c020107950c0201079c0c020109a30a010233a408010116b103030116c003030103b702030403
+786a= b106070210d605050106cb0e050106cf0c030106d30a010106db0a020306e40c010106e40e020106ed0e010106ef0a01
+789a= 0331f70201123476020101ff210000010a230400010a0707100501111908010421141003022213100102232010010209
+78ca= 290b01030436050101283f05010105360b0101053f0b010105480b01010b301001010b391001010b4210010114500801
+78fa= 06145a12010114640c01040650060101065a10010106640a01012170002401226f000101226f0a010521700a02052378
+792a= 0a01052f6f0e0a041c79122401227f020109218002010923840201092f7f060606228b060107218c0601072390060107
+795a= 219609010121a1090101229509010122a0090101239a09010123a509010122a310010221a4100a0223cc10010222ab02
+798a= 010721ac02020723b40201072fab040a0422bb0a010321bc0a020323c40a010322c702010321c802020323d002010322
+79ba= df10010221e010080221fc02010716ec03070305ea09060107cd1009012ffc08010732fd08010632fe08010532ff0801
+79ea= 04ff01001155012eff1101010251110101175213030102ba11010102be1101012fbb11060302db11010102df1101012f
+7a1a= dc11060302e511010102e71101012fe611050312090e01011b120f010111190a040113280e010112310e010109360b01
+7a4a= 023337090101183d0e010109410801031048010201094f0401023350020101054f0a0201184e0e010118550e0101045c
+7a7a= 010101285f01010111590603010a62060101105b09030109590e0201335a0c010133600c0101096a080103336b060101
+7aaa= 10700102011a730e01010977040102337802010105770a0201107f01070109830b0102098c0b01023384090101338d09
+7ada= 0101049604030103990401010a990a010113940e0101159f0e010109a40b010209ac0b010209b505010433a509010133
+7b0a= ad09010133b603010110a804020110a606010110ad06010109c205010433c303010105cb0d010205d209010405d90501
+7b3a= 0610cf0d010210d60901041bf00f01011df80b010116e302020216e506020216e70a020207bc060201ff030000010a03
+7b6a= 031001010403090101100d0e0101060d1001011c031207012618100f020f18100a01111b0404011118090601041b0901
+7b9a= 01042409010114360a0105143c04010814440c0104144912010114500a010514550c0104145b0e01030636090101063c
+7bca= 03010106440b01010649110101065009010106550b0101065b0c01011036070101103c010101104409010110490f0101
+7bfa= 10500701011055090101105b0a0101275b000102265c00520103600201010a6004010103600901012760100102266110
+7c2a= 190227670701022668070f021068030a01108c040201278a080104268b0804041c931221012096020e062f960506032f
+7c5a= 990803092f9c0e06032f9f0b06032fa20503092fa50509032fab05030f2fae0803092fb10e06032fb40b0c031cab1201
+7c8a= 0105c602010305c60e010105d00a030526c610050227c610010204d004030128d304010127f110010226f210070207d9
+7cba= 100c0110df0a050103f702030724f904010105f702030130f704010434d9020101ff0100110d0102271101012f28110a
+7cea= 0310010401010e0007010103000801031a0a0e01011a190e010129240e010110250c01010b2a11010128310401010434
+7d1a= 0401012c310a01012b310c01010b39110101033c0401010f3c0a01010a480401010f480a01011043090101104e090101
+7d4a= 29420b0101294d0b01012c410e01012c4c0e01012b411001012b4c10010103530401010f530a01011058020301335a06
+7d7a= 01010959080104106504030110630a0201106a0a020110650d03011072060301076308060107631006012d7308010204
+7daa= 8102020103810802012c810e01012b811001010b8a1101012c930e01012b931001010b9c1101012ca50e01012ba51001
+7dda= 01109907040110b002040104ae07050128b107010103b407010103ae0e050103c00e010116c80603012cc80e01012bc8
+7e0a= 1001012dd708010216e602010616e404030116e40a030103f702030326f808040627f708010624f903010130f7030104
+7e3a= 05f70103010dfc0001010df90001010df600010107e312040107f50c010107f30f020107f1120301ff1c001255012100
+7e6a= 004001210002010123040201012100080203230808010321000e0303230c0e010322160a010121170a0101231b0a0101
+7e9a= 22250201092126020109232a0201072f2504060421281002022330100102282e08010104310801010537060105053d02
+7eca= 010422371001022138100102233c100102214010030221440201072348020107234c1001022f44040504165104020207
+7efa= 5109020107570c060107690c06012279020109217a02020923820201092f79060a04228b060107218c06070723a80601
+7f2a= 072f8b0c1e0406ad0c010306b90c010306ad10070106c010020106c710020106c90e010322c502010421c602030423d2
+7f5a= 02010408cb100a0106e702010303e708070116ea03080222e710010221e810060221fc0201072ffc08010732fd080106
+7f8a= 32fe08010532ff080104ff0100110b0113040e010104200b01010427020201072608040106211001021c231242010634
+7fba= 080206163b030501073b08050106470a06052f490a080607490a0401164a0c030210540203010754060401065e080106
+7fea= 106802040110750204010766080e010b650f05010784090201078a0b020107900d020106970a06052f990a0806169b01
+801a= 020207990a0401169a0c030204a908020107a70e050128b808010104bb08010107b60e050104c808020107c60e050105
+804a= d30a040105d608030105d906020105dc04010105e812020116eb01020216e907020216eb0d020231f700011420f70001
+807a= 01282a02010134bb000101ff050000010a1007090101100f09010106070c05022f090c06021c03120901011e11190106
+80aa= 1e1001020c250d01010c32070101112c0a04010a2f0a010105320a01010c3f0d01012842020101044502020103420803
+80da= 011b490f01010251110101175213030110510a020112550e01012d5a0b0101335b0901010c6708010105670c01040c8b
+810a= 080101058b0c01041c6a120b010b6b1001010b8410010103720e010103800e0101107506040101961109010291110101
+813a= 2f8e11060302b11101012fb2110603049805040103980c01010a9b0c0101119e0c02011ba60f01010cac0d010110b30a
+816a= 030109bc11010133bd0f010105c70c020405d008020605d904010816e503030416e702010507df0d020107e30e010107
+819a= e50f010107e710010107e90f010107eb0e010107ed0d020126f408060627f408010606f406010106f706010106fa0601
+81ca= 0106fd06010103f40a040224f60a010124fc0a010107b30e040130f40a0104ff260010070226000a0301060108010106
+81fa= 0408010103000c020224000c010115080d010105160a010507190a0b01052f0a0105101c0406010b3610010105400801
+822a= 0628400101010743080801055308010610450204010c53040101165c010302185c0f0101035c120101106a0304010666
+825a= 09010306770901030c6e070101056e0b0101076809020107730902012b640f01012b750f0101067e080106068a080106
+828a= 0780080501047f0204010b8e11010106960c010407980c0a01109b070501169d05050106ac04020805bf10010205c50a
+82ba= 010505cb04020816d408020416dc00020807d411020107dc11020126f402060326ee08090526e4100e022fe4100e0103
+82ea= f403040203ee0d060232ee08120125f604010125f904010125fc04010106f400010106f700010106fa00010106fd0001
+831a= 0106ee07010106f107010106f407010106f707010106fa07010106fd0701011be70f010124f00d010124f90d010130ee
+834a= 0d0104ff1c001255012100004001210006020123080601012100080306230c080106041f060101051f0c010107110b02
+837a= 01071a0b020107230b0201072c0b02010b100f01010b190f01010b220f01010b2b0f0101223308010621340801062338
+83aa= 0801062241020109214202010923460201092f41060609285407010123580e010322530e010321540e0103225f0a0105
+83da= 23600a010522670a010523680a0105226f0a010523700a010522750201092176020109237a0201092f7508060405830a
+840a= 0101078c090501078f0f0201229b080102219c08080223bc080102229b100102219c10030223a810010207ab11010122
+843a= af10010221b010020223b810010207bb11010122bf10010221c010010223c410010207c711010122cb10010221cc1001
+846a= 0223d010010206cf0e010122cf02010421d002020423d802010422e310010221e410070221fc02010707d110090111d9
+849a= 08020103ea08060116eb0208032ffc08010732fd08010632fe08010532ff0801043483020101ff0100114501023f1101
+84ca= 010245110101024b110101174c1303010251110101025a11010102661101012f8a111b03060000010126000201033200
+84fa= 08060106010701010604070101260009030203000d020224000d0101130b0e010119120c0101131f0e01011a260e0101
+852a= 0424060101163103020209300b010233310901011a360e010128490b0101045606010116570c010129560e01010c610d
+855a= 0101066a09010416700c0101296f0e01010b6a0001010b710001010b780001010b7f000101036a03060111760502040a
+858a= 76090101037c090101287f04010104820401010c830d010106880801060390020201169004030203900802010b9a0001
+85ba= 01099a020101059a050201099011010109960e0102099c0b010333910f010133970c0101339d09010106a506010715a9
+85ea= 0e01010cb40d01010cbc0801010cc403010105bc0c010105c40701011bc40f010105cd0a010505d302010916e7000207
+861a= 06e80e010131f700011420f7000101ff2608007b01030000010826001024022f061003042f0d1003042f141004042f1c
+864a= 100404270910010227101001022718100102272010010211080907010a11090101112002050103290201010429080a01
+867a= 284708010103290a0101112c0a0a011031031101074e0b0201075d0b020111560801062d640e01012d700e010133650c
+86aa= 010133710c0101076c0d0101170d130301077b0b01010382060107108603010607851002012689020609268a10090227
+86da= 9210010227890201092f8c08060c2f890d0c03168d090202078c100301039908010407a010020107ab10020107b51002
+870a= 0105be08010605ca10010105dc12010105ed12010126f806040727f80a010127f909010127fa08010127fb07010127fc
+873a= 06010127fd05010127f70c01042ff702010a2ff80201092ff90201082ffa0201072ffb0201062ffc02010532fd020304
+876a= ff260000030a0e000001010e030001012f0004060407110d040107210602010721100201072a0e0301072f060b010741
+879a= 0e0401074c0a010107510a01010754100501075d090601161303020416220701041632020801164309020116420b0301
+87ca= 104d05020116550c04011660030301076e020201076e040201076e060201076e080201076e0a0201076e0c0201076e0e
+87fa= 0201076e100201076e1202010b7400010103740302050a7709010111770b010103741102010785120201078b0d020107
+882a= 91080201079a10020107a108060107b90f020107be0c020107c309020107c806020107cd030201167e0c030116880b01
+885a= 01168f0601011697010501169b06010416b202020216b908020216be04020216c300020216e100020526f202070326ec
+888a= 080a0226e4100e0227f102010327eb08010227e310010232f1010f0132ee08120106f100010106f400010106f7000101
+88ba= 06fa00010106fd00010106ee07010106f107010106f407010106f707010106fa07010106fd07010103f103050203eb0c
+88ea= 070225f304010125f604010125f904010125fc04010124ed0c010124f30c010124f90c010130eb0c01040ceb0501010c
+891a= e30c0101ff21000040011c001255012100060102230406010221000a020523080a0105070f100201221b080106211c08
+894a= 010623200801062227120101212812060123401201012d390c0101333a0a0101224b120101214c12030123581201012d
+897a= 4f0c010133500a0101225f120101236012010122671201012368120101226f020109217002080923900201092f6f0422
+89aa= 062f7d0a060a107f040101177e130401229b040108219c04080823bc0401082f9b0322012f9b0722032f9b0c220422c3
+89da= 10010221c410030223d010010206cf0e010122cf02010421d002020423d802010411d908020107d1100d0107f00d0201
+8a0a= 22fb06010721fc060107ff0600000109050c06010105070c010121080012012207000101210012140122270201062128
+8a3a= 020106232c020106224b020108214c020108063a0a020106380c040106360e06010634100801ff01001155012eff1101
+8a6a= 0102361101010266110101029311010102a81101012f9411170302e411010102ea11010112000e01011a090e0101151e
+8a9a= 0e01011b240f0101132b0e010115490e010129590e0101165a0c01011b5d0f010112770e010115800e010113890e0101
+8aca= 0794110c01099811010109a211010133990f010133a30f010115ae0e010113c00e01011ac80e010118e80e010109f10e
+8afa= 010133f20c010115fc0e010111050203011108040104110f0201051115020105111206010111190203052f1c04060611
+8b2a= 1c0601011b1c080101112c0203052f2f0406061132030101113206010211300601011c2f08010105360203052f390403
+8b5a= 022f39080604053b080101053c0a010105400203052f4304060605430601011b46070101054a0203052f4d040308054d
+8b8a= 0601010554020301055704010411670203052f6a040606116d030101116d060102116b0601011c6a0801010c71010101
+8bba= 317105010705750203052f7804030805780601011b77000101057f020105058502010505820601010682040101068308
+8bea= 01010589020105058f020105058c060101068c040101068d08010105930203052f960403080596060101169f06030111
+8c1a= a80203052fab0406022fa80806020cb201010131b205010705b60203052fb90406021bb608010105c002030105c30401
+8c4a= 0416c104010116c604010105ca0203052fcd04060605cd06010105d40203052fd70403022fd708060405d908010105da
+8c7a= 0a010105de0203051be10401012fde080602ff110000010a110900070211090c07011100120d01160b050802160b0e08
+8caa= 0204090a07013121000112ff110000010a1100120d011112000301110302060111030c06012f0902030c110607030111
+8cda= 1200010711180c01030a180701011604000301160b0003011603040104161004010416040f0901101704020131210001
+8d0a= 12ff110000010a1100120d010704050301071605030107080a0801070d0f030116040003011616000301160e03020116
+8d3a= 0b0505011608070801160e0a0201160b0c05013121000112ff110000010a1100120d01110c0003070705050301071605
+8d6a= 030107050c030107160c03011605000302160507030216050e03021616000302161607030216160e03020a0f0a010131
+8d9a= 21000112ff110000010a1107000107110e000103110e0a010411110004021117080202111a0c01031114100101110012
+8dca= 0d010a110a0101070405010107040c01011604000102160407010216040e020216090e0202160a000205161104020316
+8dfa= 1704030216110c020216160c02023121000112ff010000000000000000000000000000000000a520c921f006a9ff8d6d
+8e2a= 04604cf72f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8e5a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8e8a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8eba= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8eea= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8f1a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8f4a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8f7a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8faa= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8fda= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+900a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+903a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+906a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+909a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+90ca= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+90fa= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+912a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+915a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+918a= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+91ba= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+91ea= 0000000000000000000000000000000000000000000000006a92759286928e9296929e92a492a892ad92c192c992d792
+921a= e592eb92f192f692fe920693149325932b9339933f9342934d935e937e938c939493c693d193de93e993f393f793fb93
+924a= 0d9415941b941f942794359447945594639489948e94919495949a949d94a79402023a3b3c3d3e3f4041420402790000
+927a= 007c7a0000007d7b0000007e02014344454344450201464748494a4b02014c4d4e4f505101014c4e4f51010053520200
+92aa= 54555605025d5e5f5f6061626364646566676869696a6b020143ea4543444505010072737475006f7070707071020376
+92da= 7778c7a057585a5943444503006c6d6d6d03006d6d6d6e02006c6d6e0201a6a800a7a900020143eb454344450302aaae
+930a= aeafadababacb0b2b3b10402aaaeaeaeafadabababacb0b2b3b3b101017f8081820302b4b5b6b7b8b9babb00bcbd0001
+933a= 01a6a8a7a900008f0202bebfc0c3c4c500c6000204bebfc0c1abc2c3c4c500c60000c6000902000000aacacbaf000000
+936a= 00aabec9ababccc0af00c8c9ababcecfababcccd050100aacacbaf00c8c9cecfcccd0201d0d1d2d3d3d307059798999a
+939a= 9e9e9f00939495969b9c9b9d9091d9929c9b9c9b9091d9929b9c9b9c9091d9929c9b9c9b9091d9929b9c9b9c0301dadc
+93ca= dddedfe1e2e3ff0401dadbdcdddedfe0e1e2e3ff02025d5f6162646667696b0301838483848483848300018583000185
+93fa= 840303d4d5d6d7e4e4d9d9e4e4d9d9e4e4d9d90102d4d8d9d9d9d901019c9b9b9c00019292020146f248494a4b030200
+942a= a2a30000a1a400a2a5a5a303035d5f5f6162646466626464666769696b05015d5e5f5f6061005d5f5f61000501006769
+945a= 696b00676869696a6b05055d5e5f5f6061625d5f5f616667626464666b5d6264646661626769696b66676869696a6b00
+948a= 023a3d400000000100e5e60200e7e8e90000d90301ecededeeeff0f0f10201000000f8f8f8099c0b010333910f010133
+94ba= 970c0001339d09010106a506010715a90e01010cb40d01010cbc0801010cc403010105bc0c010105c40701011bc40f01
+94ea= 0105cd0a010505d302010916e700020706ea0e0101710c0b011ba20f010109a80b010233a909010109b90b010233ba09
+951a= 010110ae0404011ac00e010105c70d010205ca09010405cd05010605d30302051ae00f01011bf00f01011df80b010110
+954a= e702020110e804020110e906020110ea08020110eb0a0201283e0a01013451060101ff01001155012eff1101012f6411
+957a= 1d011c6512090102e51101012fcb111d03130c0e010112160e010104180b0101031b0b01010c260d0101152d0e01012d
+95aa= 320b0101333309010103320401010a350401011a430e01012d500b0101335109010103620c01040369060301037a0602
+95da= 0103800c010410680104010c7d03010103860b0201048c0b0501289b0b0101119e0b020115e7
+9600: lda 14; cmp #ff; beq 9607; rts'; 
+9607: dec 14; cli; inc 21; ldx 21; ldy #00; 
+9610: lda c8c9,y; sta c8c8,y; iny; cpy #27; bne 9610; lda ac00,x; sta c8ef; ldy #00; 
+9623: lda c8f1,y; sta c8f0,y; lda c919,y; sta c918,y; iny; cpy #27; bne 9623; ldx 21; lda ad00,x; sta c917; lda ae00,x; sta c93f; ldy #00; 
+9644: lda c941,y; sta c940,y; lda c969,y; sta c968,y; lda c991,y; sta c990,y; lda c9b9,y; sta c9b8,y; iny; cpy #27; bne 9644; lda af00,x; sta c967; lda b000,x; 
+966a  sta c98f; lda b100,x; sta c9b7; lda b200,x; sta c9df; ldy #00; 
+967b: lda d8c9,y; sta d8c8,y; lda d8f1,y; sta d8f0,y; lda d919,y; sta d918,y; lda d941,y; sta d940,y; lda d969,y; sta d968,y; lda d991,y; sta d990,y; lda d9b9,y; 
+96a2  sta d9b8,y; iny; cpy #27; bne 967b; lda c8ef; tax; lda ab00,x; sta d8ef; lda c917; tax; lda ab00,x; sta d917; lda c93f; tax; lda ab00,x; sta d93f; 
+96c8  lda c967; tax; lda ab00,x; sta d967; lda c98f; tax; lda ab00,x; sta d98f; lda c9b7; tax; lda ab00,x; sta d9b7; lda c9df; tax; lda ab00,x; sta d9df; 
+96f0  ldy #00; 
+96f2: lda c9e1,y; sta c9e0,y; lda ca09,y; sta ca08,y; lda ca31,y; sta ca30,y; lda ca59,y; sta ca58,y; lda ca81,y; sta ca80,y; lda caa9,y; sta caa8,y; lda cad1,y; 
+9719  sta cad0,y; lda caf9,y; sta caf8,y; iny; cpy #27; bne 96f2; ldx 21; lda b300,x; sta ca07; lda b400,x; sta ca2f; lda b500,x; sta ca57; lda b600,x; 
+973e  sta ca7f; lda b700,x; sta caa7; lda b800,x; sta cacf; lda b900,x; sta caf7; lda ba00,x; sta cb1f; ldy #00; 
+975b: lda d9e1,y; sta d9e0,y; lda da09,y; sta da08,y; lda da31,y; sta da30,y; lda da59,y; sta da58,y; lda da81,y; sta da80,y; lda daa9,y; sta daa8,y; lda dad1,y; 
+9782  sta dad0,y; lda daf9,y; sta daf8,y; iny; cpy #27; bne 975b; lda ca07; tax; lda ab00,x; sta da07; lda ca2f; tax; lda ab00,x; sta da2f; lda ca57; tax; 
+97a8  lda ab00,x; sta da57; lda ca7f; tax; lda ab00,x; sta da7f; lda caa7; tax; lda ab00,x; sta daa7; lda cacf; tax; lda ab00,x; sta dacf; lda caf7; tax; 
+97d0  lda ab00,x; sta daf7; lda cb1f; tax; lda ab00,x; sta db1f; ldy #00; 
+97e2: lda cb21,y; sta cb20,y; lda cb49,y; sta cb48,y; lda cb71,y; sta cb70,y; lda cb99,y; sta cb98,y; lda cbc1,y; sta cbc0,y; iny; cpy #27; bne 97e2; ldx 21; 
+9807  lda bb00,x; sta cb47; lda bc00,x; sta cb6f; lda bd00,x; sta cb97; lda be00,x; sta cbbf; lda bf00,x; sta cbe7; ldy #00; 
+9827: lda db21,y; sta db20,y; lda db49,y; sta db48,y; lda db71,y; sta db70,y; lda db99,y; sta db98,y; lda dbc1,y; sta dbc0,y; iny; cpy #27; bne 9827; lda cb47; 
+984d  tax; lda ab00,x; sta db47; lda cb6f; tax; lda ab00,x; sta db6f; lda cb97; tax; lda ab00,x; sta db97; lda cbbf; tax; lda ab00,x; sta dbbf; lda cbe7; 
+9875  tax; lda ab00,x; sta dbe7; lda #00; sta 14; rts; 
+9881: sty 989b; bcs 9892; asl; tay; lda 9bd2,y; sta 04; lda 9bd3,y; sta 05; 
+9892: lda #00; sta 06; lda #c8; sta 07; ldy #00; jmp 98ac; 
+989f: clc; lda 06; adc #28; sta 06; lda 07; adc #00; sta 07; 
+98ac: dey; bpl 989f; lda 06; sta 98cd; sta 98d2; lda 07; sta 98ce; clc; lda 07; adc #10; sta 98d3; ldy #00; 
+98c6: lda (04),y; cmp #ff; beq 98d8; sta 0000,x; lda #07; sta 0000,x; inx; iny; bne 98c6; 
+98d8: rts; 
+98d9: pha; lda 02; sta 98fb; lda 03; sta 98fc; tya; asl; tay; lda 9fd3,y; sta 04; sta 06; lda 9fd4,y; sta 05; clc; adc #10; sta 07; pla; tay; 
+98fa: lda 0000,x; pha; lsr; lsr; lsr; lsr; and #0f; ora #30; sta (04),y; lda #07; sta (06),y; iny; pla; and #0f; ora #30; sta (04),y; lda #07; sta (06),y; 
+9918  iny; dex; bpl 98fa; rts; 
+991d: sed; clc; adc 0435; sta 0435; txa; adc 0436; sta 0436; lda 0437; adc #00; sta 0437; cld; rts; 
+9936: lda #00; sta 02; lda #ac; sta 03; ldx #13; ldy #00; tya; 
+9943: sta (02),y; iny; bne 9943; inc 03; dex; bpl 9943; ldy 20; dey; tya; asl; tay; lda 6000,y; sta 02; lda 6001,y; sta 03; 
+995d: ldy #00; lda (02),y; cmp #ff; bne 996a; lda #27; sta 21; rts; 
+996a: asl; tay; lda 9200,y; sta 04; lda 9201,y; sta 05; ldy #03; lda (02),y; sta 040c; sta 040d; iny; lda (02),y; sta 040e; sta 040f; ldy #00; lda (04),y; 
+998d  sta 0410; sta 0411; iny; lda (04),y; sta 0412; sta 0413; clc; lda 04; adc #02; sta 04; lda 05; adc #00; sta 05; lda #00; sta 06; lda #ac; sta 07; 
+99b1  ldy #01; lda (02),y; adc 06; sta 06; iny; lda (02),y; adc 07; sta 07; lda 06; sta 08; lda 07; sta 09; lda 04; sta 0a; lda 05; sta 0b; 
+99d0: ldy 0410; tya; clc; adc 06; lda 07; adc #00; cmp #c0; bcc 99e3; inc d021'; rts'; 
+99e3: lda (04),y; sta (06),y; dey; bpl 99e3; clc; lda 06; adc 0410; sta 06; lda 07; adc #00; sta 07; inc 06; bne 99fe; inc 07; 
+99fe: dec 040c; bne 99d0; lda 040d; sta 040c; clc; lda 04; adc 0410; sta 04; lda 05; adc #00; sta 05; inc 04; bne 9a1d; inc 05'; 
+9a1d: inc 09; lda 08; sta 06; lda 09; sta 07; dec 0412; bpl 99d0; lda 0a; sta 04; lda 0b; sta 05; lda 0413; sta 0412; dec 040e; bne 99d0; clc; lda 02; 
+9a42  adc #05; sta 02; lda 03; adc #00; sta 03; jmp 995d; 
+9a4f: dex; bne 9a4f; dey; bne 9a4f; rts; 
+9a56= 000000000100000001000100010101000101010102010101020102010202020102020202030202020302030203030302
+9a86= 030303030403030304030403040404030404040400000000000000000100000001000100010001000101010001010100
+9ab6= 010101010101010102010101020101010201020102010201020202010202020102020202020202020404030302030302
+9ae6= 030203020202020202020202020102010201010100010001000100ff0000000000000000000000000000000000000000
+9b16= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+9b46= 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+9b76= 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000285078a0c8
+9ba6= f018406890b8e008305880a8d0f820487098c000000000000000010101010101020202020202020303030303dc9be39b
+9bd6= ea9bf59bff9b000709010e01ff000d01120901ff07051400001205010419ff001314010705003030ff000000020f0e15
+9c06= 130000000c091605130000001314010705000014090d050000ff00000000000000000000000000000000000000000000
+9c36= 000000000000010101010101010101010101010101010101010100000000000000000000010101010101010101010101
+9c66= 010101010101010101010101010101010101010101010101010101010101010101010101010101010101010140404040
+9c96= 010101010101010101010101010101010000000000000000000000000101010101010101010101010101010100000101
+9cc6= 808080800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+9cf6= 0000000000000000000000000000000000010101010160606060000001404040400000000000000000000a02000a0f09
+9d26= 0f0a007951290101012951790002071f000000799d02052f000000899d030317000000959d0103170000009d9d01051f
+9d56= 000000a59d02032f000000b19d010507000000b99d303080389060b8c5c2c6c7c3c7c7c83aa83a883a683a483a283a08
+9d86= 3ae8390838383868389838c838f838e83a003b183b303b903b783b603b483b2839483968398839a839c839583c883cb8
+9db6= 3ce83ca83bb03bb83bc03bc83bd03b1c222886898c1d2329878a8d1e242a888b8e1f252b86898c20262c878a8d21272d
+9de6= 888b8e
+9de9: ldy #08; lda #00; 
+9ded: sta 041f,y; dey; bpl 9ded; rts; 
+9df4: lda 05f5; cmp #e1; bcs 9de9; cmp #42; bcc 9de9; sec; sbc #33; sta 10; lda #00; sta 11; sec; lda 05f4; sbc #15; sta 0e; lda 0604; and #01; sbc #00; 
+9e17  sta 0f; sec; lda 0e; sbc 0404; sta 0e; lda 0f; sbc #00; sta 0f; lda 0e; lsr 0f; ror; lsr; lsr; sta 0e; lda 10; lsr; lsr; lsr; tax; clc; lda 0e; adc 9ba0,x; 
+9e3c  sta 0e; lda 0f; adc 9bb9,x; sta 0f; clc; lda 0e; adc #00; sta 0e; lda 0f; adc #c8; sta 0f; ldy #00; lda (0e),y; sta 0416; iny; lda (0e),y; sta 0417; 
+9e5f  iny; lda (0e),y; sta 0418; sec; lda 0e; sbc #28; sta 0432; lda 0f; sbc #00; sta 0433; clc; lda 0e; adc #50; sta 0e; lda 0f; adc #00; sta 0f; ldy #00; 
+9e83  lda (0e),y; sta 0419; iny; lda (0e),y; sta 041a; iny; lda (0e),y; sta 041b; clc; lda 0e; adc #28; sta 0e; lda 0f; adc #00; sta 0f; ldy #00; lda (0e),y; 
+9ea5  sta 041c; iny; lda (0e),y; sta 041d; iny; lda (0e),y; sta 041e; ldy #08; 
+9eb6: lda 0416,y; jsr 9f40; sta 041f,y; dey; bpl 9eb6; 
+9ec2: rts; 
+9ec3: lda 0604; tax; lsr; bcc 9ed8; lda 05f4'; clc'; adc 0428'; adc 0404'; cmp #3f'; bcs 9ec2'; 
+9ed8: clc; lda 05f4; adc 0428; sta 05f4; sta 05f6; sta 05f8; bcc 9ef0; txa'; ora #07'; sta 0604'; 
+9ef0: rts; 
+9ef1: lda 0604; tax; lsr; bcs 9f06; sec; lda 05f4; sbc 0428; sbc 0404; cmp #19; bcc 9ec2; 
+9f06: lda 05f4; sec; sbc 0428; sta 05f4; sta 05f6; sta 05f8; bcs 9f1e; txa'; and #f8'; sta 0604'; 
+9f1e: rts; 
+9f1f: clc; lda 05f5; adc 0428; sta 05f5; jmp 9f36; 
+9f2c: sec; lda 05f5; sbc 0428; sta 05f5; 
+9f36: tax; inx; stx 05f7; inx; stx 05f9; rts; 
+9f40: tax; lda 9c20,x; rts; 
+9f45: ldy #00; tya; 
+9f48: sta c800,y; sta c900,y; sta ca00,y; sta cae8,y; sta d800,y; sta d900,y; sta da00,y; sta dae8,y; dey; bne 9f48; rts; 
+9f64: ldy #00; tya; 
+9f67: sta 0400,y; sta 0500,y; sta 0600,y; sta 06ec,y; dey; bne 9f67; rts; 
+9f77: lda 0400; and #80; sta 0400; lda #ff; sta dc00; lda dc00; eor #ff; ora 0400; tax; lsr; bcs 9f94; txa; and #7f; tax; 
+9f94: txa; and #8f; sta 0400; txa; and #10; beq 9faa; lda 0401; beq 9fa8; sec; sbc #08; bit 80a9; 
+9faa: sta 0401; rts; 
+9fae= 0001020304050607080910111213141516171819202122232425262728293031323327008000c828c850c878c8a0c8c8
+9fde= c8f0c818c940c968c990c9b8c9e0c908ca30ca58ca80ca4f2e524f4d2d5341564552

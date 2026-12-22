@@ -30,8 +30,23 @@ pulsaciones falsas que saltaban la pantalla de título.
 El juego original es PAL. En NTSC se omiten la lógica y la música en uno de cada 6 fotogramas, y así
 conservan su velocidad y tono.
 
-Ese fotograma libre tiene otro uso: si una actualización no terminó a tiempo, `DEBT` lo anota y se
-recupera ahí. La velocidad medida queda entre el 90 % y el 100 % de la original.
+### Separar lógica y dibujo
+
+La lógica tarda bastante menos de un fotograma, pero lógica + dibujo a veces no caben. La primera versión perdía
+entonces un paso del juego (86-100 % de velocidad). Ahora:
+
+1. Si llega una NMI y el trabajo anterior no terminó, solo suena la música y se incrementa `DEBT`.
+2. Al terminar el dibujo, se ejecutan de inmediato los pasos pendientes, **sin dibujarlos**.
+3. El siguiente fotograma dibuja el estado más reciente.
+
+Se pierde alguna imagen, nunca un paso. Velocidad medida en los 33 niveles: 99,9-100,1 %.
+
+| Versión | Velocidad media (peor) | Imágenes/s, media |
+|---|---|---|
+| Inicial | 96,5 % (86,1 %) | 48,3, con pasos perdidos |
+| + separar lógica y dibujo | 100 % | 46,0 |
+| + código en RAM y filas sin cambios | 100 % | 48,4 |
+| + parcheo, borrado aplazado, scroll rápido | 100 % | 49,1 |
 
 En PAL hay 25 líneas vacías más arriba y otra tabla de colores.
 
@@ -55,7 +70,8 @@ El reproductor original funciona sin cambios, pero escribe en `$1B40` (25 bytes)
    tiempos nominales del SID, y con caída en tres tramos para imitar la curva exponencial.
 2. **Reparto de canales.** La voz tonal más grave usa los canales 1+2 unidos (16 bits a 1,79 MHz),
    que afinan bien los graves. Las otras dos van a los canales 3 y 4 de 8 bits (reloj de 64 kHz).
-3. **Formas de onda.** El ruido usa distorsión `$8x`; el resto, tono puro `$Ax`.
+3. **Formas de onda.** El ruido usa distorsión `$8x`; el resto, tono puro `$Ax`. El ruido y el triángulo se
+   atenúan, porque a igual volumen suenan más flojos en el SID que una onda cuadrada del POKEY.
 4. **Frecuencias sin dividir.** Se normaliza la frecuencia a una mantisa de 7 bits y un exponente. Una
    tabla de 128 recíprocos y unos desplazamientos dan el divisor.
 
@@ -64,6 +80,12 @@ Fórmulas:
 - SID: `f = valor × 985248 / 2^24`
 - POKEY de 16 bits: `f = 1789772 / (2 × (N + 7))`
 - POKEY de 8 bits: `f = 63920 / (2 × (N + 1))`
+- **Ruido:** el SID avanza su generador `16 × f` veces por segundo; el POKEY, `63920 / (N + 1)`. El divisor
+  del ruido es, por tanto, 8 veces menor que el de un tono. Con la fórmula del tono, el viento y la
+  percusión sonaban como un traqueteo grave.
+
+Dos detalles más: hay que redondear el divisor, no truncarlo (las notas agudas salían hasta medio semitono
+altas), y silenciar los tonos de menos de 30 Hz, que en el SID no se oyen.
 
 Se comprobó que 196, 65 y 44 Hz pedidos dan 196, 65 y 43 Hz. En los canales de 8 bits el error crece
 con la frecuencia: 440 Hz da 443 y 1 319 Hz da 1 331.

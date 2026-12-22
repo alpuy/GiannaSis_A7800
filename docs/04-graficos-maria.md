@@ -54,7 +54,30 @@ El scroll fino solo cambia la posición horizontal de cada tramo. La columna 41,
 se dibuja con un tramo de un carácter leído directamente del mapa.
 
 Cada tramo se guarda en una **lista maestra** con posición en coordenadas del mundo. Para componer una
-fila se copia la maestra sumando el desplazamiento. Si no cambió nada, solo se actualizan posiciones.
+fila se copia la maestra sumando el desplazamiento.
+
+### Tres niveles de actualización por fila
+
+| Situación | Trabajo |
+|---|---|
+| Nada cambió | Nada; solo se corta la lista si tenía sprites |
+| Scroll fino | Actualizar la posición de cada tramo |
+| Avanzó una columna | Además, parchear 5 bytes: inicio del primer tramo y ancho del último |
+| Cambió su estructura | Copia completa |
+
+El fotograma en que avanza una columna es el más caro. Todo lo aplazable se saca de él: los tramos que
+quedan fuera de la pantalla se borran después, de uno en uno, y las filas sucias se reconstruyen a razón de
+una por imagen y **por turnos** (con prioridad fija, una fila marcada sin parar bloqueaba a las demás).
+
+### Datos en vivo frente a listas con doble búfer
+
+Es la trampa principal del modo indirecto: **la pantalla en RAM no tiene doble búfer, pero las listas sí.**
+Un cambio en la pantalla se ve al instante; la posición fina, en el siguiente cambio de búfer.
+
+Al avanzar un carácter, las nubes y el texto del título saltaban 8 píxeles durante un fotograma y volvían
+(`+5, -3` en lugar de `+1, +1`). Solución: el juego solo *pide* la rotación (`ROTP`), y la NMI la ejecuta
+justo al mostrar la lista que le corresponde (`rotate`). Lo mismo con el rebobinado del búfer (`rebcopy`)
+y con el borrado de pantalla, que espera a que la imagen esté oculta (`blank`).
 
 ## Sprites
 
