@@ -20,7 +20,7 @@ Acepta `.zip`, `.d64` o `.prg`. Con `--pal` genera la versión para consolas PAL
 
 Está hecho para una edición concreta del disco: la que trae el programa principal de 37 590 bytes,
 con intro y menú de trucos. Con otra edición el conversor se detiene o falla. El SHA-1 del
-resultado NTSC esperado es `1f5ecdbb1cecd0ac9fd976f50fb5321c35a879ca`.
+resultado NTSC esperado es `a8d72f5f0bb1c6e67f2107138b6246534677bce1`.
 
 ## Requisitos del cartucho o emulador
 

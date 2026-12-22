@@ -21,6 +21,8 @@ def check(fn, sym, level, frames=2400):
         for v in range(3):
             r = m[0x1b40 + 7 * v:0x1b47 + 7 * v]
             f, vol = (r[0] | r[1] << 8) * 985248 / 2**24, m[0x1dcc + v]
+            if vol and r[4] & 0x80 and m[0x1b57] >> v & 1:   # filtered noise: pitch follows the cutoff
+                f = 63920 / (31 - (m[0x1b56] >> 3) + 1) / 16
             if vol:
                 waves['%02x' % (r[4] & 0xfe)] += 1
                 want.append((r[4] >> 7, f, vol))

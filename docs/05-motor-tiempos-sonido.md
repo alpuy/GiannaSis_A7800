@@ -84,6 +84,19 @@ Fórmulas:
   del ruido es, por tanto, 8 veces menor que el de un tono. Con la fórmula del tono, el viento y la
   percusión sonaban como un traqueteo grave.
 
+- **Ruido filtrado:** el POKEY no tiene filtro paso bajo, y omitirlo cambia por completo el efecto. El
+  viento que abre la música de cada nivel son dos voces de ruido a todo volumen que el SID filtra con un
+  corte que sube y baja. Sin filtro era un siseo estridente de 7,7 s. Si la voz pasa por el filtro (`$D417`),
+  el volumen baja a una cuarta parte, y el divisor sale del corte (`31 - $D416/8`), no del oscilador.
+
+| Viento | Nivel frente a la música | Mediana del espectro |
+|---|---|---|
+| Modelo del SID | -3 dB | 532 Hz |
+| Sin tener en cuenta el filtro | 0 dB | 4 361 Hz |
+| Actual | -13 dB | 693 Hz |
+
+Se deja más bajo que el modelo a propósito: el ruido de 1 bit del POKEY resulta más áspero.
+
 Dos detalles más: hay que redondear el divisor, no truncarlo (las notas agudas salían hasta medio semitono
 altas), y silenciar los tonos de menos de 30 Hz, que en el SID no se oyen.
 

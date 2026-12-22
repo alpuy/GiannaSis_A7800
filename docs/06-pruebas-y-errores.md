@@ -51,6 +51,7 @@ Pero **comparte los malentendidos de quien lo escribe**: MAME sirve de segunda o
 | Una optimización "sin efecto" | El ensamblado fallaba y se probaba la ROM antigua | Encadenar pruebas al éxito del build |
 | Texto y nubes temblando | La pantalla en vivo cambiaba antes que la lista | Sincronizar los datos en vivo con el cambio de búfer |
 | Traqueteo en vez de viento | Ruido convertido con la fórmula del tono | Cada forma de onda tiene su propia fórmula |
+| Siseo fuerte al empezar cada nivel | Se ignoraba el filtro del SID | Comprobar `$D415-$D418`, no solo las tres voces |
 | Pitido tras ciertos ruidos | La marca de "caché no válida" podía coincidir con una nota real | Usar una marca imposible, no una improbable |
 | Botón que a veces no respondía en el título | El juego escribía en `$DC00` y borraba la copia del joystick | Revisar también las escrituras a E/S, no solo las lecturas |
 | Columna derecha con caracteres ajenos al final del nivel | Columna de mundo de 8 bits desbordada | Probar el último tramo de cada nivel |

@@ -95,6 +95,17 @@ snd_tick:
         and #$90            ; noise and triangle are softer than a POKEY square wave
         beq :+
         lda voltab2,y
+        sta ZS0
+        ldy voff,x
+        jsr flt             ; noise through the SID low-pass filter: most of its energy is removed
+        beq @nf
+        lsr ZS0
+        lsr ZS0
+        beq @nf
+        lda SHS+22          ; open filter: a bit louder
+        bpl @nf
+        inc ZS0
+@nf:    lda ZS0
         jmp @sv
 :       lda voltab,y
         jmp @sv
@@ -184,7 +195,15 @@ snd_tick:
                             ; per divider tick (a tone needs 2 ticks per period): divide by 8 more
                             ; KFH=0 marks the cached divisor as invalid: tones below 30 Hz are silent
         sta KFH,x
-        jsr norm
+        jsr flt
+        beq @nof
+        lda SHS+22          ; filtered noise: the pitch follows the cutoff, not the oscillator
+        lsr
+        lsr
+        lsr
+        eor #$1f
+        jmp @have
+@nof:   jsr norm
         stx ZS1
         lda #13
         jmp @scale
@@ -269,6 +288,14 @@ snd_tick:
         bne @fl
 @out:   rts
 @t2:    jmp @t
+; voice X (registers at Y) is noise routed through the filter? Z=no
+flt:    lda SHS+4,y
+        and #$80
+        beq :+
+        lda SHS+23
+        and fbit,x
+:       rts
+fbit:   .byte 1,2,4
 ; normalise frequency of voice X: Y=mantissa index, X=shift count
 norm:   lda SFL,x
         sta ZS2
